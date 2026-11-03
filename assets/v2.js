@@ -128,8 +128,8 @@
   (function () {
     if (document.querySelector('base')) return;
     function fix() {
-      var a = document.querySelector('#signInModal a[href="legal.html"]');
-      if (a) { a.setAttribute('href', 'terms.html'); return true; }
+      var a = document.querySelector('#signInModal a[href="legal"]');
+      if (a) { a.setAttribute('href', 'terms'); return true; }
       return false;
     }
     var n = 0;

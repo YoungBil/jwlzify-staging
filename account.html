@@ -1,7 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html class="light" lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/clean-url.js"></script>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="favicon_transparent.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -56,13 +57,13 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
 <header class="fixed top-0 w-full z-50" id="siteHeader">
   <nav id="mainNav" class="flex justify-between items-center w-full max-w-[1600px] mx-auto px-4 md:px-16 py-5">
     <div class="flex items-center gap-10">
-      <a href="index.html" class="brand-logo" style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;">JWLZIFY</a>
+      <a href="./" class="brand-logo" style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;">JWLZIFY</a>
       <div class="hidden lg:flex items-center gap-8">
-        <a href="index.html"       class="nav-link">Home</a>
-        <a href="collections.html" class="nav-link">Collections</a>
-        <a href="ailab.html"       class="nav-link">AI Lab</a>
-        <a href="about.html"       class="nav-link">About Us</a>
-        <a href="support.html"     class="nav-link">Support</a>
+        <a href="./"       class="nav-link">Home</a>
+        <a href="collections" class="nav-link">Collections</a>
+        <a href="ailab"       class="nav-link">AI Lab</a>
+        <a href="about"       class="nav-link">About Us</a>
+        <a href="support"     class="nav-link">Support</a>
       </div>
     </div>
     <div class="flex items-center gap-5">
@@ -77,7 +78,7 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
           </div>
         </div>
       </div>
-      <a href="ailab.html">
+      <a href="ailab">
         <button id="navGenerateBtn" class="active:scale-95">GENERATE</button>
       </a>
     </div>
@@ -105,7 +106,7 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
         <p style="font-family:'Playfair Display',serif;font-size:26px;font-weight:600;margin:0 0 2px;" id="profileName"></p>
         <p style="font-family:Inter,sans-serif;font-size:13px;color:#6b7280;margin:0;" id="profileEmail"></p>
       </div>
-      <button onclick="window.signOut().then(()=>location.href='index.html')"
+      <button onclick="window.signOut().then(()=>location.href='./')"
         style="margin-left:auto;font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:#6b7280;background:transparent;border:1px solid #e5e7eb;border-radius:8px;padding:8px 16px;cursor:pointer;">
         Sign Out
       </button>
@@ -154,7 +155,7 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
       <div id="designsLoading" style="text-align:center;padding:48px;color:#9ca3af;font-family:Inter,sans-serif;font-size:14px;">Loading designs…</div>
       <div id="designsEmpty"   style="display:none;text-align:center;padding:48px;">
         <span class="material-symbols-outlined" style="font-size:40px;color:#d1d5db;">diamond</span>
-        <p style="font-family:Inter,sans-serif;font-size:14px;color:#9ca3af;margin-top:12px;">No saved designs yet.<br>Head to the <a href="ailab.html" style="color:#3c6474;">AI Lab</a> to create your first piece.</p>
+        <p style="font-family:Inter,sans-serif;font-size:14px;color:#9ca3af;margin-top:12px;">No saved designs yet.<br>Head to the <a href="ailab" style="color:#3c6474;">AI Lab</a> to create your first piece.</p>
       </div>
       <div id="designsGrid" class="card-grid" style="display:none;"></div>
     </div>
@@ -164,7 +165,7 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
       <div id="ordersLoading" style="text-align:center;padding:48px;color:#9ca3af;font-family:Inter,sans-serif;font-size:14px;">Loading orders…</div>
       <div id="ordersEmpty"   style="display:none;text-align:center;padding:48px;">
         <span class="material-symbols-outlined" style="font-size:40px;color:#d1d5db;">local_shipping</span>
-        <p style="font-family:Inter,sans-serif;font-size:14px;color:#9ca3af;margin-top:12px;">No orders yet.<br>Place a bespoke commission in the <a href="ailab.html" style="color:#3c6474;">AI Lab</a>.</p>
+        <p style="font-family:Inter,sans-serif;font-size:14px;color:#9ca3af;margin-top:12px;">No orders yet.<br>Place a bespoke commission in the <a href="ailab" style="color:#3c6474;">AI Lab</a>.</p>
       </div>
       <div id="ordersList" style="display:none;display:flex;flex-direction:column;gap:14px;"></div>
     </div>
@@ -352,7 +353,7 @@ async function loadSavedDesigns(uid) {
           gem:          data.gem          || '',
           prompt:       data.prompt       || ''
         }));
-        location.href = 'ailab.html';
+        location.href = 'ailab';
       });
 
       card.querySelector('.jwl-del-btn').addEventListener('click', async (e) => {
