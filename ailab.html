@@ -6,7 +6,12 @@
 <link rel="icon" type="image/png" href="favicon_transparent.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Jwlzify</title>
+<title>AI Lab &mdash; Jwlzify</title>
+<meta name="description" content="Design your piece: describe it, see it rendered, and get a live quote.">
+<meta property="og:title" content="AI Lab — Jwlzify">
+<meta property="og:description" content="Design your piece: describe it, see it rendered, and get a live quote.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jwlzify.com/ailab.html">
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
@@ -154,20 +159,20 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 
 /* ── Ring try-on ── */
 @keyframes tryonCamPulse {
-  0%,100% { box-shadow:0 0 0 2px rgba(201,168,76,0.4); }
-  50%     { box-shadow:0 0 0 2px #C9A84C; }
+  0%,100% { box-shadow:0 0 0 2px rgba(60,100,116,0.4); }
+  50%     { box-shadow:0 0 0 2px #3c6474; }
 }
 .ring-rotate-slider {
   -webkit-appearance:none; appearance:none;
   width:200px; height:3px;
-  background:rgba(201,168,76,0.2); border-radius:2px; outline:none; cursor:pointer;
+  background:rgba(60,100,116,0.2); border-radius:2px; outline:none; cursor:pointer;
 }
 .ring-rotate-slider::-webkit-slider-thumb {
   -webkit-appearance:none; width:16px; height:16px;
-  background:#C9A84C; border-radius:50%; cursor:pointer;
+  background:#3c6474; border-radius:50%; cursor:pointer;
 }
 .ring-rotate-slider::-moz-range-thumb {
-  width:16px; height:16px; background:#C9A84C;
+  width:16px; height:16px; background:#3c6474;
   border-radius:50%; cursor:pointer; border:none;
 }
 
@@ -258,29 +263,29 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 .ring-gallery-arrow {
   position:absolute; top:50%; transform:translateY(-50%);
   width:40px; height:40px; border-radius:50%;
-  background:#0B0F1A; color:#C9A84C; border:1px solid rgba(201,168,76,0.5);
+  background:#1a2e38; color:#b9e2f5; border:1px solid rgba(185,226,245,0.5);
   display:flex; align-items:center; justify-content:center; cursor:pointer;
   transition:background 0.18s ease, transform 0.18s ease; padding:0;
 }
-.ring-gallery-arrow:hover { background:#1a2233; transform:translateY(-50%) scale(1.06); }
+.ring-gallery-arrow:hover { background:#243e4a; transform:translateY(-50%) scale(1.06); }
 .ring-gallery-arrow.prev { left:12px; }
 .ring-gallery-arrow.next { right:12px; }
 .ring-gallery-dots { position:absolute; bottom:14px; left:0; right:0; display:flex; justify-content:center; gap:8px; }
 .ring-gallery-dot {
   width:8px; height:8px; border-radius:50%;
-  background:rgba(255,255,255,0.65); border:1px solid rgba(11,15,26,0.35);
+  background:rgba(255,255,255,0.65); border:1px solid rgba(10,24,32,0.35);
   cursor:pointer; padding:0; transition:all 0.2s ease;
 }
-.ring-gallery-dot.active { background:#C9A84C; border-color:#C9A84C; transform:scale(1.3); }
+.ring-gallery-dot.active { background:#b9e2f5; border-color:#b9e2f5; transform:scale(1.3); }
 .ring-gallery-caption {
   position:absolute; top:12px; left:12px;
-  background:rgba(11,15,26,0.72); color:#C9A84C;
+  background:rgba(10,24,32,0.72); color:#b9e2f5;
   font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
   padding:5px 11px; border-radius:6px;
 }
 /* Gold pulse loading dot (ring multi-angle generation) */
-@keyframes goldPulse { 0%,100%{ box-shadow:0 0 0 0 rgba(201,168,76,0.55); } 50%{ box-shadow:0 0 0 12px rgba(201,168,76,0); } }
-.gold-pulse-dot { width:14px; height:14px; border-radius:50%; background:#C9A84C; animation:goldPulse 1.4s ease-in-out infinite; margin:10px auto 0; }
+@keyframes goldPulse { 0%,100%{ box-shadow:0 0 0 0 rgba(185,226,245,0.55); } 50%{ box-shadow:0 0 0 12px rgba(185,226,245,0); } }
+.gold-pulse-dot { width:14px; height:14px; border-radius:50%; background:#b9e2f5; animation:goldPulse 1.4s ease-in-out infinite; margin:10px auto 0; }
 
 /* ── Ring try-on ── */
 #ring-tryon-canvas {
@@ -310,21 +315,21 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 }
 .ring3d-pulse {
   width: 80px; height: 80px; border-radius: 50%;
-  border: 3px solid #C9A84C;
+  border: 3px solid #b9e2f5;
   animation: ring3dPulse 1.8s ease-in-out infinite;
   flex-shrink: 0;
 }
 #ringTryOnModal {
   position: fixed; inset: 0; z-index: 9999;
-  background: rgba(11,15,26,0.92);
+  background: rgba(10,24,32,0.92);
   display: none; align-items: center; justify-content: center;
   padding: 16px;
 }
 #ringTryOnModal.open { display: flex; }
 #ringTryOnContainer {
   position: relative; width: 100%; max-width: 640px;
-  background: #0B0F1A;
-  border: 1px solid rgba(201,168,76,0.2);
+  background: #1a2e38;
+  border: 1px solid rgba(185,226,245,0.25);
   border-radius: 12px; overflow: hidden;
 }
 #ringTryOnCanvas {
@@ -335,7 +340,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 #ringCanvasHint {
   position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
   font-family: 'Inter', sans-serif; font-size: 12px;
-  color: rgba(201,168,76,0.6);
+  color: rgba(185,226,245,0.75);
   pointer-events: none; white-space: nowrap;
   opacity: 1; transition: opacity 1s ease;
 }
@@ -352,46 +357,56 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 }
 </script>
 <style>#tryon-necklace { background: transparent !important; }</style>
+<link rel="stylesheet" href="assets/v2.css">
+<link rel="stylesheet" href="assets/ailab-skin.css">
 </head>
-<body class="bg-[#fbf9f9] text-[#1b1c1c]">
+<body class="page-inner bg-[#fbf9f9] text-[#1b1c1c]">
 
 <!-- ════════════════════════════
      NAVIGATION
 ════════════════════════════ -->
-<header id="siteHeader" class="sticky top-0 w-full z-50 nav-glass border-b border-[#c1c7cb]/20"
-        style="box-shadow:0 1px 18px rgba(0,0,0,0.04);">
-  <nav class="flex justify-between items-center w-full max-w-[1600px] mx-auto px-4 md:px-16 py-5">
-    <div class="flex items-center gap-10">
-      <a href="index.html" style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;letter-spacing:0.32em;color:#3c6474;text-transform:uppercase;">JWLZIFY</a>
-      <div class="hidden lg:flex items-center gap-8">
-        <a href="index.html"       class="nav-link">Home</a>
-        <a href="collections.html" class="nav-link">Collections</a>
-        <a href="ailab.html"       class="nav-link nav-active">AI Lab</a>
-        <a href="about.html"       class="nav-link">About Us</a>
-        <a href="support.html"     class="nav-link">Support</a>
-      </div>
-    </div>
-    <div class="flex items-center gap-5">
-      <div class="hidden lg:flex items-center">
-        <button id="signInBtn" onclick="signInWithGoogle()"
-          style="font-family:Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.08em;color:rgba(65,72,75,0.8);background:transparent;border:none;cursor:pointer;padding:6px 0;transition:color 0.2s ease;">Sign In</button>
-        <div id="userMenu" style="display:none;align-items:center;gap:8px;position:relative;cursor:pointer;" onclick="toggleDropdown()">
-          <img id="userAvatar" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid rgba(60,100,116,0.3);" src="" alt="avatar">
-          <span id="userName" style="font-family:Inter;font-size:13px;font-weight:500;color:#1b1c1c;"></span>
-          <div id="userDropdown" style="display:none;position:absolute;top:calc(100% + 12px);right:0;background:white;border:0.5px solid rgba(193,199,203,0.6);border-radius:12px;padding:8px;min-width:160px;box-shadow:0 8px 32px rgba(0,0,0,0.08);z-index:1000;">
-            <button onclick="signOut()" style="width:100%;text-align:left;padding:10px 14px;font-family:Inter;font-size:13px;color:#1b1c1c;background:transparent;border:none;border-radius:8px;cursor:pointer;transition:background 0.15s ease;" onmouseover="this.style.background='#f5f3f3'" onmouseout="this.style.background='transparent'">Sign Out</button>
-          </div>
-        </div>
-      </div>
-      <button class="label text-white px-7 py-3 rounded-lg active:scale-95 transition-all hover:brightness-110 btn-glow"
-              onclick="goStep(1);"
-              style="background:#3c6474;font-size:11px;letter-spacing:0.16em;border:none;">NEW DESIGN</button>
-      <button class="lg:hidden text-[#1b1c1c]" aria-label="Menu" style="background:none;border:none;">
-        <span class="material-symbols-outlined">menu</span>
-      </button>
-    </div>
+<div id="siteHeader" style="display:none" aria-hidden="true"><nav><div></div></nav></div>
+
+<header id="v2nav">
+  <a class="nav-logo" href="index.html">JWLZIFY</a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="collections.html">COLLECTIONS</a>
+    <a href="ailab.html" class="active">AI LAB</a>
+    <a href="our-story.html">OUR STORY</a>
+    <a href="faq.html">SUPPORT</a>
   </nav>
+  <div class="nav-right">
+    <button id="signInLink" class="nav-signin" onclick="__jwlzV2AccountClick()" title="Sign In">Sign In</button>
+    <a class="nav-generate" href="ailab.html">GENERATE</a>
+  </div>
+  <button class="nav-burger" id="menuOpen" aria-label="Menu" aria-expanded="false">
+    <span class="material-symbols-outlined">menu</span>
+  </button>
 </header>
+
+<div id="v2menu" role="dialog" aria-label="Menu">
+  <div class="menu-head">
+    <span class="nav-logo">JWLZIFY</span>
+    <button class="menu-close" id="menuClose" aria-label="Close menu">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <nav class="menu-links" aria-label="Mobile">
+    <a href="collections.html">Collections</a>
+    <a href="ailab.html">AI Lab</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="faq.html">Support</a>
+  </nav>
+  <div class="menu-foot">
+    <button id="menuSignIn" class="menu-signin" onclick="__jwlzV2AccountClick()">Sign In</button>
+    <a class="menu-generate" href="ailab.html">GENERATE</a>
+  </div>
+</div>
+
+<section class="ailab-band">
+  <p class="ailab-band-kicker">The Lab</p>
+  <p class="ailab-band-title">Design your piece</p>
+</section>
 
 <!-- ════════════════════════════
      PROGRESS BAR
@@ -511,19 +526,19 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           @keyframes enhanceSpin { to { transform: rotate(360deg); } }
           .enhance-spinner {
             width:42px; height:42px; border-radius:50%;
-            border:3px solid rgba(201,168,76,0.25);
-            border-top-color:#C9A84C;
+            border:3px solid rgba(60,100,116,0.25);
+            border-top-color:#3c6474;
             animation: enhanceSpin 0.9s linear infinite;
           }
           #enhancedTextArea::placeholder { color:#a0a6a9; }
-          #enhancedTextArea:focus { outline:none; border-color:#C9A84C; }
+          #enhancedTextArea:focus { outline:none; border-color:#3c6474; }
         </style>
         <div id="enhancePanel">
-          <div class="rounded-2xl overflow-hidden border border-[#C9A84C]/30"
+          <div class="rounded-2xl overflow-hidden border border-[#3c6474]/30"
                style="position:relative; aspect-ratio:1; display:flex; flex-direction:column; padding:26px;
                       background:linear-gradient(135deg,rgba(185,226,245,0.10),rgba(255,255,255,0.78)); box-shadow:0 14px 40px rgba(60,100,116,0.12);">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-              <span style="font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:#C9A84C; font-weight:600;">✨ Enhanced by AI</span>
+              <span style="font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:#3c6474; font-weight:600;">✨ Enhanced by AI</span>
               <span id="enhanceStatusChip" style="font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.10em; color:#71787c;"></span>
             </div>
             <h3 style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:#3c6474; line-height:1.1; margin-bottom:6px;">Your vision, enriched</h3>
@@ -533,14 +548,14 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 
             <!-- Idle (before the user has typed enough) -->
             <div id="enhanceIdle" style="flex:1; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; text-align:center;">
-              <div style="width:60px;height:60px;border-radius:10px;background:linear-gradient(135deg,#b9e2f5,#C9A84C);transform:rotate(45deg);opacity:0.55;box-shadow:0 10px 30px rgba(60,100,116,0.2);"></div>
+              <div style="width:60px;height:60px;border-radius:10px;background:linear-gradient(135deg,#b9e2f5,#3c6474);transform:rotate(45deg);opacity:0.55;box-shadow:0 10px 30px rgba(60,100,116,0.2);"></div>
               <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:#a0a6a9; line-height:1.4; margin:0; max-width:260px;">Your enhanced description will appear here as you describe your piece</p>
             </div>
 
             <!-- Loading -->
             <div id="enhanceLoading" style="display:none; flex:1; align-items:center; justify-content:center; flex-direction:column; gap:18px;">
               <div class="enhance-spinner"></div>
-              <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:21px; color:#C9A84C; margin:0;">Refining your vision…</p>
+              <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:21px; color:#3c6474; margin:0;">Refining your vision…</p>
             </div>
 
             <!-- Editable enhanced content -->
@@ -553,7 +568,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
               <!-- Toggle: enhanced vs original -->
               <div style="display:flex; align-items:center; gap:12px; margin-top:15px;">
                 <button id="enhanceToggle" type="button" role="switch" aria-checked="true" onclick="toggleEnhanceVersion()"
-                  style="position:relative; width:46px; height:26px; border-radius:13px; border:none; cursor:pointer; background:#C9A84C; transition:background 0.2s; flex-shrink:0; padding:0;">
+                  style="position:relative; width:46px; height:26px; border-radius:13px; border:none; cursor:pointer; background:#3c6474; transition:background 0.2s; flex-shrink:0; padding:0;">
                   <span id="enhanceToggleKnob" style="position:absolute; top:3px; left:23px; width:20px; height:20px; border-radius:50%; background:#ffffff; box-shadow:0 1px 3px rgba(0,0,0,0.25); transition:left 0.2s;"></span>
                 </button>
                 <span id="enhanceToggleLabel" style="font-family:'Inter',sans-serif; font-size:13px; color:#41484b;">Use enhanced description</span>
@@ -641,15 +656,15 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
     <!-- ════ PENDANT-ONLY SPECS (Stone Size tier + Pendant mm×mm size) ════ -->
     <style>
       .pendant-tier-btn.active {
-        background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(255,255,255,0.88));
-        border-color:#C9A84C; color:#3c6474; box-shadow:0 2px 10px rgba(201,168,76,0.3);
+        background:linear-gradient(135deg,rgba(60,100,116,0.18),rgba(255,255,255,0.88));
+        border-color:#3c6474; color:#3c6474; box-shadow:0 2px 10px rgba(60,100,116,0.3);
       }
       .pendant-num-input {
         width:100%;font-family:Inter,sans-serif;font-size:14px;padding:10px 14px;
         border:1.5px solid rgba(193,199,203,0.5);border-radius:10px;outline:none;
         color:#1b1c1c;box-sizing:border-box;transition:border-color 0.2s;
       }
-      .pendant-num-input:focus { border-color:#C9A84C; }
+      .pendant-num-input:focus { border-color:#3c6474; }
     </style>
     <div id="pendantSpecWrap" style="display:none;">
       <!-- STONE SIZE (tiered, constrained carat input) -->
@@ -661,7 +676,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           <button class="spec-toggle pendant-tier-btn" data-tier="large"  onclick="setPendantTier(this,'large')">Large <span style="font-size:10px;font-weight:400;color:#9ca3af;margin-left:3px;">8–11 ct</span></button>
         </div>
         <div id="pendantCaratWrap" style="display:none;margin-top:14px;max-width:320px;">
-          <label style="font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;color:#71787c;text-transform:uppercase;display:block;margin-bottom:8px;">Enter exact carats <span id="pendantTierRange" style="color:#C9A84C;text-transform:none;letter-spacing:0;"></span></label>
+          <label style="font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;color:#71787c;text-transform:uppercase;display:block;margin-bottom:8px;">Enter exact carats <span id="pendantTierRange" style="color:#3c6474;text-transform:none;letter-spacing:0;"></span></label>
           <input id="pendantCaratInput" class="pendant-num-input" type="number" step="0.1" placeholder="e.g. 2" oninput="setPendantCarats(this.value)">
           <p id="pendantCaratError" style="display:none;font-family:Inter,sans-serif;font-size:12px;color:#dc2626;margin-top:6px;"></p>
         </div>
@@ -675,7 +690,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
             <input id="pendantWidthInput" class="pendant-num-input" type="number" min="5" max="80" step="1" placeholder="15" oninput="setPendantSize()">
             <p style="font-family:Inter,sans-serif;font-size:11px;color:#9ca3af;margin:6px 0 0;text-align:center;">Width (mm)</p>
           </div>
-          <span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#C9A84C;padding-bottom:24px;">×</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#3c6474;padding-bottom:24px;">×</span>
           <div style="flex:1;">
             <input id="pendantHeightInput" class="pendant-num-input" type="number" min="5" max="80" step="1" placeholder="20" oninput="setPendantSize()">
             <p style="font-family:Inter,sans-serif;font-size:11px;color:#9ca3af;margin:6px 0 0;text-align:center;">Height (mm)</p>
@@ -688,8 +703,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
     <!-- ════ BRACELET-ONLY SPECS (link width, length, per-stone tier) ════ -->
     <style>
       .bracelet-pill.active {
-        background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(255,255,255,0.88));
-        border-color:#C9A84C; color:#3c6474; box-shadow:0 2px 10px rgba(201,168,76,0.3);
+        background:linear-gradient(135deg,rgba(60,100,116,0.18),rgba(255,255,255,0.88));
+        border-color:#3c6474; color:#3c6474; box-shadow:0 2px 10px rgba(60,100,116,0.3);
       }
     </style>
     <div id="braceletSpecWrap" style="display:none;">
@@ -1091,8 +1106,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
         <!-- Pendant size mismatch note (pendant only; shown when the rendered proportions
              don't visually match the selected mm × mm size) -->
         <p id="pendantSizeNote" style="display:none;margin-top:12px;font-family:Inter,sans-serif;
-           font-size:12px;line-height:1.5;color:#8a6d1f;background:rgba(201,168,76,0.12);
-           border:1px solid rgba(201,168,76,0.4);border-radius:10px;padding:10px 14px;"></p>
+           font-size:12px;line-height:1.5;color:#2d4f5c;background:rgba(60,100,116,0.12);
+           border:1px solid rgba(60,100,116,0.4);border-radius:10px;padding:10px 14px;"></p>
         <!-- Post-generation: Refine / Start Fresh flow -->
         <div id="post-gen-ui" style="display:none;margin-top:20px;">
           <!-- Step 1: mode buttons — always visible once shown -->
@@ -1101,7 +1116,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
                     style="flex:1;min-width:140px;padding:14px 20px;
                            font-family:Inter,sans-serif;font-size:11px;font-weight:700;
                            letter-spacing:0.14em;text-transform:uppercase;
-                           background:#C9A84C;color:#1b1c1c;border:none;
+                           background:#3c6474;color:#ffffff;border:none;
                            border-radius:10px;cursor:pointer;transition:filter 0.2s ease;"
                     onmouseover="this.style.filter='brightness(1.1)'"
                     onmouseout="this.style.filter='brightness(1)'">
@@ -1111,10 +1126,10 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
                     style="flex:1;min-width:140px;padding:14px 20px;
                            font-family:Inter,sans-serif;font-size:11px;font-weight:700;
                            letter-spacing:0.14em;text-transform:uppercase;
-                           background:transparent;color:#C9A84C;
-                           border:1.5px solid #C9A84C;border-radius:10px;
+                           background:transparent;color:#3c6474;
+                           border:1.5px solid #3c6474;border-radius:10px;
                            cursor:pointer;transition:all 0.2s ease;"
-                    onmouseover="this.style.background='rgba(201,168,76,0.08)'"
+                    onmouseover="this.style.background='rgba(60,100,116,0.08)'"
                     onmouseout="this.style.background='transparent'">
               Start Fresh
             </button>
@@ -1325,26 +1340,26 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
         <div id="wrist-guide" style="display:none;position:absolute;inset:0;z-index:12;pointer-events:none;opacity:1;transition:opacity 0.8s ease;">
           <p style="position:absolute;top:14px;left:0;right:0;margin:0;text-align:center;
                     font-family:Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.06em;
-                    color:rgba(201,168,76,0.95);text-shadow:0 1px 5px rgba(0,0,0,0.65);">
+                    color:rgba(185,226,245,0.95);text-shadow:0 1px 5px rgba(0,0,0,0.65);">
             Raise your wrist and align it here
           </p>
           <div style="position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);
                       width:62%;max-width:300px;height:120px;
-                      border:2px dashed rgba(201,168,76,0.55);border-radius:80px/52px;
-                      box-shadow:0 0 22px rgba(201,168,76,0.12) inset;"></div>
+                      border:2px dashed rgba(185,226,245,0.6);border-radius:80px/52px;
+                      box-shadow:0 0 22px rgba(185,226,245,0.15) inset;"></div>
         </div>
 
         <!-- Ring loading overlay -->
         <div id="ring-tryon-loading" style="display:none;position:absolute;inset:0;z-index:15;
-             background:rgba(11,15,26,0.7);align-items:center;justify-content:center;flex-direction:column;gap:12px;">
-          <div style="width:36px;height:36px;border-radius:50%;border:2px solid rgba(201,168,76,0.3);
-               border-top-color:#C9A84C;animation:dSpin 0.9s linear infinite;"></div>
-          <p style="font-family:Inter,sans-serif;font-size:12px;color:#C9A84C;letter-spacing:0.08em;">Removing background…</p>
+             background:rgba(10,24,32,0.7);align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;border:2px solid rgba(185,226,245,0.3);
+               border-top-color:#b9e2f5;animation:dSpin 0.9s linear infinite;"></div>
+          <p style="font-family:Inter,sans-serif;font-size:12px;color:#b9e2f5;letter-spacing:0.08em;">Removing background…</p>
         </div>
 
         <!-- Pendant chain-choice prompt (pendant try-on only) -->
         <div id="pendant-chain-choice" style="display:none;position:absolute;inset:0;z-index:16;
-             background:rgba(11,15,26,0.84);align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:26px;text-align:center;">
+             background:rgba(10,24,32,0.84);align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:26px;text-align:center;">
           <p style="font-family:'Playfair Display',serif;font-size:19px;color:#fff;max-width:380px;line-height:1.4;margin:0;">
             A pendant hangs from a chain. How would you like to try it on?
           </p>
@@ -1353,12 +1368,12 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           </p>
           <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px;margin-top:4px;">
             <button onclick="choosePendantChain('own')"
-                    style="background:transparent;border:1.5px solid #C9A84C;border-radius:10px;padding:12px 16px;cursor:pointer;text-align:center;">
-              <span style="display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#C9A84C;">I'm wearing a chain</span>
+                    style="background:transparent;border:1.5px solid #b9e2f5;border-radius:10px;padding:12px 16px;cursor:pointer;text-align:center;">
+              <span style="display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#b9e2f5;">I'm wearing a chain</span>
               <span style="display:block;font-family:Inter,sans-serif;font-size:11px;color:rgba(255,255,255,0.65);margin-top:3px;">Line the pendant up with your own chain</span>
             </button>
             <button onclick="choosePendantChain('generated')"
-                    style="background:#C9A84C;border:1.5px solid #C9A84C;border-radius:10px;padding:12px 16px;cursor:pointer;text-align:center;">
+                    style="background:#b9e2f5;border:1.5px solid #b9e2f5;border-radius:10px;padding:12px 16px;cursor:pointer;text-align:center;">
               <span style="display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#1b1c1c;">Add a chain for me</span>
               <span style="display:block;font-family:Inter,sans-serif;font-size:11px;color:rgba(27,28,28,0.7);margin-top:3px;">We'll draw a neutral chain to hang it from</span>
             </button>
@@ -1375,31 +1390,31 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       <div id="ring-tryon-controls" style="display:none;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:780px;">
         <!-- Row 1: Rotate — hidden for hoop earrings (see initTryOn cfg.hideRotate) -->
         <div id="ringRotateRow" style="display:flex;align-items:center;gap:12px;width:100%;max-width:400px;">
-          <span style="font-family:Inter,sans-serif;font-size:12px;color:rgba(201,168,76,0.6);user-select:none;width:36px;flex-shrink:0;">Rotate</span>
+          <span style="font-family:Inter,sans-serif;font-size:12px;color:rgba(185,226,245,0.78);user-select:none;width:36px;flex-shrink:0;">Rotate</span>
           <label for="ringRotateSlider" style="display:none;"></label>
           <input type="range" id="ringRotateSlider" class="ring-rotate-slider" min="-45" max="45" value="0"
                  oninput="ringRotation=parseInt(this.value)" style="flex:1;">
         </div>
         <!-- Row 2: Size -->
         <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:400px;">
-          <span style="font-family:Inter,sans-serif;font-size:12px;color:rgba(201,168,76,0.6);user-select:none;width:36px;flex-shrink:0;">Size</span>
+          <span style="font-family:Inter,sans-serif;font-size:12px;color:rgba(185,226,245,0.78);user-select:none;width:36px;flex-shrink:0;">Size</span>
           <button onclick="_tryOnStepSize(-1)"
-                  style="width:36px;height:36px;border:1px solid #C9A84C;color:#C9A84C;background:transparent;
+                  style="width:36px;height:36px;border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;
                          border-radius:6px;font-size:18px;cursor:pointer;line-height:1;flex-shrink:0;">−</button>
           <button onclick="_tryOnStepSize(1)"
-                  style="width:36px;height:36px;border:1px solid #C9A84C;color:#C9A84C;background:transparent;
+                  style="width:36px;height:36px;border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;
                          border-radius:6px;font-size:18px;cursor:pointer;line-height:1;flex-shrink:0;">+</button>
         </div>
         <!-- Row 3: Fit on finger -->
         <div id="ringFitRow" style="display:flex;align-items:center;gap:12px;width:100%;max-width:400px;">
-          <span id="ringFitLabel" style="font-family:Inter,sans-serif;font-size:12px;color:rgba(201,168,76,0.6);user-select:none;width:36px;flex-shrink:0;">Fit</span>
+          <span id="ringFitLabel" style="font-family:Inter,sans-serif;font-size:12px;color:rgba(185,226,245,0.78);user-select:none;width:36px;flex-shrink:0;">Fit</span>
           <label for="ringFitSlider" style="display:none;"></label>
           <input type="range" id="ringFitSlider" class="ring-rotate-slider" min="35" max="65" value="45"
                  oninput="_onFitSlider(this.value)" style="flex:1;">
         </div>
         <!-- Save -->
         <button onclick="saveRingTryOnPhoto()"
-                style="border:1px solid #C9A84C;color:#C9A84C;background:transparent;
+                style="border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;
                        height:36px;border-radius:6px;font-size:14px;font-family:Inter,sans-serif;
                        padding:0 20px;cursor:pointer;letter-spacing:0.04em;">
           Save Photo
@@ -1410,7 +1425,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
            ring + bracelet save via the canvas controls above. -->
       <div id="tryon-save-generic" style="display:none;justify-content:center;width:100%;max-width:780px;">
         <button onclick="saveTryOnPhotoGeneric()"
-                style="border:1px solid #C9A84C;color:#C9A84C;background:transparent;
+                style="border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;
                        height:36px;border-radius:6px;font-size:14px;font-family:Inter,sans-serif;
                        padding:0 20px;cursor:pointer;letter-spacing:0.04em;">
           Save Photo
@@ -1478,7 +1493,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           <div id="priceRows"></div>
 
           <!-- Bracelet: total carat coverage (display-only; count stays internal math) -->
-          <div id="braceletStoneCountPanel" style="display:none;margin:14px 0;padding:14px 16px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.35);border-radius:12px;">
+          <div id="braceletStoneCountPanel" style="display:none;margin:14px 0;padding:14px 16px;background:rgba(60,100,116,0.08);border:1px solid rgba(60,100,116,0.35);border-radius:12px;">
             <p style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#1b1c1c;margin:0;">Total stone coverage: <span id="braceletCountValue" style="color:#3c6474;">—</span></p>
             <p id="braceletCountSubtext" style="font-family:Inter,sans-serif;font-size:12px;color:#71787c;line-height:1.4;margin:6px 0 0;">Priced by total carat coverage — calculated from your length, stone size, and layout.</p>
           </div>
@@ -1713,66 +1728,41 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 <!-- ════════════════════════════
      FOOTER
 ════════════════════════════ -->
-<footer class="w-full py-24 bg-white border-t border-[#c1c7cb]/12">
-  <div class="max-w-[1600px] mx-auto px-4 md:px-16">
-    <div class="grid grid-cols-12 gap-16 mb-20">
-      <div class="col-span-12 lg:col-span-4 flex flex-col gap-8">
-        <span style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;letter-spacing:0.32em;color:#3c6474;text-transform:uppercase;">JWLZIFY</span>
-        <p class="body-copy" style="max-width:280px;color:rgba(65,72,75,0.72);">The future of high jewelry. Leading the global revolution in AI-driven bespoke craftsmanship and ethical luxury.</p>
-        <div class="flex gap-4">
-          <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#3c6474] hover:text-white transition-all" style="background:#efeded;border:1px solid rgba(193,199,203,0.3);"><span class="material-symbols-outlined" style="font-size:18px;">share</span></div>
-          <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#3c6474] hover:text-white transition-all" style="background:#efeded;border:1px solid rgba(193,199,203,0.3);"><span class="material-symbols-outlined" style="font-size:18px;">public</span></div>
-          <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#3c6474] hover:text-white transition-all" style="background:#efeded;border:1px solid rgba(193,199,203,0.3);"><span class="material-symbols-outlined" style="font-size:18px;">mail</span></div>
+<footer class="v2footer">
+  <div class="shell">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="foot-logomark" src="images/logo.png" alt="" width="44" height="44" loading="lazy">
+        <span class="foot-logo">JWLZIFY</span>
+        <p class="foot-blurb">Fine jewelry, designed by you. Lab-grown diamonds and moissanite in silver and gold, made to order.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/jwlzify/" target="_blank" rel="noopener noreferrer" aria-label="Jwlzify on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.tiktok.com/@jwlzify" target="_blank" rel="noopener noreferrer" aria-label="Jwlzify on TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6-.05-3-.55-4-1.4v6.6c0 3.4-2.4 5.9-5.7 5.9A5.6 5.6 0 0 1 5 15.4c0-3.2 2.5-5.7 5.8-5.6.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-3.5 2.4 2.6 2.6 0 0 0 2.7 2.6c1.6 0 2.6-1.1 2.6-2.9V3h3z"/></svg></a>
         </div>
       </div>
-      <div class="col-span-12 lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-        <div class="flex flex-col gap-6">
-          <p class="label" style="font-size:12px;letter-spacing:0.13em;color:#1b1c1c;font-weight:700;">Experience</p>
-          <ul class="flex flex-col gap-3">
-            <li><a href="ailab.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">The Lab</a></li>
-            <li><a href="about.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Expert Jewelers</a></li>
-            <li><a href="about.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Your Journey</a></li>
-            <li><a href="collections.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Collections</a></li>
-          </ul>
-        </div>
-        <div class="flex flex-col gap-6">
-          <p class="label" style="font-size:12px;letter-spacing:0.13em;color:#1b1c1c;font-weight:700;">Philosophy</p>
-          <ul class="flex flex-col gap-3">
-            <li><a href="about.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Ethical Sourcing</a></li>
-            <li><a href="about.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Sustainability</a></li>
-            <li><a href="about.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Blockchain Trust</a></li>
-            <li><a href="about.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Our Story</a></li>
-          </ul>
-        </div>
-        <div class="flex flex-col gap-6">
-          <p class="label" style="font-size:12px;letter-spacing:0.13em;color:#1b1c1c;font-weight:700;">Support</p>
-          <ul class="flex flex-col gap-3">
-            <li><a href="support.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Account</a></li>
-            <li><a href="support.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Order Status</a></li>
-            <li><a href="support.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Shipping &amp; Delivery</a></li>
-            <li><a href="support.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Returns &amp; Exchanges</a></li>
-            <li><a href="support.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Warranty</a></li>
-            <li><a href="support.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Authenticity</a></li>
-            <li><a href="support.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Size Guide</a></li>
-          </ul>
-        </div>
-        <div class="flex flex-col gap-6">
-          <p class="label" style="font-size:12px;letter-spacing:0.13em;color:#1b1c1c;font-weight:700;">Legal</p>
-          <ul class="flex flex-col gap-3">
-            <li><a href="legal.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Privacy Policy</a></li>
-            <li><a href="legal.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Terms &amp; Conditions</a></li>
-            <li><a href="legal.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Returns &amp; Exchanges</a></li>
-            <li><a href="legal.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Shipping Policy</a></li>
-            <li><a href="legal.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Warranty</a></li>
-            <li><a href="legal.html" class="body-copy hover:text-[#3c6474] transition-colors" style="font-size:14px;">Cookies Policy</a></li>
-          </ul>
-        </div>
+      <div class="foot-col">
+        <p class="foot-head">Help</p>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+          <li><a href="size-guide.html">Size Guide</a></li>
+          <li><a href="mailto:support@jwlzify.com">support@jwlzify.com</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <p class="foot-head">About</p>
+        <ul>
+          <li><a href="our-story.html">Our Story</a></li>
+        </ul>
       </div>
     </div>
-    <div class="pt-10 flex flex-col sm:flex-row justify-between items-center gap-4"
-         style="border-top:0.5px solid rgba(193,199,203,0.3);">
-      <p class="label" style="font-size:11px;letter-spacing:0.13em;color:rgba(65,72,75,0.5);">© 2025 JWLZIFY Holdings. All Rights Reserved.</p>
-      <p class="label" style="font-size:11px;letter-spacing:0.13em;color:rgba(65,72,75,0.5);">Crafted with Precision in Toronto &amp; Antwerp</p>
+    <div class="foot-base">
+      <div class="foot-base-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+      <p>&copy; 2026 Jwlzify</p>
     </div>
   </div>
 </footer>
@@ -2726,27 +2716,21 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-/* ── Load an incoming collection piece ("Customize This Design" / "Buy This Piece") ──
-   collections.html hands a piece over via sessionStorage: jwlz_customize_piece
-   jumps straight to the Refine step, jwlz_buy_piece straight to the Quote step.
-   Both load the design + specs through _applyIncomingPiece, so the quote sends the
-   worker the identical request the collections modal priced.
+/* ── Load an incoming collection piece ("Customize This Design") ──
+   If collections.html handed us a piece via sessionStorage, skip the blank
+   step 1 and jump straight to the Refine step with that design + specs loaded.
    No incoming piece → the AI Lab starts fresh exactly as before. */
-function _readIncomingPiece(key) {
+function _loadIncomingCollectionPiece() {
   let raw = null;
-  try { raw = sessionStorage.getItem(key); } catch (e) { return null; }
-  if (!raw) return null;
+  try { raw = sessionStorage.getItem('jwlz_customize_piece'); } catch (e) { return; }
+  if (!raw) return;
   let piece = null;
-  try { piece = JSON.parse(raw); } catch (e) { return null; }
-  try { sessionStorage.removeItem(key); } catch (e) {} // one-shot
-  return (piece && piece.imageUrl) ? piece : null;
-}
+  try { piece = JSON.parse(raw); } catch (e) { return; }
+  try { sessionStorage.removeItem('jwlz_customize_piece'); } catch (e) {} // one-shot
+  if (!piece || !piece.imageUrl) return;
 
-// Collection piece → LAB state + window.jwlSpecifications (shared by both loaders).
-function _applyIncomingPiece(piece) {
   // Map collection specs → AI Lab state. Codes already align with the AI Lab
-  // (material: 925silver/10ctgold/14ctgold, gem: lab_diamond/moissanite_vvsd, or
-  // 'none' for plain pieces, which the calc-price worker prices at $0 stones).
+  // (material: 925silver/10ctgold/14ctgold, gem: lab_diamond/natural_diamond/moissanite_vvsd).
   LAB.type     = piece.type     || LAB.type;
   LAB.material = piece.material || LAB.material;
   LAB.gem      = piece.gem ? _gateIncomingGem(piece.gem) : LAB.gem;
@@ -2756,132 +2740,24 @@ function _applyIncomingPiece(piece) {
   LAB.ringAngles     = null; // single collection image → refineImg shown; try-on falls back to imageUrl
   LAB.braceletAngles = null;
 
-  // Specs: the same numbers the collections modal priced, written where each type's
-  // flow reads them, so the quote sends the worker the identical request (and the
-  // refine prompt / try-on see the right counts and form).
-  const ws     = window.jwlSpecifications = window.jwlSpecifications || {};
-  const carats = Number(piece.carats) || 0;
-  const count  = Number(piece.stoneCount) || 0;
-  const centre = Number(piece.centreCt) || 0;
-  const nRest  = count - (centre > 0 ? 1 : 0);
-  const restCt = nRest > 0 ? +((carats - centre) / nRest).toFixed(3) : 0;
-  if (piece.grams) ws.metalGrams = piece.grams;
-  ws.totalCarats = carats;
-  ws.stoneCount  = count;
-  ws.stones      = (centre > 0 ? [centre] : []).concat(Array(Math.max(0, nRest)).fill(restCt)); // centre first
-  if (LAB.type === 'ring') {
-    ws.totalCt = carats;
-  } else if (LAB.type === 'pendant') {
-    // _applyPendantSpecs re-derives carats + mm size from these at quote/generate time.
-    userSelections.stoneCarats = carats;
-    if (piece.pendantWidthMm)  userSelections.pendantWidthMm  = piece.pendantWidthMm;
-    if (piece.pendantHeightMm) userSelections.pendantHeightMm = piece.pendantHeightMm;
-    _applyPendantSpecs();
-  } else if (LAB.type === 'earrings') {
-    // AI Lab convention: one earring is rendered (try-on mirrors it into the pair), so
-    // stoneCount/stones describe one earring; totals describe the pair.
-    const perEar = Math.round(count / 2);
-    _earForm          = piece.form || 'stud'; // try-on reads this: hoop vs stud/drop occlusion
-    _earTotalCtPair   = carats;
-    ws.earringForm    = _earForm;
-    ws.totalCtPair    = carats;
-    ws.totalStoneCount = count;
-    ws.perEarringCount = perEar;
-    ws.perStoneCt     = count ? +(carats / count).toFixed(2) : 0;
-    ws.sizeBucket     = Object.keys(EARRING_BUCKETS).find(k =>
-      ws.perStoneCt >= EARRING_BUCKETS[k].min && ws.perStoneCt <= EARRING_BUCKETS[k].max) || null;
-    ws.stoneCount     = perEar;
-    ws.stones         = Array(perEar).fill(ws.perStoneCt);
-  } else if (LAB.type === 'bracelet') {
-    // _applyBraceletSpecs re-derives carats as count × per-stone ct at quote time — give
-    // it this piece's per-stone carat (unrounded, so count × per is exactly the piece's
-    // carats) + the layout whose deterministic count matches.
-    if (count > 0) {
-      const per = carats / count;
-      const len = parseFloat(userSelections.braceletLengthIn) || 7;
-      userSelections.perStoneCarat = per;
-      userSelections.stoneSizeTier = Object.keys(BRACELET_PER_STONE_CARAT).find(k => BRACELET_PER_STONE_CARAT[k] === +per.toFixed(2));
-      userSelections.stoneLayout   = Object.keys(BRACELET_LAYOUT_DIVISOR).find(l =>
-        calcBraceletStoneCount(len, per, l) === count) || 'full';
-    }
-    _applyBraceletSpecs();
-  } else if (LAB.type === 'necklace') {
-    // Placement + chain key reproduce the collections pricing key (full → 'tennis').
-    selectedNecklacePlacement = count === 0 ? 'none' : (piece.chainStyle === 'tennis' ? 'full' : 'stations');
-    selectedChainStyle        = piece.chainStyle || null;
-    if (count > 0) selectedNecklaceCt = +(carats / count).toFixed(2);
-  }
+  // Pricing inputs so the quote matches this piece.
+  window.jwlSpecifications = window.jwlSpecifications || {};
+  if (piece.grams)            window.jwlSpecifications.metalGrams  = piece.grams;
+  if (piece.carats != null) { window.jwlSpecifications.totalCarats = piece.carats; window.jwlSpecifications.stones = piece.carats ? [piece.carats] : []; }
+  if (piece.stoneCount != null) window.jwlSpecifications.stoneCount = piece.stoneCount;
 
   // Sync the step-1 selectors + prompt so Refine / Start-Fresh stay consistent with the piece.
   const _ms = document.getElementById('materialSelect'); if (_ms && piece.material) _ms.value = piece.material;
   const _gs = document.getElementById('gemSelect');      if (_gs && piece.gem)      _gs.value = piece.gem;
   const _pa = document.getElementById('promptArea');     if (_pa && LAB.prompt)     _pa.value = LAB.prompt;
   window._lastFullPrompt = LAB.prompt;
-  return { carats, count };
-}
-
-// "Customize This Design" → Refine step.
-function _loadIncomingCollectionPiece() {
-  const piece = _readIncomingPiece('jwlz_customize_piece');
-  if (!piece) return;
-  const { carats, count } = _applyIncomingPiece(piece);
-
-  // Refine This (img2img) edits the collection photo itself.
-  fetch(piece.imageUrl).then(r => r.blob()).then(blob => {
-    const fr = new FileReader();
-    fr.onload = () => { lastGeneratedImage = fr.result.split(',')[1]; };
-    fr.readAsDataURL(blob);
-  }).catch(() => {});
 
   // Jump straight to Refine with the design shown + refine/restart controls available.
   showRefineStep();
   if (typeof showPostGenUI === 'function') showPostGenUI();
-  console.log('[AILab] loaded from collections piece:', piece.id, '| type:', LAB.type, '| metal:', LAB.material,
-    '| stone:', LAB.gem, '| carats:', carats, '| stones:', count, '| collections modal price:', piece.price,
-    '| jumped to refine step');
+  console.log('[AILab] loaded from collections piece:', piece.id, '| jumped to refine step');
 }
 window.addEventListener('DOMContentLoaded', _loadIncomingCollectionPiece);
-
-// "Buy This Piece" → a ready-made piece skips Refine + Try On and lands on the Quote
-// step, priced there by the normal quote path (same worker, so it must equal the
-// modal price). LAB carries readyMade + collectionId through "Continue to Order"
-// into submitOrder, which records them with the piece name.
-async function _loadIncomingBuyPiece() {
-  const piece = _readIncomingPiece('jwlz_buy_piece');
-  if (!piece) return;
-  const { carats, count } = _applyIncomingPiece(piece);
-  LAB.readyMade         = true;
-  LAB.collectionId      = piece.id;
-  LAB.pieceName         = piece.name || '';
-  LAB.readyMadeImageUrl = piece.imageUrl; // a later generation replaces LAB.imageUrl → no longer the ready-made piece
-
-  // The images showRefineStep would set (quote + order summary), without visiting Refine.
-  ['refineImg', 'quoteImg', 'orderThumb'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.src = LAB.imageUrl;
-  });
-
-  // The Quote step itself: live spot prices → calc-price worker → itemized rows + total.
-  await goStep(5);
-  const q = LAB.quote;
-  // The quote heading names the piece. displayPricing rewrites it on every re-price
-  // (e.g. the page's own spot-price refresh), so re-apply it while this is still the
-  // ready-made piece.
-  const headingEl = document.getElementById('quoteHeading');
-  const pieceHeading = `${LAB.pieceName} · ${typeLabel(LAB.type)}`;
-  const keepPieceHeading = () => {
-    if (LAB.readyMade && LAB.imageUrl === LAB.readyMadeImageUrl && LAB.quote && headingEl.textContent !== pieceHeading) {
-      headingEl.textContent = pieceHeading;
-    }
-  };
-  keepPieceHeading();
-  new MutationObserver(keepPieceHeading).observe(headingEl, { childList: true, characterData: true, subtree: true });
-  const quoteCents = q ? Math.round(q.total * 100) / 100 : null;
-  console.log('[AILab] ready-made piece from collections:', piece.id, '| type:', LAB.type, '| metal:', LAB.material,
-    '| stone:', LAB.gem, '| carats:', carats, '| stones:', count, '| collections modal price:', piece.price,
-    '| quote price:', quoteCents, '| match:', quoteCents != null && quoteCents === piece.price,
-    '| jumped to quote step');
-}
-window.addEventListener('DOMContentLoaded', _loadIncomingBuyPiece);
 
 /* ── Jewelry type selector ───────────────────── */
 function setType(btn, type) {
@@ -4002,7 +3878,7 @@ function _renderEnhanceToggle() {
   const ta   = document.getElementById('enhancedTextArea');
   if (!tg) return;
   tg.setAttribute('aria-checked', st.useEnhanced ? 'true' : 'false');
-  tg.style.background = st.useEnhanced ? '#C9A84C' : 'rgba(60,100,116,0.28)';
+  tg.style.background = st.useEnhanced ? '#3c6474' : 'rgba(60,100,116,0.28)';
   if (knob) knob.style.left = st.useEnhanced ? '23px' : '3px';
   if (lbl)  lbl.textContent = st.useEnhanced ? 'Use enhanced description' : 'Use my original';
   if (ta)   ta.style.opacity = st.useEnhanced ? '1' : '0.45';
@@ -6364,9 +6240,6 @@ function submitOrder(e) {
   text.textContent = 'Placing order…';
 
   const orderId = 'JWLZ-' + String(Date.now()).slice(-6);
-  // Ready-made (Buy This Piece, ~7 days) vs custom (up to 45 days): only while the
-  // ordered image is still the collection photo — a new generation makes it custom.
-  const readyMade = !!(LAB.readyMade && LAB.imageUrl === LAB.readyMadeImageUrl);
 
   if (window.JWL) {
     const fd = new FormData(e.target);
@@ -6380,9 +6253,6 @@ function submitOrder(e) {
         type:     LAB.type,
         imageUrl: LAB.imageUrl || null,
         price:    LAB.quote ? LAB.quote.total : null,
-        readyMade,
-        collectionId: readyMade ? LAB.collectionId : null,
-        pieceName:    readyMade ? LAB.pieceName : null,
       },
       customer: {
         firstName: fd.get('firstName') || '',
@@ -6713,7 +6583,7 @@ async function startTryOnCamera() {
       msg.className = 'tryon-cam-error';
       msg.style.cssText = 'color:#F8F6F2;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;font-family:Inter,sans-serif;font-size:13px;text-align:center;padding:20px;';
       msg.innerHTML = `<p style="margin-bottom:12px;line-height:1.6;">Camera access is needed for try-on.<br>Please allow camera access and try again.</p>
-        <button onclick="startTryOnCamera()" style="border:1px solid #C9A84C;color:#C9A84C;background:transparent;height:36px;border-radius:6px;font-size:14px;font-family:Inter,sans-serif;padding:0 16px;cursor:pointer;">Try Again</button>`;
+        <button onclick="startTryOnCamera()" style="border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;height:36px;border-radius:6px;font-size:14px;font-family:Inter,sans-serif;padding:0 16px;cursor:pointer;">Try Again</button>`;
       container.appendChild(msg);
     }
   }
@@ -7721,7 +7591,7 @@ function _checkPendantSizeMismatch() {
 
 /* ── Ring try-on (manual drag/resize + remove.bg) ───────────── */
 
-const _RING_FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#C9A84C" stroke-width="18" stroke-linecap="round"/></svg>`;
+const _RING_FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#b9e2f5" stroke-width="18" stroke-linecap="round"/></svg>`;
 const _RING_FALLBACK_URL = 'data:image/svg+xml,' + encodeURIComponent(_RING_FALLBACK_SVG);
 
 let _ringRafId          = null;
@@ -7988,7 +7858,7 @@ function _ringRenderLoop() {
     ctx.save();
     ctx.beginPath();
     ctx.arc(_dot.x + _dot.size / 2 + 4, _dot.y - _dot.size / 2 - 4, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#C9A84C';
+    ctx.fillStyle = '#b9e2f5';
     ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.8)';
     ctx.lineWidth = 1.5;
@@ -8268,7 +8138,7 @@ function initTryOn(cfg) {
   const hintEl = document.getElementById('tryon-hint-text');
   if (hintEl) {
     hintEl.textContent = cfg.hintText || 'Drag to position · Use +/− to resize · Fit slider to adjust occlusion';
-    hintEl.style.color = 'rgba(201,168,76,0.7)';
+    hintEl.style.color = 'rgba(185,226,245,0.8)';
     hintEl.style.opacity = '1';
     hintEl.style.transition = 'opacity 1.5s ease';
     setTimeout(() => { if (hintEl) hintEl.style.opacity = '0'; }, 5000);
@@ -8629,7 +8499,7 @@ function _mpShowTrackHint() {
     : (typeof LAB !== 'undefined' && LAB.type === 'bracelet'
         ? 'Hand detected — bracelet follows your wrist · drag to fine-tune'
         : 'Hand detected — ring follows your finger · drag to fine-tune');
-  el.style.color = 'rgba(201,168,76,0.85)';
+  el.style.color = 'rgba(185,226,245,0.85)';
   el.style.opacity = '1';
   setTimeout(() => { if (el) el.style.opacity = '0'; }, 4500);
 }
@@ -9175,7 +9045,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/cuban.jpg" alt="Cuban chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Cuban</span>
@@ -9190,7 +9060,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/rope.jpg" alt="Rope chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Rope</span>
@@ -9205,7 +9075,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/box.jpg" alt="Box chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Box</span>
@@ -9220,7 +9090,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/cable.jpg" alt="Cable chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Cable</span>
@@ -9235,7 +9105,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/choker.jpg" alt="Choker chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Choker</span>
@@ -9263,15 +9133,15 @@ function loadNecklaceForTryOn(imageUrl) {
   <div id="ringTryOnContainer">
 
     <!-- Header -->
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(201,168,76,0.15);">
-      <h3 style="font-family:'Cormorant Garamond','Playfair Display',serif;font-size:22px;font-weight:600;color:#C9A84C;margin:0;letter-spacing:0.02em;">Try On — Ring</h3>
-      <button id="ringModalClose" aria-label="Close" style="background:none;border:none;color:#C9A84C;font-size:24px;line-height:1;padding:4px 8px;cursor:pointer;opacity:0.85;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">&#215;</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(185,226,245,0.2);">
+      <h3 style="font-family:'Cormorant Garamond','Playfair Display',serif;font-size:22px;font-weight:600;color:#b9e2f5;margin:0;letter-spacing:0.02em;">Try On — Ring</h3>
+      <button id="ringModalClose" aria-label="Close" style="background:none;border:none;color:#b9e2f5;font-size:24px;line-height:1;padding:4px 8px;cursor:pointer;opacity:0.85;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">&#215;</button>
     </div>
 
     <!-- Loading state -->
     <div id="ring3DLoading" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;gap:28px;min-height:300px;">
       <div class="ring3d-pulse"></div>
-      <p id="ring3DLoadingText" style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:#C9A84C;text-align:center;margin:0;">Sculpting your ring...</p>
+      <p id="ring3DLoadingText" style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:#b9e2f5;text-align:center;margin:0;">Sculpting your ring...</p>
     </div>
 
     <!-- Canvas wrapper -->
@@ -9281,8 +9151,8 @@ function loadNecklaceForTryOn(imageUrl) {
     </div>
 
     <!-- Footer -->
-    <div id="ring3DFooter" style="display:none;padding:14px 20px;border-top:1px solid rgba(201,168,76,0.1);justify-content:flex-end;">
-      <button style="background:#C9A84C;color:#0B0F1A;border:none;border-radius:8px;height:40px;padding:0 24px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.04em;">Add to Cart</button>
+    <div id="ring3DFooter" style="display:none;padding:14px 20px;border-top:1px solid rgba(185,226,245,0.15);justify-content:flex-end;">
+      <button style="background:#b9e2f5;color:#0e1a21;border:none;border-radius:8px;height:40px;padding:0 24px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.04em;">Add to Cart</button>
     </div>
 
   </div>
@@ -9559,6 +9429,17 @@ async function startRing3DTryOn() {
 document.getElementById('ringModalClose').addEventListener('click', closeRing3DModal);
 </script>
 
+<script type="module">
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+var tries = 0;
+var t = setInterval(function () {
+  if (window._jwlAuth) {
+    clearInterval(t);
+    onAuthStateChanged(window._jwlAuth, function (u) { if (window.__jwlzV2AuthUI) window.__jwlzV2AuthUI(u); });
+  } else if (++tries > 40) { clearInterval(t); }
+}, 150);
+</script>
+<script src="assets/v2.js"></script>
 <script src="mobile-nav.js"></script>
 </body>
 </html>
