@@ -131,7 +131,7 @@
     wrap.className = 'col-imgwrap';
     var img = document.createElement('img');
     img.className = 'coll-img';
-    img.src = 'images/collections/' + item.id + '.jpg';
+    img.src = 'images/collections/' + item.id + '.jpg?v=20261103';
     img.alt = item.name;
     img.width = 800;
     img.height = 800;
@@ -266,7 +266,7 @@
     var s = item.specs || {};
     _openItem = item;
     _openMetal = s.metalCode;
-    mImg.setAttribute('src', 'images/collections/' + item.id + '.jpg');
+    mImg.setAttribute('src', 'images/collections/' + item.id + '.jpg?v=20261103');
     mImg.setAttribute('alt', item.name);
     mTitle.textContent = item.name;
     if (mCustomize) mCustomize.setAttribute('href', 'ailab.html'); // piece is passed via sessionStorage on click
@@ -314,7 +314,7 @@
       material:   metal,                         // 925silver | 10ctgold | 14ctgold (AI Lab codes)
       gem:        s.stoneType,                    // lab_diamond | natural_diamond | moissanite_vvsd | none
       style:      s.style,
-      imageUrl:   new URL('images/collections/' + _openItem.id + '.jpg', window.location.href).href,
+      imageUrl:   new URL('images/collections/' + _openItem.id + '.jpg?v=20261103', window.location.href).href,
       prompt:     _openItem.desc || _openItem.name,
       grams:      cachedGrams(_openItem, metal), // worker-derived metalGrams for this metal
       price:      cachedPrice(_openItem, metal), // the modal price, for the AI Lab's parity log
