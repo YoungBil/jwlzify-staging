@@ -1914,7 +1914,7 @@ function _ringUserText(desc) {
 // Flux 2 Pro worker — the SOLE txt2img + img2img generator (swap model by updating flux-image-worker.js FAL_MODEL)
 const ORIGINAL_SITE_HOSTS = ['jwlzify.com', 'www.jwlzify.com'];
 const V18_BACKEND = 'https://jwlzifyv18.vercel.app';
-const FLUX_WORKER_URL = ORIGINAL_SITE_HOSTS.includes(location.hostname) ? V18_BACKEND + '/api/flux-image' : (location.hostname.endsWith('.vercel.app') ? '/api/flux-image' : 'https://flux-image.sarkd333.workers.dev');
+const FLUX_WORKER_URL = 'https://flux-image.sarkd333.workers.dev';
 let _lastGenerationFailure = null;
 
 async function _readGenerationWorkerError(res) {
@@ -2025,25 +2025,29 @@ function _sgSpell(n) { return _SG_NUM_WORDS[n] || String(n); }
 async function _generateImage(prompt, initImage, opts) {
   console.log('[Gen] final prompt:', prompt);
   _lastGenerationFailure = null;
+try {
+  const headers = { 'Content-Type': 'application/json' };
+  let endpoint = FLUX_WORKER_URL;
 
-  try {
-    const headers = { 'Content-Type': 'application/json' };
-    let endpoint = FLUX_WORKER_URL;
-    if (opts?.mainImage) {
-      const auth = window._jwlAuth;
-      await auth?.authStateReady?.();
-      const user = auth?.currentUser;
-      if (!user) {
-        _lastGenerationFailure = { status: 401, code: 'main_image_sign_in_required' };
-        window.signInWithGoogle?.();
-        return null;
-      }
-      headers.Authorization = 'Bearer ' + await user.getIdToken();
-      endpoint = ORIGINAL_SITE_HOSTS.includes(location.hostname) ? V18_BACKEND + '/api/flux-image?purpose=main' : '/api/flux-image?purpose=main';
+  if (opts?.mainImage) {
+    const auth = window._jwlAuth;
+    await auth?.authStateReady?.();
+    const user = auth?.currentUser;
+
+    if (!user) {
+      _lastGenerationFailure = {
+        status: 401,
+        code: 'main_image_sign_in_required'
+      };
+      window.signInWithGoogle?.();
+      return null;
     }
-    const referenceImages = (opts && Array.isArray(opts.referenceImages))
-      ? opts.referenceImages.filter(Boolean)
-      : [];
+  }
+
+  const referenceImages = (opts && Array.isArray(opts.referenceImages))
+    ? opts.referenceImages.filter(Boolean)
+    : [];
+
     const mode = (initImage || referenceImages.length) ? 'refine' : 'generate';
     const body = { prompt: prompt, image_size: JWLImageBudget.output };
     if (initImage) body.initImage = await JWLImageBudget.prepare(initImage, JWLImageBudget.designPixels);
