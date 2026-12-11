@@ -10,62 +10,70 @@
  *     ({ finalPrice, metalCost, stoneCost, labourAndCraftsmanship, metalGrams,
  *     stoneCarats }); unknown metal/stone keys come back as per-item { error }
  *
- * Exposes window.JWLZ_PRICING = { spotPrices, fetchSpotPrices, priceBatch,
- * priceForSpec, priceDetail, KARAT_PURITY }. All pricing functions are ASYNC.
+ * Exposes window.JWLZ_PRICING = { spotPrices, lastQuoteMeta, fetchSpotPrices,
+ * priceBatch, priceForSpec, priceDetail, KARAT_PURITY }. All pricing functions are ASYNC.
  */
 (function (root) {
   'use strict';
 
-  var TROY = 31.1034768;
-  var FALLBACK_PRICES = { silverPerOz: 32.50, goldPerOz: 3300.00 };
   var KARAT_PURITY = { '14ct': 0.583, '10ct': 0.417 }; // 925 silver = 0.925 (applied inline)
 
   var spotPrices = {
-    silverPerGram:   (FALLBACK_PRICES.silverPerOz / TROY) * 0.925,
-    gold10ctPerGram: (FALLBACK_PRICES.goldPerOz / TROY) * KARAT_PURITY['10ct'],
-    gold14ctPerGram: (FALLBACK_PRICES.goldPerOz / TROY) * KARAT_PURITY['14ct'],
-    source: 'fallback', fetchedAt: null
+    silverPerGram: null,
+    gold10ctPerGram: null,
+    gold14ctPerGram: null,
+    source: 'unavailable', fetchedAt: null
   };
 
-  // Live metal prices (USD/g) — same workers + parsing as the AI Lab.
+  // Public/diagnostic spot fetch. Quotes themselves never use these values —
+  // calc-price verifies live metal feeds server-side. Require explicit USD/g metadata so
+  // a stale legacy worker returning a bare numeric value cannot be accepted.
   async function fetchSpotPrices() {
-    var silverOk = false, goldOk = false;
+    async function readVerifiedWorker(url, metal) {
+      var r = await fetch(url, { cache: 'no-store' });
+      var d = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error((d && d.error) || ('HTTP ' + r.status));
+      if (!d || !['metals.dev','xaus.com'].includes(d.source) || d.currency !== 'USD' || d.unit !== 'g' || d.metal !== metal) {
+        throw new Error('unverified ' + metal + ' spot payload');
+      }
+      return d;
+    }
+
     var results = await Promise.allSettled([
-      fetch('https://silver-price.sarkd333.workers.dev', { cache: 'no-store' }).then(function (r) { return r.json(); }),
-      fetch('https://gold-price.sarkd333.workers.dev',   { cache: 'no-store' }).then(function (r) { return r.json(); })
+      readVerifiedWorker('https://silver-price.sarkd333.workers.dev', 'silver'),
+      readVerifiedWorker('https://gold-price.sarkd333.workers.dev', 'gold')
     ]);
     var silverResult = results[0], goldResult = results[1];
+    var silverOk = false, goldOk = false;
 
     if (silverResult.status === 'fulfilled') {
-      var d = silverResult.value || {};
-      var rawField = (d.pricePerGram != null) ? d.pricePerGram
-                   : (d.price_per_gram != null) ? d.price_per_gram
-                   : (d.pricePerOz != null) ? d.pricePerOz
-                   : (d.price_per_oz != null) ? d.price_per_oz
-                   : (d.price != null) ? d.price
-                   : (d.silver != null) ? d.silver : d.silverPrice;
-      var isOz = (d.pricePerOz !== undefined || d.price_per_oz !== undefined || d.unit === 'oz' || d.per === 'oz');
-      var silverPerGram = (rawField > 0) ? (isOz ? rawField / TROY : rawField) : null;
-      if (silverPerGram > 0) { spotPrices.silverPerGram = silverPerGram * 0.925; silverOk = true; }
+      var silverPerGram = Number(silverResult.value && silverResult.value.price);
+      if (silverPerGram > 0 && Number.isFinite(silverPerGram)) {
+        spotPrices.silverPerGram = silverPerGram * 0.925;
+        silverOk = true;
+      }
     } else {
-      console.warn('[Pricing] silver-price worker failed:', silverResult.reason && silverResult.reason.message);
+      console.warn('[Pricing] silver spot unavailable/unverified:', silverResult.reason && silverResult.reason.message);
     }
 
     if (goldResult.status === 'fulfilled') {
-      var goldPerGram = goldResult.value && goldResult.value.price; // pure 24ct USD/g
-      if (goldPerGram > 0) {
+      var goldPerGram = Number(goldResult.value && goldResult.value.price);
+      if (goldPerGram > 0 && Number.isFinite(goldPerGram)) {
         spotPrices.gold10ctPerGram = goldPerGram * KARAT_PURITY['10ct'];
         spotPrices.gold14ctPerGram = goldPerGram * KARAT_PURITY['14ct'];
         goldOk = true;
       }
     } else {
-      console.warn('[Pricing] gold-price worker failed:', goldResult.reason && goldResult.reason.message);
+      console.warn('[Pricing] gold spot unavailable/unverified:', goldResult.reason && goldResult.reason.message);
     }
 
-    if (silverOk || goldOk) { spotPrices.source = 'cloudflare-worker-usd'; spotPrices.fetchedAt = new Date().toISOString(); }
-    if (!silverOk) spotPrices.silverPerGram = 0.97;                                  // USD/g fallback
-    if (!goldOk) { spotPrices.gold10ctPerGram = 44.24; spotPrices.gold14ctPerGram = 61.86; } // USD/g fallbacks
-    if (!spotPrices.fetchedAt) { spotPrices.source = 'fallback-usd'; spotPrices.fetchedAt = new Date().toISOString(); }
+    if (!silverOk) spotPrices.silverPerGram = null;
+    if (!goldOk) {
+      spotPrices.gold10ctPerGram = null;
+      spotPrices.gold14ctPerGram = null;
+    }
+    spotPrices.source = (silverOk && goldOk) ? 'verified-workers-usd-g' : 'unavailable';
+    spotPrices.fetchedAt = new Date().toISOString();
     return spotPrices;
   }
 
@@ -90,21 +98,54 @@
   // Resolves to an array aligned with `specs`; each entry is either
   // { finalPrice, metalCost, stoneCost, labourAndCraftsmanship, metalGrams,
   // stoneCarats } or { error } (unknown metal/stone keys are rejected loudly).
-  function priceBatch(specs) {
-    return fetch(CALC_PRICE_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: specs.map(_toWorkerItem) })
-    }).then(function (res) {
-      if (!res.ok) throw new Error('calc-price HTTP ' + res.status);
-      return res.json();
-    }).then(function (data) {
+  async function priceBatch(specs) {
+    var items = specs.map(_toWorkerItem);
+    var primaryError = null;
+    try {
+      var res = await fetch(CALC_PRICE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: items })
+      });
+      var raw = await res.text();
+      var data = null;
+      try { data = raw ? JSON.parse(raw) : null; } catch (_) {}
+      if (!res.ok) throw new Error((data && (data.error || data.detail)) || ('calc-price HTTP ' + res.status));
       if (!data || Object.prototype.toString.call(data.results) !== '[object Array]') {
         throw new Error('calc-price: malformed response');
       }
+      var meta = data.meta || null;
+      var sourceOk = meta && ['metals.dev', 'xaus.com'].indexOf(meta.spotSource) !== -1;
+      var metaOk = sourceOk && meta.currency === 'USD' && meta.unit === 'g' && meta.spotTimestamp;
+      var liveRateFailure = data.results.some(function (r) {
+        return r && r.error && /live .* price unavailable|metal price unavailable/i.test(String(r.error));
+      });
+      if (!metaOk) throw new Error('calc-price: unverified/legacy spot response');
+      if (liveRateFailure) throw new Error('calc-price: live metal price unavailable');
+      root.JWLZ_PRICING.lastQuoteMeta = meta;
       return data.results;
-    });
+    } catch (err) {
+      primaryError = err;
+      console.warn('[Pricing] calc-price unavailable; trying live client fallback:', err && err.message);
+    }
+
+    if (root.JWLZ_QUOTE_FALLBACK && root.JWLZ_DISABLE_CLIENT_PRICE_FALLBACK !== true) {
+      try {
+        var fallbackData = await root.JWLZ_QUOTE_FALLBACK.priceItems(items);
+        if (!fallbackData || Object.prototype.toString.call(fallbackData.results) !== '[object Array]') {
+          throw new Error('client fallback: malformed response');
+        }
+        root.JWLZ_PRICING.lastQuoteMeta = fallbackData.meta || null;
+        return fallbackData.results;
+      } catch (fallbackErr) {
+        throw new Error('pricing unavailable — primary: '
+          + String(primaryError && primaryError.message || primaryError || 'failed')
+          + '; fallback: ' + String(fallbackErr && fallbackErr.message || fallbackErr || 'failed'));
+      }
+    }
+    throw primaryError || new Error('pricing unavailable');
   }
+
   // ASYNC: full display breakdown for one spec (throws on unknown metal/stone key).
   function priceDetail(o) {
     return priceBatch([o]).then(function (results) {
@@ -118,6 +159,7 @@
 
   root.JWLZ_PRICING = {
     spotPrices: spotPrices,
+    lastQuoteMeta: null,
     fetchSpotPrices: fetchSpotPrices,
     priceBatch: priceBatch,
     priceForSpec: priceForSpec,

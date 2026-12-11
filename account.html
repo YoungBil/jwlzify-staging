@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <script src="assets/clean-url.js"></script>
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="favicon_transparent.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>My Account | Jwlzify</title>
-<meta property="og:title" content="My Account | Jwlzify">
+<title>Jwlzify</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>
 tailwind.config = {
@@ -29,7 +29,7 @@ tailwind.config = {
 }
 </script>
 <style>
-nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: blur(20px) !important; box-shadow: 0 1px 0 rgba(0,0,0,0.06) !important; border-bottom: none !important; }
+main nav, main header { background: rgba(255,255,255,0.97) !important; backdrop-filter: blur(20px) !important; box-shadow: 0 1px 0 rgba(0,0,0,0.06) !important; border-bottom: none !important; }
 .nav-link { color: #1b1c1c !important; border-bottom: 2px solid transparent !important; transition: color 0.25s ease, border-color 0.25s ease; }
 .nav-link:hover { color: #3c6474 !important; border-bottom: 2px solid rgba(60,100,116,0.5) !important; }
 .brand-logo { color: #1b1c1c !important; }
@@ -50,40 +50,49 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
 .status-shipped   { background: #d1fae5; color: #065f46; }
 .status-delivered { background: #ede9fe; color: #4c1d95; }
 </style>
+<link rel="stylesheet" href="assets/ailab-skin.css">
+<link rel="stylesheet" href="assets/integration.css">
 </head>
-<body class="bg-[#fbf9f9] text-[#1b1c1c] min-h-screen">
+<body class="page-inner bg-[#fbf9f9] text-[#1b1c1c] min-h-screen">
 
 <!-- NAV -->
-<header class="fixed top-0 w-full z-50" id="siteHeader">
-  <nav id="mainNav" class="flex justify-between items-center w-full max-w-[1600px] mx-auto px-4 md:px-16 py-5">
-    <div class="flex items-center gap-10">
-      <a href="./" class="brand-logo" style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;">JWLZIFY</a>
-      <div class="hidden lg:flex items-center gap-8">
-        <a href="./"       class="nav-link">Home</a>
-        <a href="collections" class="nav-link">Collections</a>
-        <a href="ailab"       class="nav-link">AI Lab</a>
-        <a href="about"       class="nav-link">About Us</a>
-        <a href="support"     class="nav-link">Support</a>
-      </div>
-    </div>
-    <div class="flex items-center gap-5">
-      <div class="hidden lg:flex items-center">
-        <button id="signInBtn" onclick="signInWithGoogle()"
-          style="font-family:Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.08em;background:transparent;border:none;cursor:pointer;padding:6px 0;transition:color 0.2s ease;">Sign In</button>
-        <div id="userMenu" style="display:none;align-items:center;gap:8px;position:relative;cursor:pointer;" onclick="toggleDropdown()">
-          <img id="userAvatar" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid rgba(60,100,116,0.3);" src="" alt="avatar">
-          <span id="userName" style="font-family:Inter;font-size:13px;font-weight:500;"></span>
-          <div id="userDropdown" style="display:none;position:absolute;top:calc(100% + 12px);right:0;background:white;border:0.5px solid rgba(193,199,203,0.6);border-radius:12px;padding:8px;min-width:160px;box-shadow:0 8px 32px rgba(0,0,0,0.08);z-index:1000;">
-            <button onclick="signOut()" style="width:100%;text-align:left;padding:10px 14px;font-family:Inter;font-size:13px;color:#1b1c1c;background:transparent;border:none;border-radius:8px;cursor:pointer;transition:background 0.15s ease;" onmouseover="this.style.background='#f5f3f3'" onmouseout="this.style.background='transparent'">Sign Out</button>
-          </div>
-        </div>
-      </div>
-      <a href="ailab">
-        <button id="navGenerateBtn" class="active:scale-95">GENERATE</button>
-      </a>
-    </div>
+<header id="v2nav">
+  <a class="nav-logo" href="./">JWLZIFY</a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="collections">COLLECTIONS</a>
+    <a href="ailab">AI LAB</a>
+    <a href="our-story">OUR STORY</a>
+    <a href="faq">SUPPORT</a>
   </nav>
+  <div class="nav-right">
+    <button id="signInLink" class="nav-signin" onclick="__jwlzV2AccountClick()" title="Sign In">Sign In</button>
+    <a class="nav-generate" href="ailab">GENERATE</a>
+  </div>
+  <button class="nav-burger" id="menuOpen" aria-label="Menu" aria-expanded="false">
+    <span class="material-symbols-outlined">menu</span>
+  </button>
 </header>
+
+<div id="v2menu" role="dialog" aria-label="Menu">
+  <div class="menu-head">
+    <span class="nav-logo">JWLZIFY</span>
+    <button class="menu-close" id="menuClose" aria-label="Close menu">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <nav class="menu-links" aria-label="Mobile">
+    <a href="collections">Collections</a>
+    <a href="ailab">AI Lab</a>
+    <a href="our-story">Our Story</a>
+    <a href="faq">Support</a>
+  </nav>
+  <div class="menu-foot">
+    <button id="menuSignIn" class="menu-signin" onclick="__jwlzV2AccountClick()">Sign In</button>
+    <a class="menu-generate" href="ailab">GENERATE</a>
+  </div>
+</div>
+
+
 
 <!-- MAIN -->
 <main class="pt-28 pb-20 px-4 md:px-16 max-w-[1200px] mx-auto">
@@ -106,7 +115,7 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
         <p style="font-family:'Playfair Display',serif;font-size:26px;font-weight:600;margin:0 0 2px;" id="profileName"></p>
         <p style="font-family:Inter,sans-serif;font-size:13px;color:#6b7280;margin:0;" id="profileEmail"></p>
       </div>
-      <button onclick="window.signOut().then(()=>location.href='./')"
+      <button onclick="window.signOut().then(()=>location.href='index.html')"
         style="margin-left:auto;font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:#6b7280;background:transparent;border:1px solid #e5e7eb;border-radius:8px;padding:8px 16px;cursor:pointer;">
         Sign Out
       </button>
@@ -155,7 +164,7 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
       <div id="designsLoading" style="text-align:center;padding:48px;color:#9ca3af;font-family:Inter,sans-serif;font-size:14px;">Loading designs…</div>
       <div id="designsEmpty"   style="display:none;text-align:center;padding:48px;">
         <span class="material-symbols-outlined" style="font-size:40px;color:#d1d5db;">diamond</span>
-        <p style="font-family:Inter,sans-serif;font-size:14px;color:#9ca3af;margin-top:12px;">No saved designs yet.<br>Head to the <a href="ailab" style="color:#3c6474;">AI Lab</a> to create your first piece.</p>
+        <p style="font-family:Inter,sans-serif;font-size:14px;color:#9ca3af;margin-top:12px;">No saved designs yet.<br>Head to the <a href="ailab.html" style="color:#3c6474;">AI Lab</a> to create your first piece.</p>
       </div>
       <div id="designsGrid" class="card-grid" style="display:none;"></div>
     </div>
@@ -165,7 +174,7 @@ nav, header { background: rgba(255,255,255,0.97) !important; backdrop-filter: bl
       <div id="ordersLoading" style="text-align:center;padding:48px;color:#9ca3af;font-family:Inter,sans-serif;font-size:14px;">Loading orders…</div>
       <div id="ordersEmpty"   style="display:none;text-align:center;padding:48px;">
         <span class="material-symbols-outlined" style="font-size:40px;color:#d1d5db;">local_shipping</span>
-        <p style="font-family:Inter,sans-serif;font-size:14px;color:#9ca3af;margin-top:12px;">No orders yet.<br>Place a bespoke commission in the <a href="ailab" style="color:#3c6474;">AI Lab</a>.</p>
+        <p style="font-family:Inter,sans-serif;font-size:14px;color:#9ca3af;margin-top:12px;">No orders yet.<br>Place a bespoke commission in the <a href="ailab.html" style="color:#3c6474;">AI Lab</a>.</p>
       </div>
       <div id="ordersList" style="display:none;display:flex;flex-direction:column;gap:14px;"></div>
     </div>
@@ -346,6 +355,7 @@ async function loadSavedDesigns(uid) {
         sessionStorage.setItem('jwlzify_load_design', JSON.stringify({
           designName:   data.designName   || '',
           imageDataUrl: data.imageDataUrl || '',
+          collectionRefineNeedsSpecs: !!data.collectionRefineNeedsSpecs,
           docId:        docSnap.id,
           type:         data.type         || '',
           style:        data.style        || '',
@@ -353,7 +363,7 @@ async function loadSavedDesigns(uid) {
           gem:          data.gem          || '',
           prompt:       data.prompt       || ''
         }));
-        location.href = 'ailab';
+        location.href = 'ailab.html';
       });
 
       card.querySelector('.jwl-del-btn').addEventListener('click', async (e) => {
@@ -453,6 +463,44 @@ window.changePassword = async function () {
   }
 };
 </script>
-<script src="mobile-nav.js"></script>
+<script src="assets/v2.js"></script>
+<footer class="v2footer">
+  <div class="shell">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="foot-logomark" src="images/logo.png" alt="" width="44" height="44" loading="lazy">
+        <span class="foot-logo">JWLZIFY</span>
+        <p class="foot-blurb">Fine jewelry, designed by you. Lab-grown diamonds and moissanite in silver and gold, made to order.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/jwlzify/" target="_blank" rel="noopener noreferrer" aria-label="Jwlzify on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.tiktok.com/@jwlzify" target="_blank" rel="noopener noreferrer" aria-label="Jwlzify on TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6-.05-3-.55-4-1.4v6.6c0 3.4-2.4 5.9-5.7 5.9A5.6 5.6 0 0 1 5 15.4c0-3.2 2.5-5.7 5.8-5.6.3 0 .6 0 .9.1v3.2a2.6 2.6 0 0 0-3.5 2.4 2.6 2.6 0 0 0 2.7 2.6c1.6 0 2.6-1.1 2.6-2.9V3h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <p class="foot-head">Help</p>
+        <ul>
+          <li><a href="contact">Contact Us</a></li>
+          <li><a href="faq">FAQ</a></li>
+          <li><a href="shipping-returns">Shipping &amp; Returns</a></li>
+          <li><a href="size-guide">Size Guide</a></li>
+          <li><a href="mailto:support@jwlzify.com">support@jwlzify.com</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <p class="foot-head">About</p>
+        <ul>
+          <li><a href="our-story">Our Story</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <div class="foot-base-links">
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+      </div>
+      <p>&copy; 2026 Jwlzify</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

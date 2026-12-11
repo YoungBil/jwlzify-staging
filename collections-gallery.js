@@ -1,17 +1,17 @@
 /*
  * collections-gallery.js — renders the Collections gallery from
  * window.COLLECTION_ITEMS (collections-data.js). Handles:
- *   - category filtering (sidebar tabs) — every piece in a category renders at once
+ *   - category filtering (sidebar tabs)
+ *   - show 6 first, "Explore More" reveals the remaining 12 (and "Show Less")
  *   - lazy images + shimmer + fade-in + branded fallback
- *   - the spec detail modal + its two AI Lab handoffs:
- *       "Buy This Piece"         → sessionStorage jwlz_buy_piece       → AI Lab Quote step
- *       "Customize This Design"  → sessionStorage jwlz_customize_piece → AI Lab Refine step
+ *   - the spec detail modal
  */
 (function () {
   'use strict';
 
   var ITEMS = window.COLLECTION_ITEMS || [];
   var grid       = document.getElementById('galleryGrid');
+  var exploreBtn = document.getElementById('exploreMoreBtn');
   var filterBtns = document.getElementById('filterBtns');
   if (!grid || !filterBtns) return;
 
@@ -19,16 +19,16 @@
     'rings': 'ring', 'pendants': 'pendant', 'earrings': 'earring',
     'bracelets': 'bracelet', 'necklace-sets': 'necklace'
   };
+  var INITIAL = 6;
   var currentCategory = 'ring';
+  var expanded = false;
 
   // ── Pricing (shared AI Lab formula via pricing.js) + locked metal options ──
   var P = window.JWLZ_PRICING;
-  // `phrase` is how each item's desc names its default metal (collections-data.js),
-  // so the AI Lab prompt can be re-worded for the metal picked in the modal.
   var METAL_OPTIONS = [
-    { code: '925silver', display: '925 Sterling Silver', karat: '925', phrase: '925 sterling silver' },
-    { code: '10ctgold',  display: '10k Gold',            karat: '10k', phrase: '10k yellow gold' },
-    { code: '14ctgold',  display: '14k Gold',            karat: '14k', phrase: '14k yellow gold' }
+    { code: '925silver', display: '925 Sterling Silver', karat: '925' },
+    { code: '10ctgold',  display: '10k Gold',            karat: '10k' },
+    { code: '14ctgold',  display: '14k Gold',            karat: '14k' }
   ];
   console.log('[Collections] metal options locked to: 925 silver, 10k gold, 14k gold');
 
@@ -39,26 +39,23 @@
   // Pricing happens in the calc-price worker (server-side formula). One BATCH
   // request prices a whole category render; results are cached per item+metal so
   // tab flips and modal re-opens don't refetch.
-  var _priceCache = {};   // "itemId|metalCode" → { price: USD to the cent, grams: worker-derived }
+  var _priceCache = {};   // "itemId|metalCode" → { price: rounded USD, grams: worker-derived }
   function cacheKey(item, metalCode) { return item.id + '|' + metalCode; }
   // Style → chain/structure KEY for the worker's weight model. Names only — the
   // grams-per-cm numbers live in the calc-price worker, never in client code.
-  // Keys mirror what the AI Lab sends for the same piece (_pricingGeomFields): every
-  // bracelet prices as a 'tennis' band (the AI Lab always sends 'tennis'), a
-  // continuous-line necklace as 'tennis', other necklaces as their own chain key
-  // (an AI Lab chain-style id) — so the Buy / Customize handoffs quote identically.
-  var BRACELET_CHAIN_KEY = 'tennis';
-  var NECKLACE_CHAIN_KEY = { 'Tennis': 'tennis', 'Wave Tennis': 'tennis', 'Cuban Link': 'cuban', 'Rope': 'rope' };
-  // Pendant plate size = the AI Lab's default pendant size (_pendantDims), so the worker
-  // derives pendant grams here exactly as it does for that pendant in the AI Lab.
-  var PENDANT_SIZE_MM = { w: 15, h: 20 };
+  var CHAIN_STYLE_KEY = {
+    bracelet: { 'Tennis': 'tennis', 'Line': 'line', 'Link': 'link', 'Wrap': 'wrap', 'Cuff': 'cuff',
+                'Bangle': 'bangle', 'Hinge Cuff': 'cuff', 'Rope': 'rope', 'Bolo': 'bolo', 'Mesh': 'mesh' },
+    necklace: { 'Pendant': 'cable', 'Chain': 'cable', 'Layered': 'layered', 'Collar': 'collar',
+                'Tennis': 'tennis', 'Lariat': 'lariat', 'Station': 'station', 'Rope': 'rope',
+                'Rivière': 'riviere', 'Choker': 'choker' }
+  };
   function specOf(item, metalCode) {
     var s = item.specs || {};
     var o = { metalCode: metalCode || s.metalCode, stoneCode: s.stoneType,
               jewelryType: s.jewelryType, carats: s.carats, stoneCount: s.stoneCount };
-    if (item.category === 'bracelet') o.chainStyle = BRACELET_CHAIN_KEY;
-    if (item.category === 'necklace') o.chainStyle = NECKLACE_CHAIN_KEY[s.style] || 'cable';
-    if (item.category === 'pendant') { o.pendantWidthMm = PENDANT_SIZE_MM.w; o.pendantHeightMm = PENDANT_SIZE_MM.h; }
+    var map = CHAIN_STYLE_KEY[item.category];
+    if (map && map[s.style]) o.chainStyle = map[s.style];
     return o;
   }
   // Price item+metal pairs in ONE worker request; fills _priceCache. Resolves when done.
@@ -72,8 +69,7 @@
             console.warn('[Collections] price unavailable:', p.item.id, '| metal:', p.metal, '|', r && r.error);
             return;
           }
-          // To the cent — the AI Lab quote shows the same worker price to the cent.
-          var price = Math.round(r.finalPrice * 100) / 100;
+          var price = Math.round(r.finalPrice);
           console.log('[Collections] price | item:', p.item.id, '| metal:', p.metal,
             '| stone:', (p.item.specs || {}).stoneType, '| grams:', r.metalGrams, '| finalPrice:', price);
           if (price < 50 || price > 100000) {
@@ -93,10 +89,7 @@
     var c = _priceCache[cacheKey(item, metalCode)];
     return (c != null && c.grams != null) ? c.grams : null;
   }
-  function fmtPrice(n) {
-    return (n == null) ? '—'
-      : '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
-  }
+  function fmtPrice(n) { return (n == null) ? '—' : '$' + n.toLocaleString('en-US') + ' USD'; }
 
   // ── Sidebar counts -> real number of items per category ──
   Array.prototype.forEach.call(filterBtns.querySelectorAll('.coll-filter-btn'), function (btn) {
@@ -126,9 +119,9 @@
   }
 
   // ── Build one card ──
-  function makeCard(item) {
+  function makeCard(item, index) {
     var card = document.createElement('div');
-    card.className = 'col-card';
+    card.className = 'col-card' + (index >= INITIAL ? ' col-extra' : '');
     card.setAttribute('data-id', item.id);
     card.setAttribute('data-category', item.category);
 
@@ -163,12 +156,13 @@
     return card;
   }
 
-  // ── Render a category (every piece at once) ──
+  // ── Render a category (resets to first 6 + button) ──
   function render(category) {
     currentCategory = category;
+    expanded = false;
     grid.innerHTML = '';
     var items = ITEMS.filter(function (it) { return it.category === category; });
-    items.forEach(function (it) { grid.appendChild(makeCard(it)); });
+    items.forEach(function (it, i) { grid.appendChild(makeCard(it, i)); });
 
     // ONE batch request for every not-yet-cached price in this category, then fill
     // the card price lines (skipped entirely when the whole category is cached).
@@ -184,8 +178,31 @@
         });
     }
 
-    console.log('[Collections] category selected:', category, '| items shown:', items.length);
+    if (items.length > INITIAL) {
+      exploreBtn.style.display = '';
+      exploreBtn.textContent = 'EXPLORE MORE MASTERPIECES →';
+      exploreBtn.classList.remove('is-expanded');
+    } else {
+      exploreBtn.style.display = 'none';
+    }
+    console.log('[Collections] category selected:', category, '| items shown:', Math.min(INITIAL, items.length));
   }
+
+  // ── Explore more / show less ──
+  function expand() {
+    expanded = true;
+    Array.prototype.forEach.call(grid.querySelectorAll('.col-extra'), function (c) { c.classList.add('show'); });
+    exploreBtn.textContent = 'SHOW LESS ↑';
+    exploreBtn.classList.add('is-expanded');
+    console.log('[Collections] explore more:', currentCategory, '| now showing 18');
+  }
+  function collapse() {
+    expanded = false;
+    Array.prototype.forEach.call(grid.querySelectorAll('.col-extra'), function (c) { c.classList.remove('show'); });
+    exploreBtn.textContent = 'EXPLORE MORE MASTERPIECES →';
+    exploreBtn.classList.remove('is-expanded');
+  }
+  exploreBtn.addEventListener('click', function () { expanded ? collapse() : expand(); });
 
   // ── Scroll to the top of the collections section (accounts for sticky header) ──
   function scrollToCollectionsTop() {
@@ -206,7 +223,7 @@
     if (!btn) return;
     Array.prototype.forEach.call(filterBtns.querySelectorAll('.coll-filter-btn'), function (b) { b.classList.remove('active'); });
     btn.classList.add('active');
-    render(FILTER_TO_CATEGORY[btn.getAttribute('data-filter')]);
+    render(FILTER_TO_CATEGORY[btn.getAttribute('data-filter')]); // resets to first 6 + button
     scrollToCollectionsTop();
     console.log('[Collections] category changed, scrolled to top');
   });
@@ -217,7 +234,6 @@
   var mTitle     = document.getElementById('specsModalTitle');
   var mList      = document.getElementById('specsModalList');
   var mCustomize = document.getElementById('specsCustomizeBtn');
-  var mBuy       = document.getElementById('specsBuyBtn');
   var mMetalSel  = document.getElementById('specsMetalSelect');
   var mPrice     = document.getElementById('specsPrice');
   // Material/Karat are driven by the selected metal; price is computed (no static range row).
@@ -275,9 +291,7 @@
     mImg.setAttribute('src', 'images/collections/' + item.id + '.jpg');
     mImg.setAttribute('alt', item.name);
     mTitle.textContent = item.name;
-    // The piece is passed via sessionStorage on click; both links go to the AI Lab.
-    if (mCustomize) mCustomize.setAttribute('href', 'ailab.html');
-    if (mBuy) mBuy.setAttribute('href', 'ailab.html');
+    if (mCustomize) mCustomize.setAttribute('href', 'ailab.html'); // piece is passed via sessionStorage on click
     renderSpecList(item, _openMetal);
     renderMetalSelect(_openMetal);
     renderPrice(item, _openMetal);
@@ -306,53 +320,26 @@
     renderPrice(_openItem, _openMetal);
   });
 
-  // The open piece (with the metal selected in the modal) as the AI Lab handoff payload.
-  // Carries every pricing input the modal price used, so the AI Lab quote re-prices
-  // the same spec through the same worker.
-  function piecePayload(item, metal) {
-    var s = item.specs || {};
-    var geo = specOf(item, metal);
-    // desc names the default metal; re-word it for the selected one.
-    var prompt = item.desc || item.name;
-    if (metal !== s.metalCode) prompt = prompt.split(metalOf(s.metalCode).phrase).join(metalOf(metal).phrase);
-    return {
-      id:         item.id,
-      name:       item.name,
-      type:       s.jewelryType,                 // ring | pendant | earrings | bracelet | necklace
-      material:   metal,                         // 925silver | 10ctgold | 14ctgold (AI Lab codes)
-      gem:        s.stoneType,                   // lab_diamond | moissanite_vvsd | none
-      style:      s.style,
-      imageUrl:   new URL('images/collections/' + item.id + '.jpg', window.location.href).href,
-      prompt:     prompt,
-      grams:      cachedGrams(item, metal),      // worker-derived metalGrams for this metal
-      price:      cachedPrice(item, metal),      // the modal price (Buy: the price shown; Customize: parity log)
-      carats:     s.carats,
-      stoneCount: s.stoneCount,
-      form:       s.form,                        // earrings only: stud | hoop | drop
-      chainStyle: geo.chainStyle,                // bracelet / necklace weight key
-      pendantWidthMm:  geo.pendantWidthMm,       // pendant plate size
-      pendantHeightMm: geo.pendantHeightMm
-    };
-  }
-
-  // "Buy This Piece" → the ready-made piece goes straight to the AI Lab Quote step
-  // (re-priced there through the same worker). Written synchronously before the <a> navigates.
-  if (mBuy) mBuy.addEventListener('click', function () {
-    if (!_openItem) return;
-    var payload = piecePayload(_openItem, _openMetal || _openItem.specs.metalCode);
-    payload.readyMade = true;
-    try { sessionStorage.setItem('jwlz_buy_piece', JSON.stringify(payload)); } catch (e) {}
-    console.log('[Collections] buy → AI Lab order:', _openItem.id, '| metal:', payload.material,
-      '| modal price:', payload.price, '| grams:', payload.grams);
-  });
-
-  // "Customize This Design" → the piece loads straight into the AI Lab Refine step.
+  // "Customize This Design" → hand this piece (with the selected metal) to the AI Lab,
+  // which loads it straight into the Refine step. Written synchronously before the <a> navigates.
   if (mCustomize) mCustomize.addEventListener('click', function () {
     if (!_openItem) return;
-    var payload = piecePayload(_openItem, _openMetal || _openItem.specs.metalCode);
+    var s = _openItem.specs || {};
+    var payload = {
+      id:         _openItem.id,
+      type:       s.jewelryType,                 // ring | pendant | earrings | bracelet | necklace
+      material:   _openMetal || s.metalCode,     // 925silver | 10ctgold | 14ctgold (AI Lab codes)
+      gem:        s.stoneType,                    // lab_diamond | natural_diamond | moissanite_vvsd | none
+      style:      s.style,
+      imageUrl:   'images/collections/' + _openItem.id + '.jpg',
+      grams:      s.grams,
+      carats:     s.carats,
+      stoneCount: s.stoneCount,
+      name:       _openItem.name,
+      prompt:     _openItem.desc || _openItem.name
+    };
     try { sessionStorage.setItem('jwlz_customize_piece', JSON.stringify(payload)); } catch (e) {}
-    console.log('[Collections] customize → AI Lab refine:', _openItem.id, '| metal:', payload.material,
-      '| modal price:', payload.price, '| grams:', payload.grams);
+    console.log('[Collections] customize → AI Lab refine:', _openItem.id, '| metal:', payload.material);
   });
 
   // ── Init ──

@@ -1,0 +1,10 @@
+﻿JWLZIFY V18 — GitHub Pages upload
+
+1. Extract this ZIP on your computer.
+2. In the GitHub repository that publishes jwlzify.com, choose Add file > Upload files.
+3. Upload the extracted FILES and FOLDERS at the repository root. Do not upload this ZIP as a single file.
+4. Keep CNAME containing jwlzify.com. Commit the upload to master.
+
+Backend requirement: the static site calls https://jwlzifyv18.vercel.app/api/flux-image for image generation and main-image quota handling. Keep the V18 Vercel API deployment and its required FAL_KEY and FIREBASE_SERVICE_ACCOUNT_JSON environment variables configured. GitHub Pages cannot run API/server functions.
+
+This package excludes local environment files, Vercel project metadata, node_modules, and Vercel-only API source folders. The backend source remains in the original jwlzifyV18 project folder.

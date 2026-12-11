@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JWLZIFY Quote Health</title>
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:#f7f6f2;color:#1b1c1c;margin:0;padding:32px}
+main{max-width:760px;margin:auto;background:white;border:1px solid #ddd;border-radius:16px;padding:28px}
+h1{font-family:Georgia,serif;margin-top:0}.row{padding:14px 0;border-bottom:1px solid #eee}.ok{color:#16784a}.bad{color:#b3402a}code{background:#f2f2f2;padding:2px 5px;border-radius:5px}pre{white-space:pre-wrap;word-break:break-word;background:#f6f6f6;padding:12px;border-radius:8px;font-size:12px}button{padding:11px 16px;border:0;border-radius:9px;background:#1b1c1c;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Quote health check</h1>
+<p>This page checks the deployed pricing Worker and the independent live fallback. It does not place an order.</p>
+<button id="run">Run checks</button>
+<div id="out"></div>
+</main>
+<script src="quote-fallback.js?v=3"></script>
+<script>
+const out=document.getElementById('out');
+function line(title,ok,detail){const d=document.createElement('div');d.className='row';d.innerHTML='<strong>'+title+': </strong><span class="'+(ok?'ok':'bad')+'">'+(ok?'PASS':'FAIL')+'</span><pre></pre>';d.querySelector('pre').textContent=detail;out.appendChild(d)}
+async function run(){out.innerHTML='';
+  try{const r=await fetch('https://calc-price.sarkd333.workers.dev/health',{cache:'no-store'});const t=await r.text();let d={};try{d=JSON.parse(t)}catch{};line('calc-price Worker',r.ok&&d.ok===true, t||('HTTP '+r.status));}catch(e){line('calc-price Worker',false,e.message)}
+  try{const s=await window.JWLZ_QUOTE_FALLBACK.fetchLiveSpot();line('live XAUS fallback',s.silverPerGram>0&&s.gold14ctPerGram>0,JSON.stringify({source:s.source,timestamp:s.timestamp,silver925UsdPerGram:s.silverPerGram,gold14kUsdPerGram:s.gold14ctPerGram},null,2));}catch(e){line('live XAUS fallback',false,e.message)}
+  try{const q=await window.JWLZ_QUOTE_FALLBACK.priceItems([{jewelryType:'ring',metalType:'925silver',stoneType:'moissanite_vvsd',deriveWeight:true,ringSize:7,stoneCount:1,userCarats:1}]);const r=q.results[0];line('sample silver quote',!!r&&!r.error&&r.finalPrice>0,JSON.stringify(r,null,2));}catch(e){line('sample silver quote',false,e.message)}
+}
+document.getElementById('run').onclick=run;run();
+</script>
+</body>
+</html>

@@ -9,17 +9,17 @@
   var GOLD = '#C9A84C';
 
   var LINKS = [
-    { label: 'Home',        href: './' },
-    { label: 'Collections', href: 'collections' },
-    { label: 'AI Lab',      href: 'ailab' },
-    { label: 'About Us',    href: 'about' },
-    { label: 'Support',     href: 'support' },
-    { label: 'My Account',  href: 'account' }
+    { label: 'Home',        href: 'index.html' },
+    { label: 'Collections', href: 'collections.html' },
+    { label: 'AI Lab',      href: 'ailab.html' },
+    { label: 'About Us',    href: 'about.html' },
+    { label: 'Support',     href: 'support.html' },
+    { label: 'My Account',  href: 'account.html' }
   ];
 
   function currentFile() {
     var p = location.pathname.split('/').pop();
-    return (!p || p === '') ? './' : p;
+    return (!p || p === '') ? 'index.html' : p;
   }
 
   function injectStyles() {
@@ -63,7 +63,7 @@
     head.className = 'mnav-head';
     var brand = document.createElement('a');
     brand.className = 'mnav-brand';
-    brand.href = './';
+    brand.href = 'index.html';
     brand.textContent = 'JWLZIFY';
     var close = document.createElement('button');
     close.className = 'mnav-close';
@@ -86,14 +86,14 @@
     actions.className = 'mnav-actions';
     var gen = document.createElement('a');
     gen.className = 'mnav-generate';
-    gen.href = 'ailab';
+    gen.href = 'ailab.html';
     gen.textContent = 'Generate';
     var signin = document.createElement('button');
     signin.className = 'mnav-signin';
     signin.textContent = 'Sign In';
     signin.addEventListener('click', function () {
       if (typeof signInWithGoogle === 'function') signInWithGoogle();
-      else window.location.href = 'account';
+      else window.location.href = 'account.html';
     });
     actions.appendChild(gen);
     actions.appendChild(signin);

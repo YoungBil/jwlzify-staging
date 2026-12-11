@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8">
 <script src="assets/clean-url.js"></script>
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="favicon_transparent.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>AI Lab | Jwlzify</title>
-<meta name="description" content="Design your piece: describe it, see it rendered, and get a live quote.">
-<meta property="og:title" content="AI Lab | Jwlzify">
-<meta property="og:description" content="Design your piece: describe it, see it rendered, and get a live quote.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://jwlzify.com/ailab">
+<title>Jwlzify</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>
+window.tailwind = window.tailwind || {};
 tailwind.config={darkMode:"class",theme:{extend:{colors:{
   "primary":"#3c6474","on-primary":"#ffffff",
   "primary-container":"#b9e2f5","on-primary-container":"#3e6576",
@@ -160,20 +157,20 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 
 /* ── Ring try-on ── */
 @keyframes tryonCamPulse {
-  0%,100% { box-shadow:0 0 0 2px rgba(60,100,116,0.4); }
-  50%     { box-shadow:0 0 0 2px #3c6474; }
+  0%,100% { box-shadow:0 0 0 2px rgba(201,168,76,0.4); }
+  50%     { box-shadow:0 0 0 2px #C9A84C; }
 }
 .ring-rotate-slider {
   -webkit-appearance:none; appearance:none;
   width:200px; height:3px;
-  background:rgba(60,100,116,0.2); border-radius:2px; outline:none; cursor:pointer;
+  background:rgba(201,168,76,0.2); border-radius:2px; outline:none; cursor:pointer;
 }
 .ring-rotate-slider::-webkit-slider-thumb {
   -webkit-appearance:none; width:16px; height:16px;
-  background:#3c6474; border-radius:50%; cursor:pointer;
+  background:#C9A84C; border-radius:50%; cursor:pointer;
 }
 .ring-rotate-slider::-moz-range-thumb {
-  width:16px; height:16px; background:#3c6474;
+  width:16px; height:16px; background:#C9A84C;
   border-radius:50%; cursor:pointer; border:none;
 }
 
@@ -227,6 +224,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
   display:flex; justify-content:space-between; align-items:center;
   padding:20px 0 0;
 }
+#quoteOrderBtn:disabled { opacity:0.45; cursor:not-allowed; box-shadow:none; filter:none; }
 
 /* ── Order form ── */
 .order-input {
@@ -264,29 +262,29 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 .ring-gallery-arrow {
   position:absolute; top:50%; transform:translateY(-50%);
   width:40px; height:40px; border-radius:50%;
-  background:#1a2e38; color:#b9e2f5; border:1px solid rgba(185,226,245,0.5);
+  background:#0B0F1A; color:#C9A84C; border:1px solid rgba(201,168,76,0.5);
   display:flex; align-items:center; justify-content:center; cursor:pointer;
   transition:background 0.18s ease, transform 0.18s ease; padding:0;
 }
-.ring-gallery-arrow:hover { background:#243e4a; transform:translateY(-50%) scale(1.06); }
+.ring-gallery-arrow:hover { background:#1a2233; transform:translateY(-50%) scale(1.06); }
 .ring-gallery-arrow.prev { left:12px; }
 .ring-gallery-arrow.next { right:12px; }
 .ring-gallery-dots { position:absolute; bottom:14px; left:0; right:0; display:flex; justify-content:center; gap:8px; }
 .ring-gallery-dot {
   width:8px; height:8px; border-radius:50%;
-  background:rgba(255,255,255,0.65); border:1px solid rgba(10,24,32,0.35);
+  background:rgba(255,255,255,0.65); border:1px solid rgba(11,15,26,0.35);
   cursor:pointer; padding:0; transition:all 0.2s ease;
 }
-.ring-gallery-dot.active { background:#b9e2f5; border-color:#b9e2f5; transform:scale(1.3); }
+.ring-gallery-dot.active { background:#C9A84C; border-color:#C9A84C; transform:scale(1.3); }
 .ring-gallery-caption {
   position:absolute; top:12px; left:12px;
-  background:rgba(10,24,32,0.72); color:#b9e2f5;
+  background:rgba(11,15,26,0.72); color:#C9A84C;
   font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
   padding:5px 11px; border-radius:6px;
 }
 /* Gold pulse loading dot (ring multi-angle generation) */
-@keyframes goldPulse { 0%,100%{ box-shadow:0 0 0 0 rgba(185,226,245,0.55); } 50%{ box-shadow:0 0 0 12px rgba(185,226,245,0); } }
-.gold-pulse-dot { width:14px; height:14px; border-radius:50%; background:#b9e2f5; animation:goldPulse 1.4s ease-in-out infinite; margin:10px auto 0; }
+@keyframes goldPulse { 0%,100%{ box-shadow:0 0 0 0 rgba(201,168,76,0.55); } 50%{ box-shadow:0 0 0 12px rgba(201,168,76,0); } }
+.gold-pulse-dot { width:14px; height:14px; border-radius:50%; background:#C9A84C; animation:goldPulse 1.4s ease-in-out infinite; margin:10px auto 0; }
 
 /* ── Ring try-on ── */
 #ring-tryon-canvas {
@@ -316,21 +314,21 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 }
 .ring3d-pulse {
   width: 80px; height: 80px; border-radius: 50%;
-  border: 3px solid #b9e2f5;
+  border: 3px solid #C9A84C;
   animation: ring3dPulse 1.8s ease-in-out infinite;
   flex-shrink: 0;
 }
 #ringTryOnModal {
   position: fixed; inset: 0; z-index: 9999;
-  background: rgba(10,24,32,0.92);
+  background: rgba(11,15,26,0.92);
   display: none; align-items: center; justify-content: center;
   padding: 16px;
 }
 #ringTryOnModal.open { display: flex; }
 #ringTryOnContainer {
   position: relative; width: 100%; max-width: 640px;
-  background: #1a2e38;
-  border: 1px solid rgba(185,226,245,0.25);
+  background: #0B0F1A;
+  border: 1px solid rgba(201,168,76,0.2);
   border-radius: 12px; overflow: hidden;
 }
 #ringTryOnCanvas {
@@ -341,7 +339,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 #ringCanvasHint {
   position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
   font-family: 'Inter', sans-serif; font-size: 12px;
-  color: rgba(185,226,245,0.75);
+  color: rgba(201,168,76,0.6);
   pointer-events: none; white-space: nowrap;
   opacity: 1; transition: opacity 1s ease;
 }
@@ -358,16 +356,15 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 }
 </script>
 <style>#tryon-necklace { background: transparent !important; }</style>
-<link rel="stylesheet" href="assets/v2.css">
+<link rel="stylesheet" href="style-atelier.css?v=14-4">
 <link rel="stylesheet" href="assets/ailab-skin.css">
+<link rel="stylesheet" href="assets/integration.css">
 </head>
 <body class="page-inner bg-[#fbf9f9] text-[#1b1c1c]">
 
 <!-- ════════════════════════════
      NAVIGATION
 ════════════════════════════ -->
-<div id="siteHeader" style="display:none" aria-hidden="true"><nav><div></div></nav></div>
-
 <header id="v2nav">
   <a class="nav-logo" href="./">JWLZIFY</a>
   <nav class="nav-links" aria-label="Site">
@@ -409,6 +406,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
   <p class="ailab-band-title">Design your piece</p>
 </section>
 
+
+
 <!-- ════════════════════════════
      PROGRESS BAR
 ════════════════════════════ -->
@@ -432,7 +431,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       <span id="steplabel1" class="label text-[#3c6474]" style="font-size:9px;letter-spacing:0.12em;">DESIGN</span>
       <span id="steplabel2" class="label text-[#71787c]" style="font-size:9px;letter-spacing:0.12em;">SPECS</span>
       <span id="steplabel3" class="label text-[#71787c]" style="font-size:9px;letter-spacing:0.12em;">REFINE</span>
-      <span id="steplabel4" class="label text-[#71787c]" style="font-size:9px;letter-spacing:0.12em;">TRY ON</span>
+      <span id="steplabel4" class="label text-[#71787c]" style="font-size:9px;letter-spacing:0.12em;">STYLE</span>
       <span id="steplabel5" class="label text-[#71787c]" style="font-size:9px;letter-spacing:0.12em;">QUOTE</span>
       <span id="steplabel6" class="label text-[#71787c]" style="font-size:9px;letter-spacing:0.12em;">ORDER</span>
     </div>
@@ -527,19 +526,19 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           @keyframes enhanceSpin { to { transform: rotate(360deg); } }
           .enhance-spinner {
             width:42px; height:42px; border-radius:50%;
-            border:3px solid rgba(60,100,116,0.25);
-            border-top-color:#3c6474;
+            border:3px solid rgba(201,168,76,0.25);
+            border-top-color:#C9A84C;
             animation: enhanceSpin 0.9s linear infinite;
           }
           #enhancedTextArea::placeholder { color:#a0a6a9; }
-          #enhancedTextArea:focus { outline:none; border-color:#3c6474; }
+          #enhancedTextArea:focus { outline:none; border-color:#C9A84C; }
         </style>
         <div id="enhancePanel">
-          <div class="rounded-2xl overflow-hidden border border-[#3c6474]/30"
+          <div class="rounded-2xl overflow-hidden border border-[#C9A84C]/30"
                style="position:relative; aspect-ratio:1; display:flex; flex-direction:column; padding:26px;
                       background:linear-gradient(135deg,rgba(185,226,245,0.10),rgba(255,255,255,0.78)); box-shadow:0 14px 40px rgba(60,100,116,0.12);">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-              <span style="font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:#3c6474; font-weight:600;">✨ Enhanced by AI</span>
+              <span style="font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:#C9A84C; font-weight:600;">✨ Enhanced by AI</span>
               <span id="enhanceStatusChip" style="font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.10em; color:#71787c;"></span>
             </div>
             <h3 style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:#3c6474; line-height:1.1; margin-bottom:6px;">Your vision, enriched</h3>
@@ -549,14 +548,14 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 
             <!-- Idle (before the user has typed enough) -->
             <div id="enhanceIdle" style="flex:1; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; text-align:center;">
-              <div style="width:60px;height:60px;border-radius:10px;background:linear-gradient(135deg,#b9e2f5,#3c6474);transform:rotate(45deg);opacity:0.55;box-shadow:0 10px 30px rgba(60,100,116,0.2);"></div>
+              <div style="width:60px;height:60px;border-radius:10px;background:linear-gradient(135deg,#b9e2f5,#C9A84C);transform:rotate(45deg);opacity:0.55;box-shadow:0 10px 30px rgba(60,100,116,0.2);"></div>
               <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:#a0a6a9; line-height:1.4; margin:0; max-width:260px;">Your enhanced description will appear here as you describe your piece</p>
             </div>
 
             <!-- Loading -->
             <div id="enhanceLoading" style="display:none; flex:1; align-items:center; justify-content:center; flex-direction:column; gap:18px;">
               <div class="enhance-spinner"></div>
-              <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:21px; color:#3c6474; margin:0;">Refining your vision…</p>
+              <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:21px; color:#C9A84C; margin:0;">Refining your vision…</p>
             </div>
 
             <!-- Editable enhanced content -->
@@ -569,7 +568,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
               <!-- Toggle: enhanced vs original -->
               <div style="display:flex; align-items:center; gap:12px; margin-top:15px;">
                 <button id="enhanceToggle" type="button" role="switch" aria-checked="true" onclick="toggleEnhanceVersion()"
-                  style="position:relative; width:46px; height:26px; border-radius:13px; border:none; cursor:pointer; background:#3c6474; transition:background 0.2s; flex-shrink:0; padding:0;">
+                  style="position:relative; width:46px; height:26px; border-radius:13px; border:none; cursor:pointer; background:#C9A84C; transition:background 0.2s; flex-shrink:0; padding:0;">
                   <span id="enhanceToggleKnob" style="position:absolute; top:3px; left:23px; width:20px; height:20px; border-radius:50%; background:#ffffff; box-shadow:0 1px 3px rgba(0,0,0,0.25); transition:left 0.2s;"></span>
                 </button>
                 <span id="enhanceToggleLabel" style="font-family:'Inter',sans-serif; font-size:13px; color:#41484b;">Use enhanced description</span>
@@ -638,6 +637,12 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       </h2>
     </div>
 
+    <fieldset class="mb-8"><legend class="label block mb-3">Model preference</legend>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Model preference">
+        <button type="button" class="spec-toggle" data-model-gender="male" aria-pressed="false" onclick="setModelGender('male')">Male</button>
+        <button type="button" class="spec-toggle active" data-model-gender="female" aria-pressed="true" onclick="setModelGender('female')">Female</button>
+      </div><p class="style-note">Choose the model for your styled previews. Your jewellery specifications stay the same.</p>
+    </fieldset>
     <!-- Metal selection -->
     <div class="mb-8">
       <label class="label block mb-3" style="font-size:10px;letter-spacing:0.18em;color:#3c6474;">Metal</label>
@@ -657,15 +662,15 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
     <!-- ════ PENDANT-ONLY SPECS (Stone Size tier + Pendant mm×mm size) ════ -->
     <style>
       .pendant-tier-btn.active {
-        background:linear-gradient(135deg,rgba(60,100,116,0.18),rgba(255,255,255,0.88));
-        border-color:#3c6474; color:#3c6474; box-shadow:0 2px 10px rgba(60,100,116,0.3);
+        background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(255,255,255,0.88));
+        border-color:#C9A84C; color:#3c6474; box-shadow:0 2px 10px rgba(201,168,76,0.3);
       }
       .pendant-num-input {
         width:100%;font-family:Inter,sans-serif;font-size:14px;padding:10px 14px;
         border:1.5px solid rgba(193,199,203,0.5);border-radius:10px;outline:none;
         color:#1b1c1c;box-sizing:border-box;transition:border-color 0.2s;
       }
-      .pendant-num-input:focus { border-color:#3c6474; }
+      .pendant-num-input:focus { border-color:#C9A84C; }
     </style>
     <div id="pendantSpecWrap" style="display:none;">
       <!-- STONE SIZE (tiered, constrained carat input) -->
@@ -677,7 +682,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           <button class="spec-toggle pendant-tier-btn" data-tier="large"  onclick="setPendantTier(this,'large')">Large <span style="font-size:10px;font-weight:400;color:#9ca3af;margin-left:3px;">8–11 ct</span></button>
         </div>
         <div id="pendantCaratWrap" style="display:none;margin-top:14px;max-width:320px;">
-          <label style="font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;color:#71787c;text-transform:uppercase;display:block;margin-bottom:8px;">Enter exact carats <span id="pendantTierRange" style="color:#3c6474;text-transform:none;letter-spacing:0;"></span></label>
+          <label style="font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;color:#71787c;text-transform:uppercase;display:block;margin-bottom:8px;">Enter exact carats <span id="pendantTierRange" style="color:#C9A84C;text-transform:none;letter-spacing:0;"></span></label>
           <input id="pendantCaratInput" class="pendant-num-input" type="number" step="0.1" placeholder="e.g. 2" oninput="setPendantCarats(this.value)">
           <p id="pendantCaratError" style="display:none;font-family:Inter,sans-serif;font-size:12px;color:#dc2626;margin-top:6px;"></p>
         </div>
@@ -691,7 +696,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
             <input id="pendantWidthInput" class="pendant-num-input" type="number" min="5" max="80" step="1" placeholder="15" oninput="setPendantSize()">
             <p style="font-family:Inter,sans-serif;font-size:11px;color:#9ca3af;margin:6px 0 0;text-align:center;">Width (mm)</p>
           </div>
-          <span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#3c6474;padding-bottom:24px;">×</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#C9A84C;padding-bottom:24px;">×</span>
           <div style="flex:1;">
             <input id="pendantHeightInput" class="pendant-num-input" type="number" min="5" max="80" step="1" placeholder="20" oninput="setPendantSize()">
             <p style="font-family:Inter,sans-serif;font-size:11px;color:#9ca3af;margin:6px 0 0;text-align:center;">Height (mm)</p>
@@ -704,8 +709,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
     <!-- ════ BRACELET-ONLY SPECS (link width, length, per-stone tier) ════ -->
     <style>
       .bracelet-pill.active {
-        background:linear-gradient(135deg,rgba(60,100,116,0.18),rgba(255,255,255,0.88));
-        border-color:#3c6474; color:#3c6474; box-shadow:0 2px 10px rgba(60,100,116,0.3);
+        background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(255,255,255,0.88));
+        border-color:#C9A84C; color:#3c6474; box-shadow:0 2px 10px rgba(201,168,76,0.3);
       }
     </style>
     <div id="braceletSpecWrap" style="display:none;">
@@ -1050,7 +1055,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
         <span class="material-symbols-outlined" style="font-size:16px;">bookmark</span>
         Editing saved design: <strong id="loadedDesignName" style="margin-left:4px;"></strong>
       </p>
-      <a href="account" style="font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:#3c6474;text-decoration:none;display:flex;align-items:center;gap:4px;white-space:nowrap;">
+      <a href="account.html" style="font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:#3c6474;text-decoration:none;display:flex;align-items:center;gap:4px;white-space:nowrap;">
         <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>
         Back to Account
       </a>
@@ -1107,30 +1112,20 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
         <!-- Pendant size mismatch note (pendant only; shown when the rendered proportions
              don't visually match the selected mm × mm size) -->
         <p id="pendantSizeNote" style="display:none;margin-top:12px;font-family:Inter,sans-serif;
-           font-size:12px;line-height:1.5;color:#2d4f5c;background:rgba(60,100,116,0.12);
-           border:1px solid rgba(60,100,116,0.4);border-radius:10px;padding:10px 14px;"></p>
-        <!-- Post-generation: Refine / Start Fresh flow -->
+           font-size:12px;line-height:1.5;color:#8a6d1f;background:rgba(201,168,76,0.12);
+           border:1px solid rgba(201,168,76,0.4);border-radius:10px;padding:10px 14px;"></p>
+        <!-- Post-generation: Start Fresh flow -->
         <div id="post-gen-ui" style="display:none;margin-top:20px;">
           <!-- Step 1: mode buttons — always visible once shown -->
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button onclick="selectPostGenMode('refine')"
-                    style="flex:1;min-width:140px;padding:14px 20px;
-                           font-family:Inter,sans-serif;font-size:11px;font-weight:700;
-                           letter-spacing:0.14em;text-transform:uppercase;
-                           background:#3c6474;color:#ffffff;border:none;
-                           border-radius:10px;cursor:pointer;transition:filter 0.2s ease;"
-                    onmouseover="this.style.filter='brightness(1.1)'"
-                    onmouseout="this.style.filter='brightness(1)'">
-              ✦&nbsp; Refine This
-            </button>
             <button onclick="selectPostGenMode('fresh')"
                     style="flex:1;min-width:140px;padding:14px 20px;
                            font-family:Inter,sans-serif;font-size:11px;font-weight:700;
                            letter-spacing:0.14em;text-transform:uppercase;
-                           background:transparent;color:#3c6474;
-                           border:1.5px solid #3c6474;border-radius:10px;
+                           background:transparent;color:#C9A84C;
+                           border:1.5px solid #C9A84C;border-radius:10px;
                            cursor:pointer;transition:all 0.2s ease;"
-                    onmouseover="this.style.background='rgba(60,100,116,0.08)'"
+                    onmouseover="this.style.background='rgba(201,168,76,0.08)'"
                     onmouseout="this.style.background='transparent'">
               Start Fresh
             </button>
@@ -1179,7 +1174,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
                   class="btn-primary btn-glow"
                   style="justify-content:center;padding:18px;font-size:12px;letter-spacing:0.2em;gap:8px;">
             <span class="material-symbols-outlined" style="font-size:18px;">videocam</span>
-            Try It On
+            Style My Design
           </button>
           <button onclick="goStep(5)"
                   class="btn-outline"
@@ -1260,199 +1255,40 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
      STEP 4 — TRY ON
 ════════════════════════════ -->
 <div id="s4" class="sp">
-  <div class="lab-wrap" style="padding-bottom:60px;">
-    <div class="text-center mb-8">
-      <span class="eyebrow">Virtual Try-On</span>
-      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,42px);font-weight:600;color:#1b1c1c;margin-bottom:10px;">
-        See It On You
-      </h2>
-      <p class="body-copy" style="color:#71787c;max-width:420px;margin:auto;">
-        Your live camera with the piece overlaid. Drag to reposition, drag the corner to resize.
-      </p>
+  <div class="style-atelier">
+    <header class="style-heading"><span class="eyebrow">STYLE MY DESIGN ? THE JWLZIFY ATELIER</span><h2>Your design, styled.</h2><p>On a model. Styled your way.</p></header>
+    <h3>On Model</h3>
+    <div class="style-layout">
+      <div><div id="styleGallery" class="style-gallery" aria-label="Your styled images"></div><div class="style-stage" id="styleStage" aria-busy="false">
+        <img id="styleResult" alt="Your jewellery design" hidden>
+        <div id="styleEmpty" class="style-empty"><span class="material-symbols-outlined">auto_awesome</span><h3>A new perspective.</h3><p>Create your design first, then discover how it looks styled.</p></div>
+        <div id="styleLoading" class="style-loading" hidden><span class="style-spinner"></span><h3>Setting the scene.</h3><p>Your editorial preview is being created.</p><button type="button" id="styleCancel">Cancel</button></div>
+        <span id="styleCaption" class="style-caption">Your original design</span>
+      </div>
+      </div><aside class="style-panel">
+        <img id="styleOriginal" alt="Original jewellery design reference" hidden>
+        <span class="eyebrow">DESIGNED BY YOU</span><h3>Your bespoke design</h3><p id="styleDesignInfo"></p>
+        <fieldset id="styleModelPresetField"><legend>Model preset</legend><div class="style-moods"><button type="button" data-style-preset="natural" aria-pressed="true">Natural editorial</button><button type="button" data-style-preset="studio" aria-pressed="false">Studio detail</button></div></fieldset>
+        <fieldset id="styleSkinField"><legend>Skin tone</legend><div class="style-swatches" role="group" aria-label="Model skin tone">
+          <button type="button" data-style-tone="fair" style="--tone:#f4d9c1" aria-label="Fair skin tone" aria-pressed="true"></button>
+          <button type="button" data-style-tone="light" style="--tone:#dfae87" aria-label="Light skin tone" aria-pressed="false"></button>
+          <button type="button" data-style-tone="medium" style="--tone:#bd865f" aria-label="Medium skin tone" aria-pressed="false"></button>
+          <button type="button" data-style-tone="deep" style="--tone:#8c583c" aria-label="Deep skin tone" aria-pressed="false"></button>
+          <button type="button" data-style-tone="rich" style="--tone:#51301f" aria-label="Rich skin tone" aria-pressed="false"></button>
+        </div></fieldset>
+        <fieldset><legend>Mood</legend><div class="style-moods"><button type="button" data-style-mood="quiet" aria-pressed="true">Quiet luxury</button><button type="button" data-style-mood="evening" aria-pressed="false">Evening</button></div></fieldset>
+        <button type="button" id="styleGenerateAll" class="style-generate">Generate both model styles</button>
+        <p class="style-note">Opening Style My Design automatically creates two model styles with your selected model preference, skin tone and mood. Fair skin is the default. Saved images are reused. Changing options does not generate images.</p>
+        <button type="button" id="styleGenerate" class="style-generate">Generate preview</button>
+        <p id="styleStatus" class="style-status" role="status" aria-live="polite"></p>
+        <a id="styleDownload" class="style-download" download="jwlzify-styled-preview.jpg" hidden>Download preview</a>
+        <p class="style-note">Face-free close-ups of hands, wrists, necklines or ears. AI styling may vary from your design. Compare with your original. This is not a sizing or fit guide.</p>
+      </aside>
     </div>
-
-    <div class="flex flex-col items-center gap-5">
-
-      <p id="tryon-hint-text" style="font-family:Inter,sans-serif;text-align:center;font-size:11px;
-                opacity:0.4;margin-bottom:2px;letter-spacing:0.05em;">
-        DRAG JEWELRY TO POSITION &nbsp;·&nbsp; DRAG THE GREY DOT TO RESIZE
-      </p>
-
-      <div id="tryon-container"
-           style="position:relative;width:100%;max-width:780px;height:520px;
-                  background:#000;overflow:hidden;border-radius:12px;">
-
-        <video id="tryon-video" autoplay playsinline muted
-               style="position:absolute;top:0;left:0;
-                      width:100%;height:100%;
-                      object-fit:cover;display:block;
-                      transform:scaleX(-1);z-index:1;"></video>
-
-        <canvas id="tryon-necklace"
-                style="position:absolute;
-                       left:50%;top:30%;
-                       transform:translate(-50%,0);
-                       cursor:grab;
-                       display:none;
-                       z-index:10;"></canvas>
-
-        <div id="tryon-resize"
-             style="position:absolute;width:14px;height:14px;
-                    background:#C0C0C0;border-radius:50%;
-                    cursor:s-resize;display:none;z-index:11;
-                    border:1.5px solid rgba(255,255,255,0.7);
-                    box-shadow:0 1px 4px rgba(0,0,0,0.4);">
-        </div>
-
-        <!-- Earring try-on: left earring -->
-        <img id="tryon-earring-left"
-             style="position:absolute;width:70px;height:auto;
-                    cursor:grab;user-select:none;
-                    display:none;z-index:10;pointer-events:auto;">
-
-        <!-- Earring try-on: right earring -->
-        <img id="tryon-earring-right"
-             style="position:absolute;width:70px;height:auto;
-                    cursor:grab;user-select:none;
-                    display:none;z-index:10;pointer-events:auto;">
-
-        <!-- Resize handle: left earring -->
-        <div id="tryon-earring-left-handle"
-             style="position:absolute;width:12px;height:12px;
-                    background:#C0C0C0;border-radius:50%;
-                    cursor:se-resize;display:none;z-index:11;
-                    border:1.5px solid rgba(255,255,255,0.7);
-                    box-shadow:0 1px 4px rgba(0,0,0,0.4);">
-        </div>
-
-        <!-- Resize handle: right earring -->
-        <div id="tryon-earring-right-handle"
-             style="position:absolute;width:12px;height:12px;
-                    background:#C0C0C0;border-radius:50%;
-                    cursor:se-resize;display:none;z-index:11;
-                    border:1.5px solid rgba(255,255,255,0.7);
-                    box-shadow:0 1px 4px rgba(0,0,0,0.4);">
-        </div>
-
-        <!-- Ring try-on canvas -->
-        <canvas id="ring-tryon-canvas"></canvas>
-
-        <!-- Bracelet wrist-alignment guide (shown only for bracelet try-on) -->
-        <div id="wrist-guide" style="display:none;position:absolute;inset:0;z-index:12;pointer-events:none;opacity:1;transition:opacity 0.8s ease;">
-          <p style="position:absolute;top:14px;left:0;right:0;margin:0;text-align:center;
-                    font-family:Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.06em;
-                    color:rgba(185,226,245,0.95);text-shadow:0 1px 5px rgba(0,0,0,0.65);">
-            Raise your wrist and align it here
-          </p>
-          <div style="position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);
-                      width:62%;max-width:300px;height:120px;
-                      border:2px dashed rgba(185,226,245,0.6);border-radius:80px/52px;
-                      box-shadow:0 0 22px rgba(185,226,245,0.15) inset;"></div>
-        </div>
-
-        <!-- Ring loading overlay -->
-        <div id="ring-tryon-loading" style="display:none;position:absolute;inset:0;z-index:15;
-             background:rgba(10,24,32,0.7);align-items:center;justify-content:center;flex-direction:column;gap:12px;">
-          <div style="width:36px;height:36px;border-radius:50%;border:2px solid rgba(185,226,245,0.3);
-               border-top-color:#b9e2f5;animation:dSpin 0.9s linear infinite;"></div>
-          <p style="font-family:Inter,sans-serif;font-size:12px;color:#b9e2f5;letter-spacing:0.08em;">Removing background…</p>
-        </div>
-
-        <!-- Pendant chain-choice prompt (pendant try-on only) -->
-        <div id="pendant-chain-choice" style="display:none;position:absolute;inset:0;z-index:16;
-             background:rgba(10,24,32,0.84);align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:26px;text-align:center;">
-          <p style="font-family:'Playfair Display',serif;font-size:19px;color:#fff;max-width:380px;line-height:1.4;margin:0;">
-            A pendant hangs from a chain. How would you like to try it on?
-          </p>
-          <p style="font-family:Inter,sans-serif;font-size:12px;color:rgba(255,255,255,0.72);max-width:340px;line-height:1.5;margin:0;">
-            This is just so the pendant has something to hang from — the chain isn't a separate product.
-          </p>
-          <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px;margin-top:4px;">
-            <button onclick="choosePendantChain('own')"
-                    style="background:transparent;border:1.5px solid #b9e2f5;border-radius:10px;padding:12px 16px;cursor:pointer;text-align:center;">
-              <span style="display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#b9e2f5;">I'm wearing a chain</span>
-              <span style="display:block;font-family:Inter,sans-serif;font-size:11px;color:rgba(255,255,255,0.65);margin-top:3px;">Line the pendant up with your own chain</span>
-            </button>
-            <button onclick="choosePendantChain('generated')"
-                    style="background:#b9e2f5;border:1.5px solid #b9e2f5;border-radius:10px;padding:12px 16px;cursor:pointer;text-align:center;">
-              <span style="display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#1b1c1c;">Add a chain for me</span>
-              <span style="display:block;font-family:Inter,sans-serif;font-size:11px;color:rgba(27,28,28,0.7);margin-top:3px;">We'll draw a neutral chain to hang it from</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Shared try-on disclaimer — identical text/placement/styling for EVERY
-           jewelry type (single element directly below the try-on view). -->
-      <p class="tryon-disclaimer">Preview is for visualization only. Final piece is crafted to your exact specified size, which may differ slightly from what's shown here.</p>
-
-      <!-- Ring try-on controls -->
-      <div id="ring-tryon-controls" style="display:none;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:780px;">
-        <!-- Row 1: Rotate — hidden for hoop earrings (see initTryOn cfg.hideRotate) -->
-        <div id="ringRotateRow" style="display:flex;align-items:center;gap:12px;width:100%;max-width:400px;">
-          <span style="font-family:Inter,sans-serif;font-size:12px;color:rgba(185,226,245,0.78);user-select:none;width:36px;flex-shrink:0;">Rotate</span>
-          <label for="ringRotateSlider" style="display:none;"></label>
-          <input type="range" id="ringRotateSlider" class="ring-rotate-slider" min="-45" max="45" value="0"
-                 oninput="ringRotation=parseInt(this.value)" style="flex:1;">
-        </div>
-        <!-- Row 2: Size -->
-        <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:400px;">
-          <span style="font-family:Inter,sans-serif;font-size:12px;color:rgba(185,226,245,0.78);user-select:none;width:36px;flex-shrink:0;">Size</span>
-          <button onclick="_tryOnStepSize(-1)"
-                  style="width:36px;height:36px;border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;
-                         border-radius:6px;font-size:18px;cursor:pointer;line-height:1;flex-shrink:0;">−</button>
-          <button onclick="_tryOnStepSize(1)"
-                  style="width:36px;height:36px;border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;
-                         border-radius:6px;font-size:18px;cursor:pointer;line-height:1;flex-shrink:0;">+</button>
-        </div>
-        <!-- Row 3: Fit on finger -->
-        <div id="ringFitRow" style="display:flex;align-items:center;gap:12px;width:100%;max-width:400px;">
-          <span id="ringFitLabel" style="font-family:Inter,sans-serif;font-size:12px;color:rgba(185,226,245,0.78);user-select:none;width:36px;flex-shrink:0;">Fit</span>
-          <label for="ringFitSlider" style="display:none;"></label>
-          <input type="range" id="ringFitSlider" class="ring-rotate-slider" min="35" max="65" value="45"
-                 oninput="_onFitSlider(this.value)" style="flex:1;">
-        </div>
-        <!-- Save -->
-        <button onclick="saveRingTryOnPhoto()"
-                style="border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;
-                       height:36px;border-radius:6px;font-size:14px;font-family:Inter,sans-serif;
-                       padding:0 20px;cursor:pointer;letter-spacing:0.04em;">
-          Save Photo
-        </button>
-      </div>
-
-      <!-- Save Photo for DOM-overlay try-on types (pendant / necklace / earrings) —
-           ring + bracelet save via the canvas controls above. -->
-      <div id="tryon-save-generic" style="display:none;justify-content:center;width:100%;max-width:780px;">
-        <button onclick="saveTryOnPhotoGeneric()"
-                style="border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;
-                       height:36px;border-radius:6px;font-size:14px;font-family:Inter,sans-serif;
-                       padding:0 20px;cursor:pointer;letter-spacing:0.04em;">
-          Save Photo
-        </button>
-      </div>
-
-      <!-- ── Next / Back ── -->
-      <div class="flex gap-3 justify-center flex-wrap" style="width:100%;max-width:720px;">
-        <button onclick="goStep(5)"
-                class="btn-primary btn-glow flex-1"
-                style="justify-content:center;font-size:12px;letter-spacing:0.18em;gap:8px;padding:16px 20px;max-width:280px;">
-          <span class="material-symbols-outlined" style="font-size:18px;">receipt_long</span>
-          Get My Quote
-        </button>
-        <button onclick="goStep(3)" class="btn-outline flex-shrink-0"
-                style="font-size:11px;padding:14px 22px;">Back</button>
-      </div>
-
-    </div>
+    <div class="style-footer"><button type="button" onclick="goStep(3)" class="btn-outline">Back to my design</button><button type="button" onclick="goStep(5)" class="btn-primary">Get My Quote <span aria-hidden="true">&rarr;</span></button></div>
   </div>
 </div>
 
-
-<!-- ════════════════════════════
-     STEP 5 — QUOTE
-════════════════════════════ -->
 <div id="s5" class="sp">
   <div class="lab-wrap">
     <div class="text-center mb-12">
@@ -1494,7 +1330,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           <div id="priceRows"></div>
 
           <!-- Bracelet: total carat coverage (display-only; count stays internal math) -->
-          <div id="braceletStoneCountPanel" style="display:none;margin:14px 0;padding:14px 16px;background:rgba(60,100,116,0.08);border:1px solid rgba(60,100,116,0.35);border-radius:12px;">
+          <div id="braceletStoneCountPanel" style="display:none;margin:14px 0;padding:14px 16px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.35);border-radius:12px;">
             <p style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#1b1c1c;margin:0;">Total stone coverage: <span id="braceletCountValue" style="color:#3c6474;">—</span></p>
             <p id="braceletCountSubtext" style="font-family:Inter,sans-serif;font-size:12px;color:#71787c;line-height:1.4;margin:6px 0 0;">Priced by total carat coverage — calculated from your length, stone size, and layout.</p>
           </div>
@@ -1516,7 +1352,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 
           <!-- CTA -->
           <div class="flex flex-col gap-3 mt-6">
-            <button onclick="goStep(6)"
+            <button id="quoteOrderBtn" onclick="goStep(6)" disabled aria-disabled="true"
                     class="btn-primary btn-glow"
                     style="justify-content:center;padding:18px;font-size:12px;letter-spacing:0.2em;gap:8px;">
               <span class="material-symbols-outlined" style="font-size:18px;">shopping_bag</span>
@@ -1643,6 +1479,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           </label>
         </div>
 
+        <p id="orderSubmitError" role="alert" aria-live="assertive" hidden style="color:#b42318;font-size:14px;line-height:1.6;margin:0 0 16px;"></p>
+
         <button type="submit" id="orderSubmitBtn" class="w-full btn-primary btn-glow"
                 style="justify-content:center;padding:20px;font-size:13px;letter-spacing:0.22em;gap:10px;">
           <span class="material-symbols-outlined" style="font-size:20px;">verified</span>
@@ -1678,8 +1516,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       <p class="label mb-12" style="font-size:11px;letter-spacing:0.16em;color:#3c6474;" id="orderIdDisplay">ORDER #JWLZ-000000</p>
 
       <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-        <a href="collections"><button class="btn-primary" style="font-size:12px;letter-spacing:0.16em;">Explore Gallery</button></a>
-        <a href="./"><button class="btn-outline" style="font-size:11px;letter-spacing:0.14em;">Return Home</button></a>
+        <a href="collections.html"><button class="btn-primary" style="font-size:12px;letter-spacing:0.16em;">Explore Gallery</button></a>
+        <a href="index.html"><button class="btn-outline" style="font-size:11px;letter-spacing:0.14em;">Return Home</button></a>
       </div>
 
       <!-- Timeline -->
@@ -1769,10 +1607,15 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 </footer>
 
 <script>
-  document.getElementById('siteHeader').classList.add('nav-visible');
+  document.getElementById('v2nav').classList.add('scrolled');
 </script>
 <script type="module" src="firebase-auth.js"></script>
 <script type="module" src="firestore-service.js"></script>
+<script>
+// Per-image quota is enforced by the generation service, not this browser page.
+</script>
+
+<script src="quote-fallback.js?v=3"></script>
 
 <!-- ════════════════════════════
      JAVASCRIPT
@@ -1797,6 +1640,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Restore LAB state so Regenerate / Refine use correct settings
   LAB.imageUrl = design.imageDataUrl;
+  LAB.collectionRefineNeedsSpecs = !!design.collectionRefineNeedsSpecs;
+  setModelGender(design.modelGender === 'male' ? 'male' : 'female');
   if (design.type)     LAB.type     = design.type;
   if (design.style)    LAB.style    = design.style;
   if (design.material) LAB.material = design.material;
@@ -1869,7 +1714,7 @@ const RING_3D_CONFIG = {
   ROUGHNESS: 0.12,
 };
 
-/* ── Image generation (Flux 2 Pro — sole generator, no fallback) ── */
+/* ── Image generation (Flux 2 Pro primary + Workers AI server-side fallback) ── */
 
 /* ── Chain style selection for necklace type ── */
 let selectedChainStyle      = null;
@@ -1987,6 +1832,7 @@ function setUserGemShape(btn, val) {
 }
 
 const LAB = {
+  modelGender: 'female',
   step: 1,
   type: 'ring',
   material: '925silver',
@@ -2066,7 +1912,78 @@ function _ringUserText(desc) {
 // plants those concepts in the model — every prompt describes only what SHOULD
 // appear. Single-band bracelet language lives inline in the bracelet builders.
 // Flux 2 Pro worker — the SOLE txt2img + img2img generator (swap model by updating flux-image-worker.js FAL_MODEL)
-const FLUX_WORKER_URL = 'https://flux-image.sarkd333.workers.dev';
+const ORIGINAL_SITE_HOSTS = ['jwlzify.com', 'www.jwlzify.com'];
+const V18_BACKEND = 'https://jwlzifyv18.vercel.app';
+const FLUX_WORKER_URL = ORIGINAL_SITE_HOSTS.includes(location.hostname) ? V18_BACKEND + '/api/flux-image' : (location.hostname.endsWith('.vercel.app') ? '/api/flux-image' : 'https://flux-image.sarkd333.workers.dev');
+let _lastGenerationFailure = null;
+
+async function _readGenerationWorkerError(res) {
+  let payload = null;
+  let raw = '';
+  try {
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (ct.includes('application/json')) payload = await res.json();
+    else raw = (await res.text()).slice(0, 1000);
+  } catch (_) {}
+
+  return {
+    status: res.status,
+    code: payload?.error || '',
+    message: payload?.message || raw || '',
+    primary: payload?.primary || '',
+    fallback: payload?.fallback || '',
+    retryAfter: Number(payload?.retryAfter || res.headers.get('Retry-After') || 0) || 0,
+  };
+}
+
+function _generationUserMessage(failure = _lastGenerationFailure) {
+  if (failure?.code === 'design_mismatch') return failure.message;
+  if (!failure) return 'We could not create an image that matched your design. Please try again.';
+  if (failure.code === 'main_image_sign_in_required') return 'Sign in with Google to generate a main design image.';
+  if (failure.code === 'main_image_quota_exceeded') {
+    const minutes = Math.max(1, Math.ceil(failure.retryAfter / 60));
+    const retryAt = new Date(Date.now() + minutes * 60000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return 'You have reached the limit of 5 main design images in 6 hours. Try again at ' + retryAt + '.';
+  }
+  if (failure.status === 429) return 'The image service is busy. Please wait ' + (Math.max(1, Math.ceil(Number(failure.retryAfter) || 30))) + ' seconds and try again.';
+  if (failure.code === 'generator_not_configured') return 'Image generation is not configured. The image service needs a provider before it can create your design.';
+  if (failure.code === 'network_error' || failure.status === 0) return 'We could not reach the image service. Check your connection and try again.';
+  if (failure.status === 401 || failure.status === 403) return 'The image service refused access. Its access settings need to be checked.';
+  if (failure.code === 'image_too_small') return 'The image service returned an unusable image. Please try again.';
+  if (failure.status >= 500) return 'The image service is temporarily unavailable (HTTP ' + failure.status + '). Please try again shortly.';
+  return 'Image generation failed' + (failure.status ? ' (HTTP ' + failure.status + ')' : '') + '. Please try again.';
+}
+
+function _showGenerationFailure(targetId) {
+  const msg = _generationUserMessage();
+  // Retain only diagnostic metadata, never prompts, images, provider messages or credentials.
+  window.jwlGenerationDiagnostic = {
+    time: new Date().toISOString(),
+    status: _lastGenerationFailure?.status ?? null,
+    code: _lastGenerationFailure?.code || 'design_verification_failed',
+    retryAfter: _lastGenerationFailure?.retryAfter || 0
+  };
+  try { sessionStorage.setItem('jwl_generation_diagnostic', JSON.stringify(window.jwlGenerationDiagnostic)); } catch (_) {}
+  console.error('[JWLZIFY generation diagnostic]', window.jwlGenerationDiagnostic);
+
+  const errOverlay = document.getElementById('genErrorOverlay');
+  if (errOverlay) {
+    const p = errOverlay.querySelector('p');
+    if (p) p.textContent = msg;
+    errOverlay.style.display = 'flex';
+  }
+
+  const ids = [targetId, 's2GenError'].filter(Boolean);
+  ids.forEach((id, idx) => {
+    if (ids.indexOf(id) !== idx) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 10000);
+  });
+}
+
 const FAL_BG_REMOVE_URL = 'https://fal-bg-remove.sarkd333.workers.dev'; // fal birefnet matting worker (returns JSON with image.url)
 
 /* ── Gemini → Flux switch audit (Steps 1 & 3) ───────────────────────────────
@@ -2106,60 +2023,80 @@ const _SG_NUM_WORDS = ['zero','one','two','three','four','five','six','seven','e
 function _sgSpell(n) { return _SG_NUM_WORDS[n] || String(n); }
 
 async function _generateImage(prompt, initImage, opts) {
-  // The prompt arrives fully assembled by the per-type builder — one coherent
-  // paragraph, every spec stated exactly once. Nothing is wrapped or appended here.
-  // opts.seed (optional): forwarded to fal for reproducible generations. NOTE:
-  // flux-2-pro exposes NO guidance_scale / prompt-adherence parameter (verified
-  // against fal's API schema 2026-07-12) — the old guidance_scale=9.0 was a no-op
-  // and was removed rather than forwarded.
   console.log('[Gen] final prompt:', prompt);
+  _lastGenerationFailure = null;
 
-  // SOLE GENERATOR: Flux 2 Pro (fal-ai/flux-2-pro) via the flux-image worker.
-  // txt2img (no initImage) or img2img edit (initImage present). NO fallback — if
-  // Flux fails we return null and the caller shows a clean, user-facing
-  // "Generation temporarily unavailable — please try again" error for the user to
-  // retry. (Gemini + HuggingFace/SDXL were removed: Flux is now the only image
-  // generator — no Gemini-first attempt, so generation is faster too.)
   try {
-    const _fluxMode = initImage ? 'refine' : 'generate';
-    console.log('[JWLZIFY] calling Flux worker (sole generator) | mode=' + _fluxMode + '...');
-    const _fluxBody = { prompt: prompt, image_size: 'portrait_4_3' };
-    if (initImage) _fluxBody.initImage = initImage;
-    if (opts && Number.isFinite(opts.seed)) _fluxBody.seed = opts.seed;
-    const _fluxRes = await fetch(FLUX_WORKER_URL, {
+    const headers = { 'Content-Type': 'application/json' };
+    let endpoint = FLUX_WORKER_URL;
+    if (opts?.mainImage) {
+      const auth = window._jwlAuth;
+      await auth?.authStateReady?.();
+      const user = auth?.currentUser;
+      if (!user) {
+        _lastGenerationFailure = { status: 401, code: 'main_image_sign_in_required' };
+        window.signInWithGoogle?.();
+        return null;
+      }
+      headers.Authorization = 'Bearer ' + await user.getIdToken();
+      endpoint = ORIGINAL_SITE_HOSTS.includes(location.hostname) ? V18_BACKEND + '/api/flux-image?purpose=main' : '/api/flux-image?purpose=main';
+    }
+    const referenceImages = (opts && Array.isArray(opts.referenceImages))
+      ? opts.referenceImages.filter(Boolean)
+      : [];
+    const mode = (initImage || referenceImages.length) ? 'refine' : 'generate';
+    const body = { prompt: prompt, image_size: JWLImageBudget.output };
+    if (initImage) body.initImage = await JWLImageBudget.prepare(initImage, JWLImageBudget.designPixels);
+    // V7: FLUX.2 Pro edit can use multiple references. For Hero Angle we send
+    // Head-on first (primary stone/layout reference) and Profile second (side geometry).
+    if (referenceImages.length) body.initImages = await Promise.all(referenceImages.map(image => JWLImageBudget.prepare(image, JWLImageBudget.designPixels)));
+    if (opts && Number.isFinite(opts.seed)) body.seed = opts.seed;
+
+    const res = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(_fluxBody),
+      headers,
+      body: JSON.stringify(body),
     });
-    console.log('[JWLZIFY] Flux worker response | mode=' + _fluxMode + ' | status=' + _fluxRes.status);
-    if (!_fluxRes.ok) throw new Error('Flux HTTP ' + _fluxRes.status);
-    const _fluxBlob = await _fluxRes.blob();
-    if (_fluxBlob.size < 5000) throw new Error('Flux blob too small (' + _fluxBlob.size + ' bytes)');
-    console.log('[JWLZIFY] ' + (initImage ? 'refined via Flux' : 'generated via Flux') + ' | method=flux | blob size=' + _fluxBlob.size + ' bytes');
-    return URL.createObjectURL(_fluxBlob);
-  } catch(e) {
-    // No fallback by design — surface the failure so the caller shows the retry UI.
-    console.error('[JWLZIFY] Flux generation failed (no fallback) |', e.message);
+
+    console.log('[JWLZIFY] image worker response | mode=' + mode + ' | status=' + res.status +
+      ' | generator=' + (res.headers.get('X-JWLZIFY-Generator') || 'unknown'));
+
+    if (!res.ok) {
+      _lastGenerationFailure = await _readGenerationWorkerError(res);
+      console.error('[JWLZIFY] image worker rejected generation:', _lastGenerationFailure);
+      return null;
+    }
+
+    const blob = await res.blob();
+    if (blob.size < 5000) {
+      _lastGenerationFailure = {
+        status: 502,
+        code: 'image_too_small',
+        message: 'Image worker returned an unexpectedly small payload.',
+      };
+      console.error('[JWLZIFY] image worker payload too small:', blob.size);
+      return null;
+    }
+
+    return URL.createObjectURL(blob);
+  } catch (e) {
+    _lastGenerationFailure = {
+      status: 0,
+      code: 'network_error',
+      message: e?.message || String(e),
+    };
+    console.error('[JWLZIFY] image generation network failure:', e);
     return null;
   }
 }
 
 /* ══════════════════════════════════════════════════════════════════════
    VISION-VERIFIED GENERATION
-   After a generation lands, the image is checked against the paid spec by
-   the vision-verify worker (Groq vision): stone count (exact-count types
-   only), gross form/type, metal color, stone shape (rings), equal stone
-   sizes (equal-carat rings) and setting style (stud earrings' prongs-only
-   promise). On a miss we regenerate (≤3 attempts total) and serve the
-   closest match — never an error to the user. Seeded generations keep the
-   SAME seed on retries and add an affirmative corrective emphasis for the
-   failed checks (same seed + same prompt would reproduce the identical
-   image on fal). The verifier FAILS OPEN: if the worker is down/undeployed
-   or a field is missing (older deployed worker), images are accepted
-   unverified so verification can never block generation.
-   Exact counts are only promised (and verified) for 1–7 stones; coverage-
-   priced layouts (bracelet, necklace full/pavé) are never count-verified.
-═══════════════════════════════════════════════════════════════════════ */
+   One premium image is generated per explicit action, then checked against the
+   selected specification. Confirmed mismatches are rejected without paid retries.
+   Verification diagnostics stay internal; confirmed mismatches remain blocked. Saved results reuse the original
+   verification status. AI images remain illustrations, not manufacturing specs.
+*/
 const VERIFY_WORKER_URL = 'https://vision-verify.sarkd333.workers.dev';
 const VERIFY_GEN_ENABLED = true;   // kill switch — false restores pre-verify behaviour
 
@@ -2217,6 +2154,13 @@ function _buildVerifyExpectation() {
       // verifier should check for a visibly dominant stone. Same helper the prompt
       // uses (_ringCaratsAllEqual) — the two can never drift apart.
       equalSize: _ringCaratsAllEqual() ? true : undefined,
+      // For unequal-carat rings, verify the visible linear proportion. Carat is
+      // mass, so expected width ratio is cube-root(carat ratio), e.g. 2ct/1ct ≈ 1.26.
+      sizeRatio: (() => {
+        const cs = (s.stones || []).map(_ctOf).filter(c => c != null && !isNaN(c) && c > 0).sort((a, b) => b - a);
+        return cs.length >= 2 && !_ringCaratsAllEqual() ? _stoneLinearRatio(cs[0], cs[cs.length - 1]) : undefined;
+      })(),
+      sizeRatioTolerance: 0.10,
     };
   }
   if (t === 'earrings') {
@@ -2229,6 +2173,7 @@ function _buildVerifyExpectation() {
     if ((s.earringForm || 'stud') === 'stud' && !_earStudSurroundRequested()) exp.setting = 'prong';
     return exp;
   }
+  if (t === 'necklace' || t === 'bracelet') return { type: t, metalColor, placement: _selectedStonePlacement(t), plainLinksBetweenStones: t === 'bracelet' && _selectedStonePlacement(t) === 'stations' ? ((userSelections.stoneLayout || 'full') === 'everyFourth' ? 3 : 1) : undefined };
   if (t === 'pendant') return { type: 'pendant', stones: 1, metalColor: metalColor };
   return null;
 }
@@ -2243,7 +2188,7 @@ function _verifyTypeOk(expectedType, seenType) {
 }
 
 // One verification round-trip. Returns { pass, score, seen, unverified } — lower
-// score = closer match. Any failure (network, worker down, timeout) fails OPEN.
+// score = closer match. Service failures are disclosed as unverified; confirmed mismatches are rejected.
 async function _verifyImage(blobUrl, expected) {
   try {
     // 1024px (up from 512) so small accent stones + metal color read clearly for the
@@ -2260,39 +2205,94 @@ async function _verifyImage(blobUrl, expected) {
         signal: ctrl.signal,
       });
     } finally { clearTimeout(timer); }
-    if (!res.ok) throw new Error('verify HTTP ' + res.status);
+    if (!res.ok) throw new Error('verify HTTP ' + res.status); 
     const seen = await res.json();
+    if (!seen || typeof seen !== 'object' || seen.error) throw new Error('Invalid verification response');
     const typeOk = _verifyTypeOk(expected.type, seen.jewelryType);
     const formOk = !expected.form || !seen.form || seen.form === expected.form;
-    const countKnown = expected.stones != null && typeof seen.stoneCount === 'number';
-    const countOk = !countKnown || seen.stoneCount === expected.stones;
-    // Metal color + stone shape (NEW). Enforced ONLY when the spec expects one AND the
-    // worker returned a definite value — so an older deployed worker (no such fields) or
-    // an "other"/unknown reading fails OPEN, never blocking generation.
-    const metalKnown = !!expected.metalColor && typeof seen.metalColor === 'string' && !!seen.metalColor && seen.metalColor !== 'other';
-    const metalOk    = !metalKnown || seen.metalColor === expected.metalColor;
-    const shapeKnown = !!expected.stoneShape && typeof seen.stoneShape === 'string' && !!seen.stoneShape && seen.stoneShape !== 'other';
-    const shapeOk    = !shapeKnown || seen.stoneShape === expected.stoneShape;
+    // Confirmed core mismatches are rejected for every supported jewellery type.
+    // Unknown/missing verifier fields no longer fail open for these fields, because a 2-stone
+    // order must never display a 3-stone visualization as if it were approved.
+    const strictCore = true;
+    // V6 balanced hard-spec behavior:
+    // • A CONFIRMED mismatch (e.g. verifier clearly sees 3 stones when 2 were selected)
+    //   remains a hard rejection and triggers regeneration.
+    // • A missing/unknown verifier field is NOT treated as proof that the image is wrong.
+    //   The image may still be shown with the generic review warning.
+    const countRequired = expected.stones != null;
+    const countKnown = !countRequired || typeof seen.stoneCount === 'number';
+    const countMismatch = countRequired && countKnown && seen.stoneCount !== expected.stones;
+    const countOk = !countMismatch;
+    const metalRequired = !!expected.metalColor;
+    const metalKnown = !metalRequired || (typeof seen.metalColor === 'string' && !!seen.metalColor && seen.metalColor !== 'other');
+    const metalMismatch = metalRequired && metalKnown && seen.metalColor !== expected.metalColor;
+    const metalOk = !metalMismatch;
+    const shapeRequired = !!expected.stoneShape;
+    const shapeKnown = !shapeRequired || (typeof seen.stoneShape === 'string' && !!seen.stoneShape && seen.stoneShape !== 'other');
+    const shapeMismatch = shapeRequired && shapeKnown && seen.stoneShape !== expected.stoneShape;
+    const shapeOk = !shapeMismatch;
+    const typeKnown = typeof seen.jewelryType === 'string' && !!seen.jewelryType && seen.jewelryType !== 'other';
+    const placementKnown = !expected.placement || ['none', 'stations', 'continuous'].includes(seen.stonePlacement);
+    const stationRequired = expected.placement === 'stations';
+    const plainLinksKnown = Number.isInteger(seen.plainLinksBetweenStones) && seen.plainLinksBetweenStones >= 0;
+    const rhythmOk = !Number.isInteger(expected.plainLinksBetweenStones) || (plainLinksKnown && seen.plainLinksBetweenStones === expected.plainLinksBetweenStones);
+    // Station designs require a positive placement reading; unknown is not approval.
+    const placementOk = !expected.placement || (stationRequired
+      ? placementKnown && seen.stonePlacement === 'stations' && rhythmOk
+      : !placementKnown || seen.stonePlacement === expected.placement);
+    const formKnown = !expected.form || (typeof seen.form === 'string' && !!seen.form && seen.form !== 'other');
+    const coreUnverified = !typeKnown || !countKnown || !metalKnown || !shapeKnown || !placementKnown || !formKnown || (Number.isInteger(expected.plainLinksBetweenStones) && !plainLinksKnown);
     // Equal stone sizes (rings with all-equal carats). Enforced ONLY when expected
     // AND the worker returned a definite boolean — an older deployed worker (no
     // stonesEqual field) fails OPEN, never blocking generation.
     const equalKnown = !!expected.equalSize && typeof seen.stonesEqual === 'boolean';
     const equalOk    = !equalKnown || seen.stonesEqual === true;
+    // Unequal-carat physical proportion. The vision worker estimates the largest-to-
+    // smallest visible-width ratio. Fail OPEN if an older worker does not return it.
+    const ratioSeen = Number(seen.largestToSmallestRatio);
+    const ratioKnown = Number.isFinite(expected.sizeRatio) && Number.isFinite(ratioSeen) && ratioSeen >= 1;
+    const ratioTolerance = Number.isFinite(expected.sizeRatioTolerance) ? expected.sizeRatioTolerance : 0.10;
+    const strictUnequalRatio = expected.type === 'ring' && Number.isFinite(expected.sizeRatio);
+    const ratioDelta = ratioKnown ? Math.abs(ratioSeen - expected.sizeRatio) : Infinity;
+    // Unequal-carat rings are STRICT: the verifier must return a measurable ratio,
+    // and that ratio must be within tolerance. Other fields retain fail-open behavior.
+    const ratioOk = strictUnequalRatio ? (ratioKnown && ratioDelta <= ratioTolerance)
+                                       : (!ratioKnown || ratioDelta <= ratioTolerance);
     // Setting style (stud earrings only: the prompt promises prongs-only unless the
     // user asked for a surround). Fails OPEN on an older worker / unknown reading.
     const settingKnown = !!expected.setting && typeof seen.setting === 'string' && !!seen.setting && seen.setting !== 'other';
     const settingOk    = !settingKnown || seen.setting === expected.setting;
-    const score = (typeOk ? 0 : 100) + (metalOk ? 0 : 30) + (formOk ? 0 : 25) + (equalOk ? 0 : 20) + (settingOk ? 0 : 20) + (shapeOk ? 0 : 15)
-                + (countKnown ? Math.abs(seen.stoneCount - expected.stones) * 10 : 0);
+    const hardPass = !strictCore || (typeOk && !countMismatch && !metalMismatch && !shapeMismatch);
+    const score = (typeOk ? 0 : 100) + (metalOk ? 0 : 30) + (formOk ? 0 : 25) + (equalOk ? 0 : 20) + (ratioOk ? 0 : 30) + (settingOk ? 0 : 20) + (shapeOk ? 0 : 15)
+                + ((expected.stones != null && typeof seen.stoneCount === 'number') ? Math.abs(seen.stoneCount - expected.stones) * 10 : 0)
+                + (ratioKnown ? Math.round(ratioDelta * 20) : 0);
     return {
-      pass: typeOk && formOk && countOk && metalOk && shapeOk && equalOk && settingOk,
-      score: score, seen: seen, unverified: false,
+      pass: hardPass && formOk && equalOk && ratioOk && settingOk && placementOk,
+      hardPass: hardPass,
+      score: score, seen: seen, unverified: coreUnverified,
       // Per-check verdicts — the seeded retry uses these to build its corrective emphasis.
-      checks: { typeOk: typeOk, formOk: formOk, countOk: countOk, metalOk: metalOk, shapeOk: shapeOk, equalOk: equalOk, settingOk: settingOk },
+      checks: { placementOk: placementOk, typeOk: typeOk, formOk: formOk, countOk: countOk, metalOk: metalOk, shapeOk: shapeOk, equalOk: equalOk, ratioOk: ratioOk, settingOk: settingOk },
     };
   } catch (e) {
-    console.warn('[Verify] unavailable — accepting image unverified:', e && e.message);
-    return { pass: true, score: 0, seen: null, unverified: true, checks: null };
+    if (expected?.placement === 'stations') {
+      console.warn('[Verify] station placement could not be confirmed:', e && e.message);
+      return { pass: false, hardPass: false, score: 100, seen: null, unverified: true, checks: { placementOk: false } };
+    }
+    // V4: ring core specs cannot be approved without verification. A verifier outage is
+    // therefore a failed candidate for rings (the generator may retry); non-ring types keep
+    // the balanced fail-open behavior so unrelated generation flows are not disrupted.
+    if (expected && expected.type === 'ring') {
+      // V6: verifier outages must never hide an image that was generated successfully.
+      // We cannot approve the specs automatically, so display the generated image and
+      // attach the generic review warning. Confirmed mismatches are still rejected above.
+      console.warn('[Verify] unavailable — showing generated ring with review warning:', e && e.message);
+      return {
+        pass: true, hardPass: true, score: 0, seen: null, unverified: true,
+        checks: null
+      };
+    }
+    console.warn('[Verify] unavailable — accepting non-ring image unverified:', e && e.message);
+    return { pass: true, hardPass: true, score: 0, seen: null, unverified: true, checks: null };
   }
 }
 
@@ -2320,6 +2320,10 @@ function _verifyCorrective(expected, checks, firm) {
   if (!checks.equalOk) {
     parts.push('all stones are exactly the same size as one another');
   }
+  if (!checks.ratioOk && Number.isFinite(expected.sizeRatio)) {
+    const pct = Math.round((expected.sizeRatio - 1) * 100);
+    parts.push('the largest stone is only about ' + pct + '% wider than the smallest stone, with a largest-to-smallest visible-width ratio of about ' + expected.sizeRatio.toFixed(2) + ':1; carat is weight, not a width multiplier');
+  }
   if (!checks.settingOk) {
     parts.push('each stone is held by small metal prongs only, its girdle fully exposed');
   }
@@ -2341,85 +2345,73 @@ function _verifyCorrective(expected, checks, firm) {
 //   failed checks — the design stays anchored to the seed while the missed specs get
 //   restated. Both strategies cap at 3 generations; a full miss serves the closest
 //   attempt, never a user-facing error. (maxAttempts retained for signature compat.)
-async function _generateVerified(prompt, initImage, expected, maxAttempts, seed) {
-  const hasSeed = Number.isFinite(seed);
-  const _opts = hasSeed ? { seed: seed } : undefined;
-  if (!expected) return _generateImage(prompt, initImage, _opts);
-  const genText = document.getElementById('genText');
-  const _gen = (p) => _generateImage(p || prompt, initImage, _opts);
+function _flagGenerationVerificationWarning(message) {
+  window._generationVerificationWarning = message || '';
+  if (!message) return;
+  console.warn('[Verify warning]', message);
+  _showGenerationVerificationWarning();
+}
 
-  // Verify one candidate; returns { url, score, pass, checks } or null if generation failed.
-  const _check = async (url, label) => {
-    if (!url) return null;
-    const v = await _verifyImage(url, expected);
-    console.log('[Verify]', label,
-                '| expected:', JSON.stringify(expected),
-                '| seen:', JSON.stringify(v.seen || {}),
-                '| score:', v.score, '| pass:', v.pass,
-                v.unverified ? '(unverified — worker unavailable)' : '');
-    return { url: url, score: v.score, pass: v.pass, checks: v.checks };
-  };
+function _showGenerationVerificationWarning() {
+  const image = document.getElementById('refineImg');
+  const host = image?.parentElement;
+  if (!host) return;
+  let notice = document.getElementById('generationVerifyWarning');
+  if (!window._generationVerificationWarning) { notice?.remove(); return; }
+  if (!notice) {
+    notice = document.createElement('div');
+    notice.id = 'generationVerifyWarning';
+    notice.setAttribute('role', 'status');
+    notice.style.cssText = 'position:absolute;z-index:30;left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:10px;background:rgba(255,248,225,.96);color:#684d00;font:500 12px/1.4 Inter,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.12)';
+    host.appendChild(notice);
+  }
+  notice.textContent = window._generationVerificationWarning;
+}
 
-  // Track the best (lowest-score) non-passing candidate; revoke everything we discard.
-  let best = null;
-  const _consider = (cand) => {
-    if (!cand) return;
-    if (!best) { best = cand; return; }
-    if (cand.score < best.score) { URL.revokeObjectURL(best.url); best = cand; }
-    else { URL.revokeObjectURL(cand.url); }
-  };
-
-  if (hasSeed) {
-    // ── Seeded: sequential corrective attempts, same seed throughout ──
-    if (genText) genText.textContent = 'Creating your piece…';
-    let cand = await _check(await _gen(prompt), 'seeded attempt 1/3');
-    if (cand && cand.pass) return cand.url;
-    let lastFailedChecks = cand ? cand.checks : null;
-    _consider(cand);
-    for (let attempt = 2; attempt <= 3; attempt++) {
-      let p = prompt;
-      if (lastFailedChecks) {
-        const corrective = _verifyCorrective(expected, lastFailedChecks, attempt === 3);
-        // Nothing to correct → a same-seed rerun would reproduce the identical image.
-        if (!corrective) break;
-        p = prompt + corrective;
-      } // else: the generation itself failed (transient) — plain retry, same seed
-      if (genText) genText.textContent = 'Refining accuracy…';
-      cand = await _check(await _gen(p), 'seeded attempt ' + attempt + '/3' + (p === prompt ? '' : ' (corrective)'));
-      if (cand && cand.pass) { if (best) URL.revokeObjectURL(best.url); return cand.url; }
-      if (cand) lastFailedChecks = cand.checks;
-      _consider(cand);
+async function _generateVerified(prompt, initImage, expected, maxAttempts, seed, extraOpts) {
+  window._generationVerificationWarning = '';
+  _showGenerationVerificationWarning();
+  return JWLDesignResults.get({ prompt, initImage: initImage || null, expected,
+    referenceImages: extraOpts?.referenceImages || [], specifications: window.jwlSpecifications,
+    type: LAB.type, material: LAB.material, gem: LAB.gem, style: LAB.style }, async () => {
+    const limit = Math.max(1, Math.min(3, Number.isInteger(maxAttempts) ? maxAttempts : 1));
+    let activePrompt = prompt;
+    let closest = null;
+    for (let attempt = 1; attempt <= limit; attempt++) {
+      const attemptSeed = attempt === 1 ? seed : Math.floor(Math.random() * 2147483647);
+      const url = await _generateImage(activePrompt, initImage, { ...extraOpts, seed: attemptSeed });
+      if (!url || !expected) return url;
+      const v = await _verifyImage(url, expected);
+      if (v.hardPass !== false && v.pass !== false && !Object.values(v.checks || {}).some(value => value === false)) {
+        if (closest?.url) URL.revokeObjectURL(closest.url);
+        if (v.unverified) _flagGenerationVerificationWarning('Your image is ready, but its details have not been fully verified. Compare the stones, placement and metal with your selections, or check details again.');
+        return url;
+      }
+      const score = Number.isFinite(v.score) ? v.score : 1000;
+      if (!closest || score < closest.score) {
+        if (closest?.url) URL.revokeObjectURL(closest.url);
+        closest = { url, score, attempt };
+      } else URL.revokeObjectURL(url);
+      const correction = _verifyCorrective(expected, v.checks, attempt === limit);
+      if (attempt < limit && correction) {
+        activePrompt = prompt + correction;
+        console.warn('[Verify] candidate did not match; making bounded corrective attempt', attempt + 1, 'of', limit);
+        continue;
+      }
+      if (closest?.url) {
+        const message = 'Showing the closest of ' + attempt + ' generated images, but it did not pass the selection check. Review the stone count, cut and metal before using this design.';
+        _flagGenerationVerificationWarning(message);
+        return closest.url;
+      }
+      _lastGenerationFailure = { status: 422, code: 'design_mismatch', message: 'No usable image was returned. Please retry.' };
+      return null;
     }
-    if (best) {
-      console.log('[Verify] no seeded attempt fully matched — serving the closest (score ' + best.score + ')');
-      return best.url;
+    if (closest?.url) {
+      _flagGenerationVerificationWarning('Showing the closest generated image, but it did not pass the selection check. Review it before using this design.');
+      return closest.url;
     }
     return null;
-  }
-
-  // ── Unseeded round 1: two candidates in parallel (generations 1 & 2) ──
-  if (genText) genText.textContent = 'Creating your piece…';
-  const [urlA, urlB] = await Promise.all([_gen(), _gen()]);
-  if (genText) genText.textContent = 'Verifying your design…';
-  const [candA, candB] = await Promise.all([_check(urlA, 'candidate 1/2'), _check(urlB, 'candidate 2/2')]);
-
-  // Serve the FIRST that passes (candidate 1 preferred); revoke the other.
-  if (candA && candA.pass) { if (candB) URL.revokeObjectURL(candB.url); return candA.url; }
-  if (candB && candB.pass) { if (candA) URL.revokeObjectURL(candA.url); return candB.url; }
-  // Neither passed — keep the closer of the two.
-  _consider(candA); _consider(candB);
-
-  // ── Unseeded round 2: ONE more sequential attempt (generation 3, the worst-case cap) ──
-  if (genText) genText.textContent = 'Refining accuracy…';
-  const candC = await _check(await _gen(), 'candidate 3/3');
-  if (candC && candC.pass) { if (best) URL.revokeObjectURL(best.url); return candC.url; }
-  _consider(candC);
-
-  if (best) {
-    console.log('[Verify] no attempt fully matched — serving the closest (score ' + best.score + ')');
-    return best.url;
-  }
-  return null;
+  });
 }
 
 /* ── Rate-limit / queue state ── */
@@ -2575,6 +2567,20 @@ function updateProgress(n) {
 
 /* ── Step navigation ─────────────────────────── */
 async function goStep(n) {
+  if ((n === 5 || n === 6) && LAB.collectionRefineNeedsSpecs) {
+    LAB.quote = null;
+    _setQuoteOrderReady(false);
+    _showCollectionRefineNotice('Update the specifications to match your edited design before requesting a quote.', true);
+    return;
+  }
+  if (n === 1 || n === 2) LAB.collectionSpec = null;
+
+  // Never enter the order step with a missing/stale quote. The CTA is also
+  // disabled in the UI, but keep this guard for direct/scripted navigation.
+  if (n === 6 && (!LAB.quote || !Number.isFinite(Number(LAB.quote.total)) || Number(LAB.quote.total) <= 0)) {
+    console.warn('[Pricing] order step blocked: no verified live quote');
+    return;
+  }
 
   // Reset chain style on new design / start over
   if (n === 1) {
@@ -2584,7 +2590,8 @@ async function goStep(n) {
     selectedNecklaceCt = 1.0;
     lastGeneratedImage = null;
   }
-  // Kill camera when leaving step 4 (Try On)
+  if (n !== 4 && window.cancelStylePreview) window.cancelStylePreview();
+  // Release any legacy camera resources when leaving step 4
   if (LAB.step === 4 && n !== 4) {
     isTryOnActive = false;
     isProcessing  = false;
@@ -2598,14 +2605,18 @@ async function goStep(n) {
   const el = document.getElementById('s' + n) || document.getElementById('sSuccess');
   if (el) el.classList.add('active');
   LAB.step = n;
+  document.body.classList.toggle("styling-active", n === 4);
   updateProgress(n);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (n === 2) { _renderStoneRows(); updateSpecCostEstimate(); updateWeightHeading(); updateChainLengthVisibility(); if (LAB.type === 'necklace') { _updateNecklacePlacementUI(); _refreshNecklaceSpecs(); } if (LAB.type === 'ring') { const rf = document.getElementById('ringCaratFlow'); const gd = document.getElementById('specGrid'); if (rf) rf.style.display = ''; if (gd) gd.style.display = 'none'; _validateRingAllocation(); } if (LAB.type === 'earrings') { const ef = document.getElementById('earringFlow'); const gd = document.getElementById('specGrid'); if (ef) ef.style.display = ''; if (gd) gd.style.display = 'none'; _validateEarringFlow(); } updatePendantSpecVisibility(LAB.type); updateBraceletSpecVisibility(LAB.type); }
-  if (n === 4) setupTryOn();
+  if (n === 4) setupStyleAtelier();
   if (n === 5) {
-    await fetchSpotPrices(); // always fetch live price at quote time
+    LAB.quote = null;
+    _setQuoteOrderReady(false);
+    // Quote pricing uses calc-price first. If that deployment is old/unreachable, the
+    // verified XAUS client fallback keeps Quote available; no hardcoded metal spot price.
     // Bracelet: estimate the stone count from the generated image before pricing.
-    if (LAB.type === 'bracelet') { _applyBraceletSpecs(); _renderBraceletCountPanel(); }
+    if (LAB.type === 'bracelet' && !_activeCollectionSpec()) { _applyBraceletSpecs(); _renderBraceletCountPanel(); }
     await displayPricing(LAB.material, LAB.gem, LAB.type);
     saveCurrentDesign();
   }
@@ -2721,6 +2732,11 @@ document.addEventListener('DOMContentLoaded', () => {
    If collections.html handed us a piece via sessionStorage, skip the blank
    step 1 and jump straight to the Refine step with that design + specs loaded.
    No incoming piece → the AI Lab starts fresh exactly as before. */
+function _activeCollectionSpec() {
+  const piece = LAB.collectionSpec;
+  return piece && piece.imageUrl === LAB.imageUrl && piece.type === LAB.type ? piece : null;
+}
+
 function _loadIncomingCollectionPiece() {
   let raw = null;
   try { raw = sessionStorage.getItem('jwlz_customize_piece'); } catch (e) { return; }
@@ -2738,6 +2754,22 @@ function _loadIncomingCollectionPiece() {
   LAB.style    = piece.style    || LAB.style;
   LAB.imageUrl = piece.imageUrl;
   LAB.prompt   = piece.prompt   || piece.name || '';
+  LAB.collectionSpec = piece;
+  LAB.collectionRefineNeedsSpecs = false;
+  Object.assign(userSelections, { jewelryType: LAB.type, material: LAB.material, gem: LAB.gem, style: LAB.style });
+  if (piece.form) userSelections.earringForm = piece.form;
+  if (piece.type === 'necklace') {
+    selectedChainStyle = piece.chainStyle || 'cable';
+    selectedChainLabel = piece.style || 'Chain';
+    selectedNecklacePlacement = Number(piece.carats) > 0 ? 'full' : 'none';
+  }
+  if (piece.type === 'pendant') {
+    userSelections.stoneCarats = piece.carats;
+    userSelections.pendantWidthMm = piece.pendantWidthMm || 15;
+    userSelections.pendantHeightMm = piece.pendantHeightMm || 20;
+    window.jwlSpecifications.pendantWidthMm = userSelections.pendantWidthMm;
+    window.jwlSpecifications.pendantHeightMm = userSelections.pendantHeightMm;
+  }
   LAB.ringAngles     = null; // single collection image → refineImg shown; try-on falls back to imageUrl
   LAB.braceletAngles = null;
 
@@ -3414,22 +3446,36 @@ function _ringStonesSentence(gDisp) {
   const n      = carats.length || specs.stoneCount || 1;
   if (n <= 1) {
     const ct = carats[0] != null ? carats[0] : (specs.totalCt || specs.totalCarats || 1);
-    return `set with exactly one ${shape}-cut ${gDisp} stone — a ${_caratSizeDescriptor(ct)} ${ct} carat center stone${_caratDomSuffix(ct)} — on a completely plain, smooth, polished bare-metal band`;
+    const mm = _stoneFaceUpSizeMm(ct, shape);
+    const physical = mm ? `, approximately ${mm} mm face-up width` : '';
+    return `set with exactly ONE ${shape}-cut ${gDisp} center stone — the TOTAL visible gemstone count for the entire ring is exactly one (${ct} carat${physical}${_caratDomSuffix(ct)}); use a single solitaire setting on a completely plain, smooth, polished bare-metal band with no other gemstones anywhere on the ring`;
   }
   // EQUAL CARATS: no center/side framing at all — "center stone accompanied by side
   // stones" reads to Flux as an instruction to render one dominant stone, which is
   // exactly the bug when every stone is the same size. State equal size plainly.
-  // (No _caratDomSuffix here either — dominance language is for unequal layouts.)
   if (_ringCaratsAllEqual()) {
     const ct = carats[0];
-    return `set with exactly ${_sgSpell(n)} (${n}) ${shape}-cut ${gDisp} stones, each ${ct} carat and all identical in size, evenly spaced across the band, each seated naturally in its own setting, the rest of the band plain polished bare metal`;
+    const mm = _stoneFaceUpSizeMm(ct, shape);
+    const physical = mm ? `, approximately ${mm} mm face-up width each` : '';
+    return `set with exactly ${_sgSpell(n)} (${n}) ${shape}-cut ${gDisp} stones, each ${ct} carat${physical} and all identical in visible size, evenly spaced across the band. The TOTAL visible gemstone count in the entire ring is exactly ${n}; do not add accent stones, pavé stones, hidden stones, halos, or extra side stones. Each specified stone is seated naturally in its own setting, the rest of the band plain polished bare metal`;
   }
-  // UNEQUAL CARATS: the largest stone is genuinely the center stone — keep the
-  // prominent-center framing.
+  // UNEQUAL CARATS: tell the image model the PHYSICAL visual relationship, not just
+  // vague labels such as "medium". Carat is a weight; visible linear size grows much
+  // more slowly. This prevents a 2ct stone from being rendered twice the width of 1ct.
   const sorted = carats.slice().sort((a, b) => b - a);
   const center = sorted[0];
-  const sides  = sorted.slice(1).map(c => c + 'ct').join(', ');
-  return `set with exactly ${_sgSpell(n)} (${n}) ${shape}-cut ${gDisp} stones — a ${_caratSizeDescriptor(center)} ${center} carat center stone${_caratDomSuffix(center)} accompanied by ${sides} side stones — each stone seated naturally in its own setting, the rest of the band plain polished bare metal`;
+  const smallest = sorted[sorted.length - 1];
+  const ratio = _stoneLinearRatio(center, smallest);
+  const centerMm = _stoneFaceUpSizeMm(center, shape);
+  const details = sorted.map((ct, i) => {
+    const mm = _stoneFaceUpSizeMm(ct, shape);
+    const role = i === 0 ? 'center stone' : `side stone ${i}`;
+    return `${role}: ${ct} carat${mm ? `, approximately ${mm} mm face-up width` : ''}`;
+  }).join('; ');
+  const ratioText = ratio
+    ? ` The largest stone must appear only about ${Math.round((ratio - 1) * 100)}% wider than the smallest stone (largest-to-smallest visible-width ratio about ${ratio.toFixed(2)}:1), not ${center / smallest >= 1.8 ? 'twice as wide' : 'disproportionately large'}.`
+    : '';
+  return `set with exactly ${_sgSpell(n)} (${n}) ${shape}-cut ${gDisp} stones — ${details}.${ratioText} The TOTAL visible gemstone count in the entire ring is exactly ${n}; do not add accent stones, pavé stones, hidden stones, halos, or an extra symmetrical side stone. Preserve realistic gemstone proportions; carat values describe weight, not a direct width multiplier. Each specified stone is seated naturally in its own setting, the rest of the band plain polished bare metal`;
 }
 
 function _resetRingFlow() {
@@ -3852,7 +3898,8 @@ function useInspiration(btn) {
    stone count/size, metal and length still come ONLY from the spec
    selectors — buildPrompt() strips any quantity words as a second guard.
 ═══════════════════════════════════════════════════════════════════════ */
-const ENHANCE_WORKER_URL = 'https://groq-enhance.sarkd333.workers.dev';
+const ENHANCE_WORKER_URL = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+  ? '/api/groq-enhance' : 'https://groq-enhance.sarkd333.workers.dev';
 window._enhanceState = { rawText: '', status: 'idle', useEnhanced: true, reqId: 0, enhancedOriginal: '' };
 let _enhanceDebounce = null;
 
@@ -3879,7 +3926,7 @@ function _renderEnhanceToggle() {
   const ta   = document.getElementById('enhancedTextArea');
   if (!tg) return;
   tg.setAttribute('aria-checked', st.useEnhanced ? 'true' : 'false');
-  tg.style.background = st.useEnhanced ? '#3c6474' : 'rgba(60,100,116,0.28)';
+  tg.style.background = st.useEnhanced ? '#C9A84C' : 'rgba(60,100,116,0.28)';
   if (knob) knob.style.left = st.useEnhanced ? '23px' : '3px';
   if (lbl)  lbl.textContent = st.useEnhanced ? 'Use enhanced description' : 'Use my original';
   if (ta)   ta.style.opacity = st.useEnhanced ? '1' : '0.45';
@@ -4104,6 +4151,37 @@ function _caratSizeDescriptor(ct) {
   if (c < 6)  return 'large prominent';
   return 'very large statement';
 }
+
+// Approximate face-up width for a ROUND diamond at common carat weights. These
+// values are visual-generation guidance, not grading/certification measurements.
+// For other cuts we deliberately avoid fake millimetre precision and use the
+// physically correct same-shape linear ratio (cube-root of the carat ratio).
+function _stoneFaceUpSizeMm(ct, shape) {
+  const c = parseFloat(ct);
+  if (!(c > 0) || String(shape || '').toLowerCase() !== 'round') return null;
+  const known = [
+    [0.25, 4.1], [0.50, 5.1], [0.75, 5.8], [1.00, 6.5],
+    [1.50, 7.4], [2.00, 8.2], [3.00, 9.4], [4.00, 10.2], [5.00, 11.0]
+  ];
+  if (c <= known[0][0]) return +(known[0][1] * Math.pow(c / known[0][0], 1 / 3)).toFixed(1);
+  for (let i = 1; i < known.length; i++) {
+    if (c <= known[i][0]) {
+      const [c1, d1] = known[i - 1], [c2, d2] = known[i];
+      const t = (c - c1) / (c2 - c1);
+      return +(d1 + t * (d2 - d1)).toFixed(1);
+    }
+  }
+  return +(known[known.length - 1][1] * Math.pow(c / known[known.length - 1][0], 1 / 3)).toFixed(1);
+}
+
+// Expected visible linear-size ratio for two stones of the same material/cut.
+// Linear dimensions scale approximately with the cube root of mass, NOT linearly
+// with carat. For 2ct vs 1ct this is ~1.26:1, not 2:1.
+function _stoneLinearRatio(largerCt, smallerCt) {
+  const a = parseFloat(largerCt), b = parseFloat(smallerCt);
+  if (!(a > 0) || !(b > 0)) return null;
+  return Math.pow(a / b, 1 / 3);
+}
 // Emphasis clause so a larger stone visibly dominates and a tiny one stays delicate.
 function _caratDomSuffix(ct) {
   const c = parseFloat(ct) || 0;
@@ -4140,6 +4218,27 @@ function _primaryStoneInfo(type) {
   return { carats: +(parseFloat(carats) || 0).toFixed(2), sizeTier };
 }
 
+function setModelGender(value) {
+  if (!['male', 'female'].includes(value)) return;
+  LAB.modelGender = value;
+  document.querySelectorAll('[data-model-gender]').forEach(button => {
+    const selected = button.dataset.modelGender === value;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+}
+function _selectedStonePlacement(type = LAB.type) {
+  if (type === 'necklace') return selectedNecklacePlacement === 'none' ? 'none' : selectedNecklacePlacement === 'full' ? 'continuous' : 'stations';
+  if (type === 'bracelet') return (userSelections.stoneLayout || 'full') === 'full' ? 'continuous' : 'stations';
+  return null;
+}
+function _stonePlacementRule(type = LAB.type) {
+  const placement = _selectedStonePlacement(type);
+  if (placement === 'stations') return ' Selected stone placement is mandatory: isolated single-stone stations separated by clearly visible plain polished metal links. Never cover the intervening links with diamonds, pave, halos or accent stones. No fully iced or continuous tennis setting. This requirement overrides conflicting style or customer-description wording.';
+  if (placement === 'none') return ' Mandatory: plain bare polished metal with no gemstones, diamonds or pave. This overrides conflicting description wording.';
+  return '';
+}
+
 function buildPrompt(type, material, gem, style, desc) {
   // Typed text drives STYLE only; quantity comes solely from the spec selectors.
   // If the typed count differs from the spec count we silently prefer the spec
@@ -4152,7 +4251,7 @@ function buildPrompt(type, material, gem, style, desc) {
 
   // The per-type core IS the final prompt — counts are stated exactly once inside
   // each type's stones sentence (never appended again here).
-  const finalPrompt = _buildPromptCore(type, material, gem, style, cleanedUserText);
+  const finalPrompt = _buildPromptCore(type, material, gem, style, cleanedUserText) + _stonePlacementRule(type);
 
   // Carat + stone-size → visual-size descriptor (so size actually shows in the image).
   const _si = _primaryStoneInfo(type);
@@ -4653,6 +4752,7 @@ function _readSpecsFromDOM() {
 
 /* ── Image generation ────────────────────────── */
 async function startGeneration(isTweak) {
+  if (_angleBusy) return;
   // Queue guard — prevent firing while a generation is already running
   if (isGenerating) {
     const hint = document.getElementById('genBusyHint');
@@ -4693,6 +4793,8 @@ async function startGeneration(isTweak) {
     setTimeout(() => { document.getElementById('promptArea').style.borderColor = ''; }, 2200);
     return;
   }
+
+  // Image quotas, when enabled, are checked by the generation service per image.
 
   let desc = basePrompt;
   if (isTweak) {
@@ -4760,14 +4862,14 @@ async function startGeneration(isTweak) {
     ri.style.filter = 'blur(14px) brightness(0.8)';
   }
 
-  // Queue the fetch — Flux is the sole generator (no fallback), queue respects GEN_MAX_CONCURRENT
+  // Queue the fetch — the image Worker provides provider fallback, queue respects GEN_MAX_CONCURRENT
   const initImage = (isTweak && window._postGenMode === 'refine') ? lastGeneratedImage : null;
 
   // ONE prompt per generation — buildPrompt's paragraph IS what Flux receives.
   console.log('[JWLZIFY] generation prompt:', fullPrompt);
   console.log('[JWLZIFY] img2img:', initImage ? 'yes (initImage present)' : 'no (txt2img)');
 
-  // RING ONLY: generate 3 camera angles (head-on / hero / profile) instead of one image.
+  // RING: create one specification-led main image; other angles are requested separately.
   // Multi-angle paths receive the SAME active (enhanced/edited/original) description
   // as single-image types — the enhanced panel feeds every type; conflicts are
   // stripped downstream (_ringUserText / _braceletPromptParts).
@@ -4775,7 +4877,7 @@ async function startGeneration(isTweak) {
     _generateRingMultiAngle({ userText: _ringUserText(promptDesc), thisGen: thisGen, isTweak: isTweak, fullPromptForLog: fullPrompt });
     return;
   }
-  // BRACELET: generate 3 angles (head-on / three-quarter / stone detail) of the same design.
+  // BRACELET: create one main image; additional angles are optional.
   if (resolvedType === 'bracelet') {
     _generateBraceletMultiAngle({ userText: promptDesc, thisGen: thisGen, isTweak: isTweak, fullPromptForLog: fullPrompt });
     return;
@@ -4784,22 +4886,13 @@ async function startGeneration(isTweak) {
   // One seed per generation so verification retries refine THIS design (same seed +
   // corrective emphasis) instead of sampling a fresh random design each attempt.
   const _genSeed = Math.floor(Math.random() * 2147483647);
-  _enqueueGen(() => _generateVerified(fullPrompt, initImage, _buildVerifyExpectation(), 3, _genSeed)).then((blobUrl) => {
+  _enqueueGen(() => _generateVerified(fullPrompt, initImage, _buildVerifyExpectation(), 1, _genSeed, { mainImage: true })).then((blobUrl) => {
     console.log('[JWLZIFY] setting image src to:', blobUrl?.slice(0, 50));
     if (!blobUrl) {
       if (thisGen !== generationId) return;
       if (isTweak) ri.style.filter = 'none';
       setGenLoading(false);
-      const errOverlay = document.getElementById('genErrorOverlay');
-      if (errOverlay) {
-        const errMsg = errOverlay.querySelector('p');
-        if (errMsg) errMsg.innerHTML = 'Image generation temporarily unavailable &mdash; please try again.';
-        errOverlay.style.display = 'flex';
-      }
-      if (!isTweak) {
-        const s1Err = document.getElementById('s1GenError');
-        if (s1Err) { s1Err.style.display = 'block'; setTimeout(() => { s1Err.style.display = 'none'; }, 8000); }
-      }
+      _showGenerationFailure(!isTweak ? 's1GenError' : null);
       return;
     }
     if (thisGen !== generationId) { URL.revokeObjectURL(blobUrl); return; }
@@ -4812,6 +4905,7 @@ async function startGeneration(isTweak) {
     });
 
     LAB.imageUrl = blobUrl;
+    if (typeof _collectionRefineMainImageReady === 'function') _collectionRefineMainImageReady();
     // Bracelet: the single primary image IS the head-on band — store at fixed index 0
     // so try-on always locks to it (mirrors ring's ringAngles[0]).
     LAB.braceletAngles = (resolvedType === 'bracelet') ? [blobUrl] : null;
@@ -4837,12 +4931,7 @@ async function startGeneration(isTweak) {
     if (thisGen !== generationId) return;
     if (isTweak) ri.style.filter = 'none';
     setGenLoading(false);
-    const errOverlay = document.getElementById('genErrorOverlay');
-    if (errOverlay) errOverlay.style.display = 'flex';
-    if (!isTweak) {
-      const s1Err = document.getElementById('s1GenError');
-      if (s1Err) { s1Err.style.display = 'block'; setTimeout(() => { s1Err.style.display = 'none'; }, 6000); }
-    }
+    _showGenerationFailure(!isTweak ? 's1GenError' : null);
   });
 }
 
@@ -4899,6 +4988,8 @@ async function confirmAndGenerate() {
   // Pendant: carats come from the tier input; metal grams derive from mm × mm size.
   _applyPendantSpecs();
 
+  // Every generated image is counted by the generation service.
+
   userSelections.jewelryType = LAB.type;
   console.log('[JWLZIFY] confirmed user selections:', userSelections);
 
@@ -4923,14 +5014,14 @@ async function confirmAndGenerate() {
   // ONE prompt per generation — buildPrompt's paragraph IS what Flux receives.
   console.log('[JWLZIFY] generation prompt:', fullPrompt);
 
-  // RING ONLY: generate 3 camera angles (head-on / hero / profile) instead of one image.
+  // RING: create one specification-led main image; other angles are requested separately.
   // Multi-angle paths use the same active (enhanced/edited/original) description as
   // single-image types; conflicts are stripped downstream.
   if (LAB.type === 'ring') {
     _generateRingMultiAngle({ userText: _ringUserText(activeDesc), thisGen: thisGen, isTweak: false, fullPromptForLog: fullPrompt });
     return;
   }
-  // BRACELET: generate 3 angles (head-on / three-quarter / stone detail) of the same design.
+  // BRACELET: create one main image; additional angles are optional.
   if (LAB.type === 'bracelet') {
     _generateBraceletMultiAngle({ userText: activeDesc, thisGen: thisGen, isTweak: false, fullPromptForLog: fullPrompt });
     return;
@@ -4939,18 +5030,16 @@ async function confirmAndGenerate() {
   // One seed per generation so verification retries refine THIS design (same seed +
   // corrective emphasis) instead of sampling a fresh random design each attempt.
   const _genSeed = Math.floor(Math.random() * 2147483647);
-  _enqueueGen(() => _generateVerified(fullPrompt, null, _buildVerifyExpectation(), 3, _genSeed)).then(blobUrl => {
+  _enqueueGen(() => _generateVerified(fullPrompt, null, _buildVerifyExpectation(), 1, _genSeed, { mainImage: true })).then(blobUrl => {
     if (!blobUrl) {
       if (thisGen !== generationId) return;
       setGenLoading(false);
-      const errOverlay = document.getElementById('genErrorOverlay');
-      if (errOverlay) errOverlay.style.display = 'flex';
-      const errEl = document.getElementById('s2GenError');
-      if (errEl) { errEl.textContent = 'Generation temporarily unavailable — please try again.'; errEl.style.display = 'block'; setTimeout(() => errEl.style.display = 'none', 8000); }
+      _showGenerationFailure('s2GenError');
       return;
     }
     if (thisGen !== generationId) { URL.revokeObjectURL(blobUrl); return; }
     LAB.imageUrl = blobUrl;
+    if (typeof _collectionRefineMainImageReady === 'function') _collectionRefineMainImageReady();
     // Bracelet: store head-on band at fixed index 0 so try-on always locks to it.
     LAB.braceletAngles = (LAB.type === 'bracelet') ? [blobUrl] : null;
     bgRemovalCache.clear();
@@ -4972,10 +5061,11 @@ async function confirmAndGenerate() {
 
 /* ══════════════════════════════════════════════════════════
    RING MULTI-ANGLE GENERATION + SWIPEABLE GALLERY (rings only)
-   - Generates 3 images of the SAME ring from 3 camera angles.
+   - Generates 4 images of the SAME ring from 4 camera angles.
    - ringAngles[0] = head-on/face-on (ALWAYS used by try-on).
    - ringAngles[1] = three-quarter hero (default gallery view).
    - ringAngles[2] = profile/side.
+   - ringAngles[3] = alternate angle derived from the master references.
    ══════════════════════════════════════════════════════════ */
 // Index-0 head-on: the try-on feature REQUIRES a true straight-on FRONT view (the
 // view of a ring on a finger pointing up at the camera). Stated ONCE, affirmatively —
@@ -4989,7 +5079,7 @@ function _ringHeadOnClause() {
     ? 'The set stones face directly toward the viewer, the ring centered in the frame.'
     : 'The center stone faces directly toward the viewer and sits in the middle of the frame.';
   return 'Strict head-on front view of the ring, viewed perfectly straight on at eye level. ' + focal +
-    ' The band curves downward symmetrically on the left and right sides — the view of a ring worn on a finger pointing straight up toward the camera.';
+    ' The band curves downward symmetrically on the left and right sides, with the ring shown alone as a clean jewelry product image.';
 }
 const RING_ANGLES = [
   { cap: 'Head-On', headOn: true },   // clause resolved at call time via _ringHeadOnClause()
@@ -4997,6 +5087,8 @@ const RING_ANGLES = [
     clause: 'Three-quarter angle view, the classic flattering jewelry hero shot, showing the top, front, and side of the ring together, stone catching the light, sitting upright.' },
   { cap: 'Profile',
     clause: 'Direct side profile view showing the band thickness, setting height, and stone detailing, ring upright in profile.' },
+  { cap: 'Other Angle',
+    clause: 'Alternate elevated three-quarter view from the opposite side, clearly distinct from the hero and profile views, while showing the same exact ring design.' },
 ];
 
 let _ringGalleryUrls  = [];   // [{url, cap, orig}] of the angles that succeeded
@@ -5006,9 +5098,9 @@ let _ringGalleryWired = false;
 // Update the generation loading copy + gold pulse for the multi-angle ring flow.
 function _setRingLoadingMsg() {
   const lm = document.getElementById('loadingMsg');
-  if (lm) lm.textContent = 'Generating your design from multiple angles…';
+  if (lm) lm.textContent = 'Creating your main design image…';
   const ov = document.getElementById('genLoadingOverlay');
-  if (ov) { const p = ov.querySelector('p'); if (p) p.textContent = 'Generating your design from multiple angles…'; }
+  if (ov) { const p = ov.querySelector('p'); if (p) p.textContent = 'Creating your main design image…'; }
   // Add a gold pulse dot under the step-1/2 loading message (once).
   const ldBlock = lm && lm.parentElement;
   if (ldBlock && !ldBlock.querySelector('.gold-pulse-dot')) {
@@ -5018,35 +5110,110 @@ function _setRingLoadingMsg() {
   }
 }
 
-// Generate one angle via _generateImage (Flux only, no fallback). ONE coherent
+// Convert a generated blob/data URL into raw base64 for the image-edit worker.
+// Used by the V7 Hero pipeline so the already-correct Head-on/Profile views become
+// structural references instead of asking the model to invent the ring again.
+async function _ringReferenceBase64(url) {
+  if (!url) return null;
+  try {
+    if (url.startsWith('data:')) return url.split(',')[1] || null;
+    const blob = await fetch(url).then(r => r.blob());
+    return await new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result || '').split(',')[1] || null);
+      fr.onerror = () => reject(fr.error || new Error('reference image read failed'));
+      fr.readAsDataURL(blob);
+    });
+  } catch (e) {
+    console.warn('[Ring V7] could not prepare reference image:', e?.message || e);
+    return null;
+  }
+}
+
+// Generate one angle via _generateImage (image Worker (Flux primary + server-side fallback)). ONE coherent
 // natural-language paragraph per generation: jewelry type + camera angle → metal →
 // stones (count spelled exactly once, centre stone prominent, band finish stated
 // affirmatively) → the user's style text → one short quality clause. Returns blob
 // URL or null.
-function _genRingAngle(userText, angle, seed) {
+function _genRingAngle(userText, angle, seed, referenceImages) {
   const isHeadOn = !!angle.headOn;
+  const isHero = angle.cap === 'Hero Angle';
+  const isProfile = angle.cap === 'Profile';
+  const isOther = angle.cap === 'Other Angle';
   // Head-on resolves its camera clause at call time (equal-carat rings get the
   // clause variant with no "center stone" wording — see _ringHeadOnClause).
   const angleClause = isHeadOn ? _ringHeadOnClause() : angle.clause;
-  const prompt =
-    `Professional product photograph of a single luxury ${LAB.style || 'Modern'} ${matLabel(LAB.material)} ring. ` +
-    `${angleClause} ` +
-    `The ring is ${_ringStonesSentence(gemLabel(LAB.gem))}.` +
-    (userText ? ` ${userText}.` : '') +
-    ` The single ring is the sole subject, centered on a seamless white studio background, sharp macro focus, soft even studio lighting, photorealistic e-commerce jewelry photography.`;
+  const exactCount = _authoritativeStoneCount();
 
-  console.log('[Ring]', angle.cap, '| stone count (specs):', _authoritativeStoneCount(), '| prompt:', prompt);
-
-  // Head-on (index 0) is the anchor the try-on + quote use — it gets the full
-  // vision-verify loop (count + form, up to 3 attempts, best-match fallback).
-  // Hero/profile angles skip count verification: stones legitimately occlude
-  // each other at those camera angles, so a count check would false-fail.
-  if (isHeadOn) {
-    const _vx = _buildVerifyExpectation();
-    return _enqueueGen(() => _generateVerified(prompt, null, _vx, 3, seed)).catch(() => null);
+  let prompt;
+  if (isHero && referenceImages && referenceImages.length) {
+    // V8: Hero is derived from the verified Head-on + Profile references.
+    prompt =
+      `Create a luxury three-quarter hero product photograph of this EXACT SAME ${matLabel(LAB.material)} ring from the supplied reference images. ` +
+      `CUSTOMER SPECIFICATION IS AUTHORITATIVE: EXACTLY ${_sgSpell(exactCount)} (${exactCount}) visible gemstone${exactCount === 1 ? '' : 's'} total. ` +
+      `REFERENCE IMAGE 1 (Head-on) is authoritative for exact gemstone count, gemstone shapes, relative gemstone sizes, spacing, symmetry, band design, and setting layout. ` +
+      (referenceImages.length > 1
+        ? `REFERENCE IMAGE 2 (Profile) is authoritative for the same gemstone count plus setting height, prong structure, band thickness, and side architecture. `
+        : '') +
+      `Preserve the same ${exactCount} gemstones from the references. Do not add, remove, duplicate, mirror, multiply, split, or invent any gemstone. ` +
+      `No extra side stones, accent stones, pavé stones, halo stones, decorative stones, or hidden replacement stones. ` +
+      `Preserve the exact metal color, stone cuts, stone arrangement, stone-size relationships, band, prongs, and setting architecture from the references. ` +
+      `Only change the camera presentation to a flattering three-quarter jewelry hero angle, plus framing and studio lighting. ` +
+      `Single ring only, centered on a seamless white studio background, sharp macro focus, soft even luxury e-commerce lighting, photorealistic.`;
+  } else if (isOther && referenceImages && referenceImages.length) {
+    // V9: Other Angle is derived from the same Head-on + Profile master references.
+    prompt =
+      `Create an alternate elevated three-quarter product photograph of this EXACT SAME ${matLabel(LAB.material)} ring from the supplied reference images. ` +
+      `CUSTOMER SPECIFICATION IS AUTHORITATIVE: EXACTLY ${_sgSpell(exactCount)} (${exactCount}) visible gemstone${exactCount === 1 ? '' : 's'} total. ` +
+      `REFERENCE IMAGE 1 (Head-on) is authoritative for exact gemstone count, gemstone shapes, relative gemstone sizes, spacing, symmetry, band design, and setting layout. ` +
+      (referenceImages.length > 1
+        ? `REFERENCE IMAGE 2 (Profile) is authoritative for setting height, prong structure, band thickness, side architecture, and the same exact gemstone count. `
+        : '') +
+      `Preserve the exact same ${exactCount} gemstones and the exact same ring structure. Do not add, remove, duplicate, mirror, multiply, split, or invent any gemstone. ` +
+      `No extra side stones, accent stones, pavé stones, halo stones, decorative stones, or hidden replacement stones. ` +
+      `Only change the camera to a clearly different elevated three-quarter view from the opposite side; keep the jewelry itself unchanged. ` +
+      `Single ring only, centered on a seamless white studio background, sharp macro focus, soft even luxury e-commerce lighting, photorealistic.`;
+  } else if (isProfile && referenceImages && referenceImages.length) {
+    // V8: Profile is no longer an independent text-to-image redesign. It is an edit
+    // of the verified Head-on master, with customer stone count repeated as a hard fact.
+    prompt =
+      `Create a direct side PROFILE view of this EXACT SAME ${matLabel(LAB.material)} ring using the supplied Head-on reference as the master design. ` +
+      `CUSTOMER SPECIFICATION IS AUTHORITATIVE: EXACTLY ${_sgSpell(exactCount)} (${exactCount}) visible gemstone${exactCount === 1 ? '' : 's'} total. ` +
+      `Preserve the same ${exactCount} gemstones, their cuts, relative sizes, spacing, setting positions, metal color, band design, and setting architecture from the Head-on reference. ` +
+      `Do not add, remove, duplicate, mirror, multiply, split, or invent any gemstone. No extra side stones, accent stones, pavé stones, halo stones, or decorative gemstones. ` +
+      `Only rotate the camera to a clean direct side profile that reveals band thickness, prong structure, setting height, and stone elevation. ` +
+      `Single ring only, upright and centered on a seamless white studio background, sharp macro focus, soft even luxury e-commerce lighting, photorealistic.`;
+  } else {
+    prompt =
+      `Professional product photograph of a single luxury ${LAB.style || 'Modern'} ${matLabel(LAB.material)} ring. ` +
+      `${angleClause} ` +
+      `The ring is ${_ringStonesSentence(gemLabel(LAB.gem))}.` +
+      (userText ? ` ${userText}.` : '') +
+      ` The single ring is the sole subject, centered on a seamless white studio background, sharp macro focus, soft even studio lighting, photorealistic e-commerce jewelry photography.`;
   }
-  const _opts = Number.isFinite(seed) ? { seed: seed } : undefined;
-  return _enqueueGen(() => _generateImage(prompt, null, _opts)).catch(() => null);
+
+  console.log('[Ring]', angle.cap, '| stone count (specs):', exactCount,
+    '| references:', referenceImages ? referenceImages.length : 0, '| prompt:', prompt);
+
+  // Every requested ring angle is verified against the SAME
+  // customer specification. Head-on is the master. Profile is edited from Head-on.
+  // Optional angles are edited from the main reference; confirmed mismatches need an explicit retry.
+  const _vx = _buildVerifyExpectation();
+  if (isHeadOn) {
+    if (referenceImages?.length) prompt += ' Edit the supplied original design, keeping its identity and applying only the customer-requested changes above.';
+    return _enqueueGen(() => _generateVerified(prompt, referenceImages?.[0] || null, _vx, 1, seed, { mainImage: true })).catch(() => null);
+  }
+  if (isProfile && referenceImages && referenceImages.length) {
+    // Profile needs one master image. Using initImage keeps the edit anchored to Head-on.
+    return _enqueueGen(() => _generateVerified(prompt, referenceImages[0], _vx, 3, seed)).catch(() => null);
+  }
+  if ((isHero || isOther) && referenceImages && referenceImages.length) {
+    // Hero and Other Angle use both structural references where supported by FLUX.2 Pro edit.
+    return _enqueueGen(() => _generateVerified(prompt, null, _vx, 3, seed, { referenceImages: referenceImages })).catch(() => null);
+  }
+  const _opts = Number.isFinite(seed) ? { seed: seed } : {};
+  if (referenceImages && referenceImages.length) _opts.referenceImages = referenceImages;
+  return _enqueueGen(() => _generateVerified(prompt, null, _buildVerifyExpectation(), 1, seed)).catch(() => null);
 }
 
 async function _generateRingMultiAngle(opts) {
@@ -5056,45 +5223,23 @@ async function _generateRingMultiAngle(opts) {
   const ri = document.getElementById('refineImg');
   _setRingLoadingMsg();
 
-  // One shared seed for all 3 angles of THIS generation so Flux renders one design
-  // from three camera angles rather than three unrelated designs. (Seed + the per-angle
-  // prompt clauses steer consistency together; the seed alone is not a hard guarantee.)
   const seed = Math.floor(Math.random() * 2147483647);
-
-  // Generate all 3 angles (queue caps concurrency). Any that fail resolve to null.
-  let urls = await Promise.all(RING_ANGLES.map(a => _genRingAngle(userText, a, seed)));
-
-  // Try-on REQUIRES a real head-on at index 0. It is the priority angle — retry it
-  // specifically up to 2 more times (3 attempts total) before giving up. The other
-  // two angles (three-quarter, profile) are secondary and may fail without blocking.
-  let retryCount = 0;
-  while (!urls[0] && retryCount < 2) {
-    retryCount++;
-    console.log('[Ring] head-on (index 0) missing — retry', retryCount, 'of 2');
-    urls[0] = await _genRingAngle(userText, RING_ANGLES[0], seed);
-  }
-  const success = !!urls[0];
-  console.log('[Ring] head-on angle generated at index 0:', success, '| retries:', retryCount);
-
-  if (!urls[0]) {
-    urls[0] = urls[1] || urls[2] || null; // last-resort fallback so try-on has something
-    if (urls[0]) console.log('[Ring] head-on unavailable after retries — falling back to next available angle for index 0');
-  }
-
+  const reference = isTweak && LAB.imageUrl ? await _ringReferenceBase64(LAB.imageUrl) : null;
+  const urls = [await _genRingAngle(userText, RING_ANGLES[0], seed, reference ? [reference] : undefined), null, null, null];
   // A newer generation superseded this one — discard.
   if (thisGen !== generationId) { urls.forEach(u => { if (u) URL.revokeObjectURL(u); }); return; }
 
   if (!urls[0]) {
     setGenLoading(false);
-    const errOverlay = document.getElementById('genErrorOverlay');
-    if (errOverlay) errOverlay.style.display = 'flex';
+    _showGenerationFailure('s2GenError');
     return;
   }
 
-  LAB.ringAngles = urls;          // fixed order: [headOn, threeQuarter, profile]
+  LAB.ringAngles = urls;          // fixed order: [headOn, threeQuarterHero, profile, otherAngle]
   LAB.imageUrl   = urls[0];       // head-on — try-on + remove.bg preload key
+  if (typeof _collectionRefineMainImageReady === 'function') _collectionRefineMainImageReady();
   bgRemovalCache.clear();
-  console.log('[Ring] generated 3 angles:', urls);
+  console.log('[Ring] main image ready:', urls[0]);
 
   // Capture head-on as base64 for any later img2img refine pass.
   fetch(urls[0]).then(r => r.blob()).then(blob => {
@@ -5114,11 +5259,13 @@ async function _generateRingMultiAngle(opts) {
   setGenLoading(false);
   window._lastFullPrompt = opts.fullPromptForLog || '';
   showPostGenUI();
+  _showGenerationVerificationWarning();
 }
 
 // Build the swipeable gallery DOM from whichever angles succeeded.
 // Generic over jewelry type — rings and bracelets share the same gallery DOM.
 function _setupAngleGallery(urls, caps, altLabel, defaultOrig) {
+  setupRequestedAngles();
   const avail = [];
   urls.forEach((u, i) => { if (u) avail.push({ url: u, cap: caps[i], orig: i }); });
   _ringGalleryUrls = avail;
@@ -5145,8 +5292,53 @@ function _setupAngleGallery(urls, caps, altLabel, defaultOrig) {
   _wireRingGallery();
   _ringGalleryGoTo(def);
 }
+let _angleBusy = false;
+function setupRequestedAngles() {
+  let controls = document.getElementById('requestedAngles');
+  if (!controls) {
+    controls = document.createElement('div'); controls.id = 'requestedAngles';
+    controls.className = 'requested-angles';
+    document.getElementById('ringGalleryTrack')?.parentElement.parentElement.after(controls);
+  }
+  controls.hidden = false;
+  controls.replaceChildren();
+  const type = LAB.type;
+  const angles = type === 'ring' ? RING_ANGLES : BRACELET_ANGLES;
+  const urls = type === 'ring' ? LAB.ringAngles : LAB.braceletAngles;
+  if (!urls?.[0]) return;
+  angles.slice(1).forEach((angle, offset) => {
+    const index = offset + 1;
+    if (urls[index]) return;
+    const button = document.createElement('button'); button.type = 'button';
+    button.className = 'btn-outline'; button.textContent = 'Generate ' + angle.cap;
+    button.disabled = _angleBusy;
+    button.onclick = async () => {
+      if (_angleBusy || isGenerating) return;
+      const master = LAB.imageUrl, generation = generationId;
+      _angleBusy = true; setupRequestedAngles();
+      try {
+        const reference = await _ringReferenceBase64(master);
+        if (!reference) throw new Error('The original design could not be loaded.');
+        const seed = Math.floor(Math.random() * 2147483647);
+        const url = type === 'ring'
+          ? await _genRingAngle(_ringUserText(LAB.prompt), angle, seed, [reference])
+          : await _generateVerified('Photograph this exact same bracelet from this camera view: ' + angle.clause +
+              ' Preserve all selected specifications, stones, links, settings and metal. Change only camera and lighting. White studio background.',
+              reference, _buildVerifyExpectation(), 1, seed);
+        if (master !== LAB.imageUrl || generation !== generationId || type !== LAB.type) { if (url) URL.revokeObjectURL(url); return; }
+        if (!url) throw new Error('This angle could not be confirmed. Your main design is preserved. You can retry.');
+        urls[index] = url;
+        if (type === 'ring') setupRingGallery(urls); else setupBraceletGallery(urls);
+      } catch (error) {
+        const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = error.message; controls.append(status);
+      }
+      finally { _angleBusy = false; controls.querySelectorAll('button').forEach(button => { button.disabled = false; }); }
+    };
+    controls.append(button);
+  });
+}
 function setupRingGallery(urls) {
-  _setupAngleGallery(urls, RING_ANGLES.map(a => a.cap), 'Ring', 1);   // default to three-quarter hero
+  _setupAngleGallery(urls, RING_ANGLES.map(a => a.cap), 'Ring', 0);   // main design first
 }
 function setupBraceletGallery(urls) {
   _setupAngleGallery(urls, BRACELET_ANGLES.map(a => a.cap), 'Bracelet', 0); // default to head-on
@@ -5234,31 +5426,36 @@ function _braceletPromptParts(desc) {
 //    target {stoneCount} from the math, stated exactly once in the paragraph. ──
 function _braceletLayoutPositive(layout, stoneCount) {
   if (layout === 'everyOther') {
-    return `A station-style bracelet with a strict alternating rhythm: one stone, then a gap of plain polished bare metal of equal width, repeating evenly along the entire band — approximately ${stoneCount} evenly spaced stones in total, plain metal clearly visible between every pair of stones.`;
+    return `A station-style bracelet built from two distinct link types alternating: ONE diamond-set link then ONE solid undecorated plain-metal link of equal width. Repeat STONE LINK / PLAIN LINK across the band. The plain link is a smooth solid polished metal plate without a stone setting or prongs. Approximately half the links are plain metal. Approximately ${stoneCount} stones across the complete bracelet. A strict alternating rhythm: one stone, then a gap of plain polished bare metal of equal width, repeating evenly along the entire band — approximately ${stoneCount} evenly spaced stones in total, plain metal clearly visible between every pair of stones.`;
   }
   if (layout === 'everyFourth') {
     return `A widely spaced station bracelet: single stones set far apart, each separated by a long stretch of plain polished bare metal three to four times wider than the stone, repeating evenly — approximately ${stoneCount} stones in total, plain metal dominating the band.`;
   }
   return `A classic tennis bracelet: the stones set edge to edge in one unbroken continuous row running the entire length of the band.`;
 }
-// Generate one bracelet angle via _generateImage (Flux only, no fallback). ONE
+// Generate one bracelet angle via _generateImage (image Worker (Flux primary + server-side fallback)). ONE
 // coherent paragraph per generation: type + camera angle → metal/links → stones +
 // layout (approximate count stated exactly once) → user text → one quality clause.
 // The head-on angle (try-on anchor) uses the strict flat front-elevation camera
 // instruction, stated once.
+function _stationLayoutGuide(layout, material) {
+  if (!['everyOther', 'everyFourth'].includes(layout)) return null;
+  return 'assets/station-layout-' + layout + '-' + (material === '925silver' ? 'white' : 'gold') + '.png';
+}
 function _genBraceletAngle(userText, layout, stoneCount, angle, seed) {
   const parts     = _braceletPromptParts(userText);
-  const layoutPos = _braceletLayoutPositive(layout, stoneCount);
+  const layoutPos = _braceletLayoutPositive(layout, stoneCount) + _stonePlacementRule('bracelet');
   const isHeadOn  = !!angle.headOn;
-  const prompt =
+  let prompt =
     `Professional product photograph of exactly one bracelet — a ${parts.lead}. ` +
     `${isHeadOn ? _BRACELET_HEADON_PROMPT : angle.clause} ` +
     `The band is ${parts.stones}: ${layoutPos}` +
     (parts.user ? ` ${parts.user}.` : '') +
     ` The single band is the sole subject, isolated on a seamless white studio background, soft even studio lighting, sharp focus, photorealistic jewelry product photography.`;
   console.log('[Bracelet]', angle.cap, '| layout:', layout, '| target count:', stoneCount, '| prompt:', prompt);
-  const _opts = Number.isFinite(seed) ? { seed: seed } : undefined;
-  return _enqueueGen(() => _generateImage(prompt, null, _opts)).catch(() => null);
+  const guide = isHeadOn ? _stationLayoutGuide(layout, LAB.material) : null;
+  if (guide) prompt = 'Render the supplied structural bracelet diagram as a realistic fine-jewellery photograph. Preserve the alternating link sequence exactly: solid plain-metal links must remain completely undecorated, and only the indicated stone links hold gemstones. The guide defines topology and framing; selected specifications define material and stone size. ' + prompt;
+  return _enqueueGen(() => _generateVerified(prompt, guide, _buildVerifyExpectation(), 1, seed, { mainImage: isHeadOn })).catch(() => null);
 }
 
 async function _generateBraceletMultiAngle(opts) {
@@ -5271,37 +5468,22 @@ async function _generateBraceletMultiAngle(opts) {
   const layout     = (userSelections && userSelections.stoneLayout) || 'full';
   const stoneCount = _braceletStoneCount();   // exact math target stated in the prompt
 
-  // One shared seed for all 3 angles of THIS generation so Flux renders one band from
-  // three camera angles rather than three unrelated bands. (Seed + the per-angle prompt
-  // clauses steer consistency together; the seed alone is not a hard guarantee.)
   const seed = Math.floor(Math.random() * 2147483647);
-
-  let urls = await Promise.all(BRACELET_ANGLES.map(a => _genBraceletAngle(userText, layout, stoneCount, a, seed)));
-
-  // Try-on REQUIRES head-on (index 0): it is the priority angle, so retry it
-  // specifically up to 2 times before falling back to another angle.
-  for (let _attempt = 1; _attempt <= 2 && !urls[0]; _attempt++) {
-    console.log(`[Bracelet] head-on (index 0) failed — retry ${_attempt}/2 before fallback`);
-    urls[0] = await _genBraceletAngle(userText, layout, stoneCount, BRACELET_ANGLES[0], seed);
-  }
-  if (!urls[0]) {
-    urls[0] = urls[1] || urls[2] || null;
-    if (urls[0]) console.log('[Bracelet] head-on unavailable — falling back to next available angle for index 0');
-  }
+  const urls = [await _genBraceletAngle(userText, layout, stoneCount, BRACELET_ANGLES[0], seed), null, null];
 
   if (thisGen !== generationId) { urls.forEach(u => { if (u) URL.revokeObjectURL(u); }); return; }
 
   if (!urls[0]) {
     setGenLoading(false);
-    const errOverlay = document.getElementById('genErrorOverlay');
-    if (errOverlay) errOverlay.style.display = 'flex';
+    _showGenerationFailure('s2GenError');
     return;
   }
 
   LAB.braceletAngles = urls;       // fixed order: [headOn, threeQuarter, stoneDetail]
   LAB.imageUrl       = urls[0];    // head-on — try-on + remove.bg key
+  if (typeof _collectionRefineMainImageReady === 'function') _collectionRefineMainImageReady();
   bgRemovalCache.clear();
-  console.log('[Bracelet] generated 3 angles:', urls);
+  console.log('[Bracelet] main image ready:', urls[0]);
 
   // Capture head-on as base64 for any later img2img refine pass.
   fetch(urls[0]).then(r => r.blob()).then(blob => {
@@ -5331,7 +5513,22 @@ function showPostGenUI() {
   const ui = document.getElementById('post-gen-ui');
   const inputRow = document.getElementById('post-gen-input-row');
   const inp = document.getElementById('postGenInput');
-  if (ui) ui.style.display = 'block';
+  if (ui) {
+    ui.style.display = 'block';
+    if (!document.getElementById('designAnotherVersion')) {
+      const button = document.createElement('button'); button.id = 'designAnotherVersion';
+      button.type = 'button'; button.className = 'btn-outline'; button.textContent = 'Generate another version';
+      button.onclick = () => {
+        if (isGenerating || _angleBusy) return;
+        if (_activeCollectionSpec() && LAB.collectionRefineVersion) {
+          JWLDesignResults.newVersion();
+          return _refineCollectionDesign(LAB.collectionRefineVersion.instruction, LAB.collectionRefineVersion);
+        }
+        JWLDesignResults.newVersion(); startGeneration(window._lastIsTweak);
+      };
+      ui.append(button);
+    }
+  }
   if (inputRow) inputRow.style.display = 'none';
   if (inp) inp.value = '';
   window._postGenMode = null;
@@ -5348,8 +5545,14 @@ function selectPostGenMode(mode) {
 }
 
 function doPostGenRegenerate() {
+  if (isGenerating || _angleBusy) return;
   const input = document.getElementById('postGenInput').value.trim();
   if (!input) { document.getElementById('postGenInput').focus(); return; }
+  if (window._postGenMode === 'refine' && _activeCollectionSpec()) {
+    JWLDesignResults.newVersion();
+    return _refineCollectionDesign(input);
+  }
+  JWLDesignResults.newVersion();
   document.getElementById('tweakPrompt').value = '';
   if (window._postGenMode === 'refine') {
     LAB.prompt = 'Based on this existing design: ' + (window._lastFullPrompt || '') + ', make the following change: ' + input;
@@ -5460,6 +5663,8 @@ function showRefineStep() {
   const _ri = document.getElementById('refineImg');
   const _hasRingGallery     = (LAB.type === 'ring'     && LAB.ringAngles     && LAB.ringAngles.length);
   const _hasBraceletGallery = (LAB.type === 'bracelet' && LAB.braceletAngles && LAB.braceletAngles.length);
+  const requested = document.getElementById('requestedAngles');
+  if (requested) requested.hidden = !(_hasRingGallery || _hasBraceletGallery);
   if (_hasRingGallery || _hasBraceletGallery) {
     if (_rg) _rg.style.display = '';
     if (_ri) _ri.style.display = 'none';
@@ -5496,19 +5701,8 @@ function showRefineStep() {
   goStep(3);
   fetchSpecCard();
 
-  // Preload remove.bg for canvas try-on (ring + bracelet) while the user reads
-  // the refine step, so the transparent PNG is cached and ready the instant
-  // try-on opens. Result is keyed by image URL in bgRemovalCache.
-  if ((LAB.type === 'ring' || LAB.type === 'bracelet' || LAB.type === 'necklace') && LAB.imageUrl && !bgRemovalCache.has(LAB.imageUrl)) {
-    // Preload the dedicated fal cutout (birefnet/rembg) so the transparent PNG is cached
-    // and ready the instant try-on opens. Same method for ring, bracelet and necklace.
-    jewelryCutout(LAB.imageUrl, LAB.type).then(result => {
-      if (result.url) {
-        bgRemovalCache.set(LAB.imageUrl, result.url);
-        console.log('[Cutout] preloaded at refine step | type:', LAB.type, '| method:', result.method, '| inner transparent:', result.innerTransparent);
-      }
-    }).catch(() => {});
-  }
+  // V12 editorial previews use the original reference; no background-removal preload.
+
 }
 
 function applySuggestion(el) {
@@ -5519,35 +5713,16 @@ function applySuggestion(el) {
 }
 
 /* ── Live spot prices ── */
-const FALLBACK_PRICES = { silverPerOz: 32.50, goldPerOz: 3300.00 };
 var lastFetchTime = null;
+var lastPricingMeta = null; // authoritative quote spot metadata returned by calc-price
 var priceRefreshInterval = null;
 
-const spotPrices = (function() {
-  var TROY = 31.1034768, s = FALLBACK_PRICES.silverPerOz, g = FALLBACK_PRICES.goldPerOz;
-  return {
-    silverPerGram:   (s / TROY) * 0.925,
-    gold10ctPerGram: (g / TROY) * (10 / 24),
-    gold14ctPerGram: (g / TROY) * (14 / 24),
-    source: 'fallback', fetchedAt: null
-  };
-})();
-
-function applyOzPrices(silverOzRaw, goldOz, source) {
-  var TROY = 31.1034768;
-  spotPrices.silverPerGram   = (silverOzRaw / TROY) * 0.925;
-  spotPrices.gold10ctPerGram = (goldOz / TROY) * (10 / 24);
-  spotPrices.gold14ctPerGram = (goldOz / TROY) * (14 / 24);
-  spotPrices.source          = source;
-  spotPrices.fetchedAt       = new Date().toISOString();
-  console.log('=== SPOT PRICES LOADED ===');
-  console.log('Source:', source);
-  console.log('Silver spot (oz): $' + silverOzRaw);
-  console.log('Gold spot (oz): $' + goldOz);
-  console.log('925 Silver /g: $' + spotPrices.silverPerGram.toFixed(6));
-  console.log('10ct Gold /g: $' + spotPrices.gold10ctPerGram.toFixed(6));
-  console.log('14ct Gold /g: $' + spotPrices.gold14ctPerGram.toFixed(6));
-}
+const spotPrices = {
+  silverPerGram: null,
+  gold10ctPerGram: null,
+  gold14ctPerGram: null,
+  source: 'unavailable', fetchedAt: null
+};
 
 const KARAT_PURITY = {
   '14ct': 0.583,
@@ -5555,71 +5730,58 @@ const KARAT_PURITY = {
 };
 
 async function fetchSpotPrices() {
+  // Diagnostic/public spot fetch only. Customer quotes do NOT use this function;
+  // calc-price verifies live metal feeds server-side. Require the new worker metadata so an
+  // old deployment that returns a bare {price:3.33} can never be mistaken for USD/g.
   let silverOk = false, goldOk = false;
 
-  // Fetch silver and gold in parallel
+  async function readVerifiedWorker(url, metal) {
+    const r = await fetch(url, { cache: 'no-store' });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((d && d.error) || ('HTTP ' + r.status));
+    if (!d || !['metals.dev','xaus.com'].includes(d.source) || d.currency !== 'USD' || d.unit !== 'g' || d.metal !== metal) {
+      throw new Error('unverified ' + metal + ' spot payload');
+    }
+    return d;
+  }
+
   const [silverResult, goldResult] = await Promise.allSettled([
-    fetch('https://silver-price.sarkd333.workers.dev', { cache: 'no-store' }).then(r => r.json()),
-    fetch('https://gold-price.sarkd333.workers.dev', { cache: 'no-store' }).then(r => r.json())
+    readVerifiedWorker('https://silver-price.sarkd333.workers.dev', 'silver'),
+    readVerifiedWorker('https://gold-price.sarkd333.workers.dev', 'gold')
   ]);
 
   if (silverResult.status === 'fulfilled') {
-    console.log('[JWLZIFY] silver price raw response:', silverResult.value);
     const d = silverResult.value;
-    // Try common field names; detect per-oz vs per-gram from field name or unit hint
-    const TROY = 31.1034768;
-    const rawField = d?.pricePerGram ?? d?.price_per_gram
-                  ?? d?.pricePerOz  ?? d?.price_per_oz
-                  ?? d?.price       ?? d?.silver       ?? d?.silverPrice;
-    const isOz = d?.pricePerOz !== undefined || d?.price_per_oz !== undefined
-              || d?.unit === 'oz' || d?.per === 'oz';
-    const silverPerGram = rawField > 0 ? (isOz ? rawField / TROY : rawField) : null;
-    if (silverPerGram > 0) {
-      spotPrices.silverPerGram = silverPerGram * 0.925; // 925 purity adjustment (unit-agnostic)
-      console.log('[JWLZIFY] silver price USD/g:', spotPrices.silverPerGram.toFixed(4));
-      console.log('[JWLZIFY] silver price displayed:', spotPrices.silverPerGram.toFixed(4));
+    const silverPerGram = Number(d.price);
+    if (silverPerGram > 0 && Number.isFinite(silverPerGram)) {
+      spotPrices.silverPerGram = silverPerGram * 0.925;
       silverOk = true;
-    } else {
-      console.warn('[JWLZIFY] silver price field not found or zero — response keys:', Object.keys(d || {}));
     }
   } else {
-    console.warn('[JWLZIFY] silver-price worker failed:', silverResult.reason?.message);
+    console.warn('[JWLZIFY] silver spot unavailable/unverified:', silverResult.reason?.message);
   }
 
   if (goldResult.status === 'fulfilled') {
-    console.log('[JWLZIFY] raw gold worker response:', JSON.stringify(goldResult.value));
-    const goldPerGram = goldResult.value?.price; // pure 24ct USD/g
-    if (goldPerGram > 0) {
-      console.log('[JWLZIFY] raw 24ct gold USD/g:', goldPerGram);
-      console.log('[JWLZIFY] 10kt price:', goldPerGram * 0.417);
-      console.log('[JWLZIFY] 14kt price:', goldPerGram * 0.583);
+    const goldPerGram = Number(goldResult.value && goldResult.value.price);
+    if (goldPerGram > 0 && Number.isFinite(goldPerGram)) {
       spotPrices.gold10ctPerGram = goldPerGram * KARAT_PURITY['10ct'];
       spotPrices.gold14ctPerGram = goldPerGram * KARAT_PURITY['14ct'];
       goldOk = true;
     }
   } else {
-    console.warn('[JWLZIFY] gold-price worker failed:', goldResult.reason?.message);
+    console.warn('[JWLZIFY] gold spot unavailable/unverified:', goldResult.reason?.message);
   }
 
-  if (silverOk || goldOk) {
-    spotPrices.source    = 'cloudflare-worker-usd';
-    spotPrices.fetchedAt = new Date().toISOString();
-  }
-
-  // Apply fallback for any value that didn't load (USD/g — sensible spot-derived values)
-  if (!silverOk) {
-    spotPrices.silverPerGram = 0.97;
-    console.log('[JWLZIFY] Using silver fallback: 0.97 USD/g');
-  }
+  // Never manufacture a numeric "live" spot. Null makes accidental downstream
+  // use fail visibly instead of silently accepting a stale/mislabeled value.
+  if (!silverOk) spotPrices.silverPerGram = null;
   if (!goldOk) {
-    spotPrices.gold10ctPerGram = 44.24;
-    spotPrices.gold14ctPerGram = 61.86;
-    console.log('[JWLZIFY] Using gold fallback: 10ct=44.24 14ct=61.86 USD/g');
+    spotPrices.gold10ctPerGram = null;
+    spotPrices.gold14ctPerGram = null;
   }
-  if (!spotPrices.fetchedAt) {
-    spotPrices.source    = 'fallback-usd';
-    spotPrices.fetchedAt = new Date().toISOString();
-  }
+  spotPrices.source = (silverOk && goldOk) ? 'verified-workers-usd-g' : 'unavailable';
+  spotPrices.fetchedAt = new Date().toISOString();
+  return spotPrices;
 }
 
 /* ── Specifications step ── */
@@ -5766,6 +5928,10 @@ const CALC_PRICE_URL = 'https://calc-price.sarkd333.workers.dev';
 // Only fields the app ACTUALLY collects are sent; rings send the US ring size
 // selector value (untouched selector → worker's documented default, US size 7).
 function _pricingGeomFields(jewelryType) {
+  const piece = _activeCollectionSpec();
+  if (piece) return { chainStyle: piece.chainStyle, lengthIn: piece.lengthIn,
+    widthMm: piece.widthMm, pendantWidthMm: piece.pendantWidthMm,
+    pendantHeightMm: piece.pendantHeightMm };
   const f = {};
   if (jewelryType === 'ring') {
     f.ringSize = parseFloat(userSelections.ringSize) || undefined; // worker defaults to US 7
@@ -5785,15 +5951,58 @@ function _pricingGeomFields(jewelryType) {
 }
 
 async function _fetchPriceCalc(items) {
-  const res = await fetch(CALC_PRICE_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ items: items }),
-  });
-  if (!res.ok) throw new Error('calc-price HTTP ' + res.status);
-  const data = await res.json();
-  if (!data || !Array.isArray(data.results)) throw new Error('calc-price: malformed response');
-  return data.results;
+  // Primary: authoritative server-side pricing Worker. A response is accepted only
+  // when it includes the v2+ verified spot metadata. This deliberately rejects an
+  // older calc-price deployment that could consume the historical bare {price:3.33}
+  // silver payload.
+  var primaryError = null;
+  try {
+    const res = await fetch(CALC_PRICE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: items }),
+    });
+    const raw = await res.text();
+    let data = null;
+    try { data = raw ? JSON.parse(raw) : null; } catch (_) {}
+    if (!res.ok) {
+      throw new Error((data && (data.error || data.detail)) || ('calc-price HTTP ' + res.status));
+    }
+    if (!data || !Array.isArray(data.results)) throw new Error('calc-price: malformed response');
+
+    const meta = data.meta || null;
+    const sourceOk = meta && ['metals.dev', 'xaus.com'].includes(meta.spotSource);
+    const metaOk = sourceOk && meta.currency === 'USD' && meta.unit === 'g' && meta.spotTimestamp;
+    const liveRateFailure = data.results.some(function (r) {
+      return r && r.error && /live .* price unavailable|metal price unavailable/i.test(String(r.error));
+    });
+    if (!metaOk) throw new Error('calc-price: unverified/legacy spot response');
+    if (liveRateFailure) throw new Error('calc-price: live metal price unavailable');
+
+    lastPricingMeta = meta;
+    return data.results;
+  } catch (err) {
+    primaryError = err;
+    console.warn('[Pricing] primary calc-price unavailable; trying verified live client fallback:', err && err.message);
+  }
+
+  // Emergency availability path: keyless live XAUS USD/gram spot + the mirrored
+  // pricing model in quote-fallback.js. No hardcoded metal spot value is used.
+  if (window.JWLZ_QUOTE_FALLBACK && window.JWLZ_DISABLE_CLIENT_PRICE_FALLBACK !== true) {
+    try {
+      const data = await window.JWLZ_QUOTE_FALLBACK.priceItems(items);
+      if (!data || !Array.isArray(data.results)) throw new Error('client fallback: malformed response');
+      lastPricingMeta = data.meta || null;
+      return data.results;
+    } catch (fallbackErr) {
+      console.error('[Pricing] client fallback also failed:', fallbackErr && fallbackErr.message);
+      throw new Error('pricing unavailable — primary: '
+        + String(primaryError && primaryError.message || primaryError || 'failed')
+        + '; fallback: ' + String(fallbackErr && fallbackErr.message || fallbackErr || 'failed'));
+    }
+  }
+
+  throw primaryError || new Error('pricing unavailable');
 }
 
 // Debounced worker call for the live spec estimate: several estimate triggers are
@@ -6019,6 +6228,10 @@ function calcQuote() {
 // Coverage-priced layouts (bracelet, necklace full) state total carat coverage;
 // necklace stations are approximate by design (≈).
 function _quoteStoneLine(jewelryType, stoneType) {
+  const piece = _activeCollectionSpec();
+  if (piece) return (Number(piece.carats) || 0) > 0
+    ? piece.carats + 'ct total · ' + gemLabel(stoneType)
+    : 'None — polished metal';
   const s     = window.jwlSpecifications || {};
   const gem   = gemLabel(stoneType);
   const shape = (s.stoneShape || userSelections.gemShape) ? ((s.stoneShape || userSelections.gemShape) + ' ') : '';
@@ -6050,12 +6263,27 @@ function _quoteStoneLine(jewelryType, stoneType) {
   return (s.totalCarats || 0) + 'ct ' + gem;
 }
 
-async function displayPricing(metalType, stoneType, jewelryType, overrideCarats) {
-  if (!spotPrices.fetchedAt) await fetchSpotPrices();
+function _setQuoteOrderReady(ready) {
+  var btn = document.getElementById('quoteOrderBtn');
+  if (!btn) return;
+  btn.disabled = !ready;
+  btn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+}
 
+async function displayPricing(metalType, stoneType, jewelryType, overrideCarats) {
+  if (LAB.collectionRefineNeedsSpecs) {
+    LAB.quote = null;
+    _setQuoteOrderReady(false);
+    return;
+  }
   var promptText = LAB.prompt || (document.getElementById('promptArea') ? document.getElementById('promptArea').value : '');
   var userCarats;
-  if (jewelryType === 'necklace' || jewelryType === 'ring' || jewelryType === 'earrings') {
+  const collectionSpec = _activeCollectionSpec();
+  if (collectionSpec) {
+    userCarats = Number(collectionSpec.carats) || 0;
+    window.jwlSpecifications.totalCarats = userCarats;
+    window.jwlSpecifications.stoneCount = Number(collectionSpec.stoneCount) || 0;
+  } else if (jewelryType === 'necklace' || jewelryType === 'ring' || jewelryType === 'earrings') {
     // Necklace + ring + earrings gemstone weight is authoritative from the spec
     // selectors (necklace: per-stone ct × auto count; ring: carat-allocation total;
     // earrings: total ct per pair), already in jwlSpecifications.totalCarats. Specs
@@ -6078,7 +6306,7 @@ async function displayPricing(metalType, stoneType, jewelryType, overrideCarats)
   }
   // Bracelet stone-count panel only shows for bracelet.
   var _bracePanel = document.getElementById('braceletStoneCountPanel');
-  if (_bracePanel && jewelryType !== 'bracelet') _bracePanel.style.display = 'none';
+  if (_bracePanel && (jewelryType !== 'bracelet' || collectionSpec)) _bracePanel.style.display = 'none';
   // Metal weight for necklaces is the auto-derived value (already encodes length +
   // placement) — do NOT scale it again by length here, that double-counts.
   // Pricing itself happens in the calc-price worker (server-side formula); the
@@ -6101,13 +6329,22 @@ async function displayPricing(metalType, stoneType, jewelryType, overrideCarats)
     try { _logWeightDiagnostics(jewelryType, metalType, _specsNow, r.metalGrams); }
     catch (e) { console.warn('[Weight] diagnostics skipped:', e && e.message); }
   } catch (err) {
-    // Unknown stone key, worker down, or other pricing failure: refuse to quote, visibly.
-    console.error('[Pricing] quote refused:', err && err.message);
+    // Never invent a quote. Surface a useful message while retaining details in console.
+    const errMsg = String((err && err.message) || 'pricing unavailable');
+    console.error('[Pricing] quote refused:', errMsg, '| meta:', lastPricingMeta);
     LAB.quote = null;
+    _setQuoteOrderReady(false);
+    let userMsg = 'Live metal pricing is temporarily unavailable. Please try the quote again in a moment.';
+    if (/unknown (metal|stone) type/i.test(errMsg)) {
+      userMsg = 'That metal or stone selection is not available for pricing. Please re-select it and try again.';
+    } else if (/origin not allowed|HTTP 403/i.test(errMsg)) {
+      userMsg = 'The pricing service is not enabled for this website address yet. Please contact us.';
+    } else if (/rate_limited|HTTP 429/i.test(errMsg)) {
+      userMsg = 'The pricing service received too many requests. Please wait a few seconds and try Quote again.';
+    }
     document.getElementById('priceRows').innerHTML =
       '<p style="font-family:Inter,sans-serif;font-size:13px;line-height:1.6;color:#b3402a;margin:0;">'
-      + 'We can\'t price this configuration right now. Please re-select your metal and stone, '
-      + 'or contact us if this keeps happening.</p>';
+      + userMsg + '</p>';
     document.getElementById('quoteTotal').textContent = 'Quote unavailable';
     return;
   }
@@ -6118,6 +6355,7 @@ async function displayPricing(metalType, stoneType, jewelryType, overrideCarats)
     console.log('[Bracelet] final price:', r.finalPrice);
   }
   LAB.quote = { total: r.finalPrice, grams: r.metalGrams };
+  _setQuoteOrderReady(true);
 
   // Store for automatic recalculation when metals refresh
   window.lastGeneratedMetal = metalType;
@@ -6136,8 +6374,8 @@ async function displayPricing(metalType, stoneType, jewelryType, overrideCarats)
   }
 
   // ── ITEMIZED SPEC SHEET — the order contract. Each line carries its dollar
-  // amount; Labour & craftsmanship = labour + design margin, so the three lines
-  // sum exactly to the total. The spec sheet, not the image, defines the order.
+  // amount; labour and profit are combined into one customer-facing
+  // "Labour & craftsmanship" line while preserving the same pricing formula. The spec sheet, not the image, defines the order.
   document.getElementById('priceRows').innerHTML =
     '<div style="margin-bottom:14px;">'
     + '<p style="font-family:Inter,sans-serif;font-size:10px;letter-spacing:0.16em;color:#3c6474;margin:0 0 8px;">ITEMIZED SPECIFICATION</p>'
@@ -6146,8 +6384,21 @@ async function displayPricing(metalType, stoneType, jewelryType, overrideCarats)
           '$' + r.metalCost.toFixed(2))
     + row('Stones — ' + _quoteStoneLine(jewelryType, stoneType),
           '$' + r.stoneCost.toFixed(2))
-    + row('Labour &amp; craftsmanship',
-          '$' + r.labourAndCraftsmanship.toFixed(2))
+    + row('Labour & craftsmanship',
+          '$' + (Number.isFinite(Number(r.labourAndCraftsmanship))
+            ? Number(r.labourAndCraftsmanship).toFixed(2)
+            : (
+                (Number.isFinite(Number(r.labourCost))
+                  ? Number(r.labourCost)
+                  : (r.metalCost + r.stoneCost) * 0.20)
+                + (Number.isFinite(Number(r.profitCost))
+                  ? Number(r.profitCost)
+                  : ((r.metalCost + r.stoneCost) * 1.20) * (
+                      metalType === '925silver' && stoneType === 'moissanite_vvsd' ? 1.50 :
+                      ((metalType === '10ctgold' || metalType === '14ctgold') &&
+                       (stoneType === 'real_diamond_vsvvs' || stoneType === 'natural_diamond')) ? 0.70 : 1.00
+                    ))
+              ).toFixed(2)))
     + '</div>'
     + '<p style="font-family:Inter,sans-serif;font-size:11px;line-height:1.55;color:#8a9299;margin:6px 0 0;">'
     + 'This specification sheet defines your order. Your piece is crafted to these exact '
@@ -6176,19 +6427,24 @@ async function displayPricing(metalType, stoneType, jewelryType, overrideCarats)
 function updateTimestamp() {
   var el = document.getElementById('priceTimestamp');
   if (!el) return;
-  if (!lastFetchTime) { el.textContent = ''; return; }
-  var h = lastFetchTime.getHours().toString().padStart(2,'0');
-  var m = lastFetchTime.getMinutes().toString().padStart(2,'0');
-  el.textContent = 'Prices refreshed at ' + h + ':' + m + ' — updates every 60 min';
+  var spotDate = lastPricingMeta && lastPricingMeta.spotTimestamp ? new Date(lastPricingMeta.spotTimestamp) : null;
+  var authoritative = spotDate && !isNaN(spotDate.getTime()) ? spotDate : null;
+  var ts = authoritative || lastFetchTime;
+  if (!ts) { el.textContent = ''; return; }
+  var h = ts.getHours().toString().padStart(2,'0');
+  var m = ts.getMinutes().toString().padStart(2,'0');
+  var source = lastPricingMeta && lastPricingMeta.spotSource;
+  var verified = source ? ' · live ' + source + ' USD/g' : '';
+  el.textContent = 'Prices refreshed at ' + h + ':' + m + verified + ' — updates every 60 min';
 }
 
 async function fetchAndUpdatePrices() {
-  await fetchSpotPrices();
+  // Recalculate through calc-price only; it is the single source of truth for quotes.
   lastFetchTime = new Date();
   if (window.lastGeneratedMetal && window.lastGeneratedStone && window.lastGeneratedType) {
     var card = document.getElementById('pricingCard');
     if (card && card.style.display !== 'none') {
-      displayPricing(window.lastGeneratedMetal, window.lastGeneratedStone, window.lastGeneratedType);
+      await displayPricing(window.lastGeneratedMetal, window.lastGeneratedStone, window.lastGeneratedType);
     }
   }
   updateTimestamp();
@@ -6227,31 +6483,54 @@ function saveCurrentDesign() {
     style:    LAB.style,
     material: LAB.material,
     gem:      LAB.gem,
+    modelGender: LAB.modelGender || 'female',
     type:     LAB.type,
     imageUrl: LAB.imageUrl || null,
     price:    LAB.quote ? LAB.quote.total : null,
   }).catch(console.error);
 }
 
-function submitOrder(e) {
+async function submitOrder(e) {
   e.preventDefault();
-  const btn  = document.getElementById('orderSubmitBtn');
+  const btn = document.getElementById('orderSubmitBtn');
   const text = document.getElementById('orderBtnText');
+  const error = document.getElementById('orderSubmitError');
+  // Block repeated submissions while the database acknowledgement is pending.
+  if (btn.disabled) return;
+  error.hidden = true;
+  error.textContent = '';
+  if (LAB.collectionRefineNeedsSpecs || !LAB.quote || !Number.isFinite(Number(LAB.quote.total)) || Number(LAB.quote.total) <= 0) {
+    console.error('[Pricing] order submission blocked: no verified live quote');
+    goStep(5);
+    return;
+  }
+  if (!window._jwlAuth?.currentUser) {
+    error.textContent = 'Please sign in, then click Confirm & Place Order again. Your form details will stay here.';
+    error.hidden = false;
+    if (typeof window.signInWithGoogle === 'function') window.signInWithGoogle();
+    return;
+  }
+  if (typeof window.JWL?.saveOrder !== 'function') {
+    error.textContent = 'The order service is not ready. Please wait a moment and try again.';
+    error.hidden = false;
+    return;
+  }
+  const originalText = text.textContent;
   btn.disabled = true;
-  text.textContent = 'Placing order…';
-
-  const orderId = 'JWLZ-' + String(Date.now()).slice(-6);
-
-  if (window.JWL) {
+  btn.setAttribute('aria-busy', 'true');
+  text.textContent = 'Placing order...';
+  try {
+    const orderId = 'JWLZ-' + String(Date.now()).slice(-6);
     const fd = new FormData(e.target);
-    JWL.saveOrder({
+    const savedOrderId = await window.JWL.saveOrder({
       orderId,
       status: 'pending',
       design: {
         style:    LAB.style,
         material: LAB.material,
         gem:      LAB.gem,
-        type:     LAB.type,
+        modelGender: LAB.modelGender || 'female',
+    type:     LAB.type,
         imageUrl: LAB.imageUrl || null,
         price:    LAB.quote ? LAB.quote.total : null,
       },
@@ -6270,16 +6549,25 @@ function submitOrder(e) {
         country:    fd.get('country')    || '',
       },
       notes: fd.get('notes') || '',
-    }).catch(console.error);
-  }
-
-  setTimeout(() => {
+    });
+    if (typeof savedOrderId !== 'string' || !savedOrderId.trim()) {
+      throw new Error('Order save did not return a database document ID');
+    }
+    // Success is displayed only after Firestore acknowledges the saved document.
     document.getElementById('orderIdDisplay').textContent = 'ORDER #' + orderId;
     document.querySelectorAll('.sp').forEach(el => el.classList.remove('active'));
     document.getElementById('sSuccess').classList.add('active');
     updateProgress(6);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, 1800);
+  } catch (failure) {
+    console.error('[Orders] submission could not be confirmed:', failure);
+    error.textContent = "We couldn't confirm your order was saved. Your details are still here. Please try again.";
+    error.hidden = false;
+    btn.disabled = false;
+    text.textContent = originalText;
+  } finally {
+    btn.removeAttribute('aria-busy');
+  }
 }
 
 /* ═══════════════════════════════════════════════
@@ -6584,7 +6872,7 @@ async function startTryOnCamera() {
       msg.className = 'tryon-cam-error';
       msg.style.cssText = 'color:#F8F6F2;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;font-family:Inter,sans-serif;font-size:13px;text-align:center;padding:20px;';
       msg.innerHTML = `<p style="margin-bottom:12px;line-height:1.6;">Camera access is needed for try-on.<br>Please allow camera access and try again.</p>
-        <button onclick="startTryOnCamera()" style="border:1px solid #b9e2f5;color:#b9e2f5;background:transparent;height:36px;border-radius:6px;font-size:14px;font-family:Inter,sans-serif;padding:0 16px;cursor:pointer;">Try Again</button>`;
+        <button onclick="startTryOnCamera()" style="border:1px solid #C9A84C;color:#C9A84C;background:transparent;height:36px;border-radius:6px;font-size:14px;font-family:Inter,sans-serif;padding:0 16px;cursor:pointer;">Try Again</button>`;
       container.appendChild(msg);
     }
   }
@@ -6925,6 +7213,7 @@ window.confirmSaveDesign = async function () {
     const docRef = await addDoc(collection(getDb(), 'users', user.uid, 'savedDesigns'), {
       designName:   name,
       imageDataUrl: LAB.imageUrl || '',
+      collectionRefineNeedsSpecs: !!LAB.collectionRefineNeedsSpecs,
       prompt:       LAB.prompt   || '',
       material:     LAB.material || '',
       gem:          LAB.gem      || '',
@@ -6935,7 +7224,7 @@ window.confirmSaveDesign = async function () {
     console.log('[JWLZIFY] save success, docId:', docRef.id);
     nameInput.style.display = 'none';
     actions.style.display   = 'none';
-    msg.innerHTML   = '✓ Design saved! <a href="account" style="color:#3c6474;font-weight:600;text-decoration:underline;">View it in My Account →</a>';
+    msg.innerHTML   = '✓ Design saved! <a href="account.html" style="color:#3c6474;font-weight:600;text-decoration:underline;">View it in My Account →</a>';
     msg.style.color = '#16a34a';
     msg.style.display = '';
     setTimeout(() => {
@@ -7021,6 +7310,7 @@ async function s2ConfirmSave() {
     await addDoc(collection(db, 'users', user.uid, 'savedDesigns'), {
       designName:   name,
       imageDataUrl: imageDataUrl,
+      collectionRefineNeedsSpecs: !!LAB.collectionRefineNeedsSpecs,
       prompt:       (typeof LAB !== 'undefined' ? LAB.prompt   : '') || '',
       material:     (typeof LAB !== 'undefined' ? LAB.material : '') || '',
       gem:          (typeof LAB !== 'undefined' ? LAB.gem      : '') || '',
@@ -7592,7 +7882,7 @@ function _checkPendantSizeMismatch() {
 
 /* ── Ring try-on (manual drag/resize + remove.bg) ───────────── */
 
-const _RING_FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#b9e2f5" stroke-width="18" stroke-linecap="round"/></svg>`;
+const _RING_FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#C9A84C" stroke-width="18" stroke-linecap="round"/></svg>`;
 const _RING_FALLBACK_URL = 'data:image/svg+xml,' + encodeURIComponent(_RING_FALLBACK_SVG);
 
 let _ringRafId          = null;
@@ -7859,7 +8149,7 @@ function _ringRenderLoop() {
     ctx.save();
     ctx.beginPath();
     ctx.arc(_dot.x + _dot.size / 2 + 4, _dot.y - _dot.size / 2 - 4, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#b9e2f5';
+    ctx.fillStyle = '#C9A84C';
     ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.8)';
     ctx.lineWidth = 1.5;
@@ -8139,7 +8429,7 @@ function initTryOn(cfg) {
   const hintEl = document.getElementById('tryon-hint-text');
   if (hintEl) {
     hintEl.textContent = cfg.hintText || 'Drag to position · Use +/− to resize · Fit slider to adjust occlusion';
-    hintEl.style.color = 'rgba(185,226,245,0.8)';
+    hintEl.style.color = 'rgba(201,168,76,0.7)';
     hintEl.style.opacity = '1';
     hintEl.style.transition = 'opacity 1.5s ease';
     setTimeout(() => { if (hintEl) hintEl.style.opacity = '0'; }, 5000);
@@ -8500,7 +8790,7 @@ function _mpShowTrackHint() {
     : (typeof LAB !== 'undefined' && LAB.type === 'bracelet'
         ? 'Hand detected — bracelet follows your wrist · drag to fine-tune'
         : 'Hand detected — ring follows your finger · drag to fine-tune');
-  el.style.color = 'rgba(185,226,245,0.85)';
+  el.style.color = 'rgba(201,168,76,0.85)';
   el.style.opacity = '1';
   setTimeout(() => { if (el) el.style.opacity = '0'; }, 4500);
 }
@@ -8868,7 +9158,7 @@ let nlStartX, nlStartY, nlStartLeft, nlStartTop;
 let nlResizeStartX, nlResizeStartW;
 
 document.getElementById('tryon-container')
-  .addEventListener('pointerdown', e => {
+  ?.addEventListener('pointerdown', e => {
     const img    = document.getElementById('tryon-necklace-img');
     const handle = document.getElementById('tryon-necklace-resize');
     if (!img || img.style.display === 'none') return;
@@ -8935,7 +9225,7 @@ let brStartX, brStartY, brStartLeft, brStartTop;
 let brResizeStartX, brResizeStartW;
 
 document.getElementById('tryon-container')
-  .addEventListener('pointerdown', e => {
+  ?.addEventListener('pointerdown', e => {
     const img    = document.getElementById('tryon-bracelet-img');
     const handle = document.getElementById('tryon-bracelet-resize');
     if (!img || img.style.display === 'none') return;
@@ -9046,7 +9336,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/cuban.jpg" alt="Cuban chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Cuban</span>
@@ -9061,7 +9351,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/rope.jpg" alt="Rope chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Rope</span>
@@ -9076,7 +9366,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/box.jpg" alt="Box chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Box</span>
@@ -9091,7 +9381,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/cable.jpg" alt="Cable chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Cable</span>
@@ -9106,7 +9396,7 @@ function loadNecklaceForTryOn(imageUrl) {
                background:#fff;cursor:pointer;text-align:left;transition:all 0.15s;">
         <span style="flex-shrink:0;line-height:0;">
           <img src="assets/chains/choker.jpg" alt="Choker chain" width="40" height="40" loading="lazy"
-               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#1a2e38;">
+               style="display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#0B0F1A;">
         </span>
         <span>
           <span style="display:block;font-size:14px;font-weight:500;color:#1a1a1a;">Choker</span>
@@ -9134,15 +9424,15 @@ function loadNecklaceForTryOn(imageUrl) {
   <div id="ringTryOnContainer">
 
     <!-- Header -->
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(185,226,245,0.2);">
-      <h3 style="font-family:'Cormorant Garamond','Playfair Display',serif;font-size:22px;font-weight:600;color:#b9e2f5;margin:0;letter-spacing:0.02em;">Try On — Ring</h3>
-      <button id="ringModalClose" aria-label="Close" style="background:none;border:none;color:#b9e2f5;font-size:24px;line-height:1;padding:4px 8px;cursor:pointer;opacity:0.85;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">&#215;</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(201,168,76,0.15);">
+      <h3 style="font-family:'Cormorant Garamond','Playfair Display',serif;font-size:22px;font-weight:600;color:#C9A84C;margin:0;letter-spacing:0.02em;">Try On — Ring</h3>
+      <button id="ringModalClose" aria-label="Close" style="background:none;border:none;color:#C9A84C;font-size:24px;line-height:1;padding:4px 8px;cursor:pointer;opacity:0.85;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">&#215;</button>
     </div>
 
     <!-- Loading state -->
     <div id="ring3DLoading" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;gap:28px;min-height:300px;">
       <div class="ring3d-pulse"></div>
-      <p id="ring3DLoadingText" style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:#b9e2f5;text-align:center;margin:0;">Sculpting your ring...</p>
+      <p id="ring3DLoadingText" style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:#C9A84C;text-align:center;margin:0;">Sculpting your ring...</p>
     </div>
 
     <!-- Canvas wrapper -->
@@ -9152,8 +9442,8 @@ function loadNecklaceForTryOn(imageUrl) {
     </div>
 
     <!-- Footer -->
-    <div id="ring3DFooter" style="display:none;padding:14px 20px;border-top:1px solid rgba(185,226,245,0.15);justify-content:flex-end;">
-      <button style="background:#b9e2f5;color:#0e1a21;border:none;border-radius:8px;height:40px;padding:0 24px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.04em;">Add to Cart</button>
+    <div id="ring3DFooter" style="display:none;padding:14px 20px;border-top:1px solid rgba(201,168,76,0.1);justify-content:flex-end;">
+      <button style="background:#C9A84C;color:#0B0F1A;border:none;border-radius:8px;height:40px;padding:0 24px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.04em;">Add to Cart</button>
     </div>
 
   </div>
@@ -9430,17 +9720,13 @@ async function startRing3DTryOn() {
 document.getElementById('ringModalClose').addEventListener('click', closeRing3DModal);
 </script>
 
-<script type="module">
-import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-var tries = 0;
-var t = setInterval(function () {
-  if (window._jwlAuth) {
-    clearInterval(t);
-    onAuthStateChanged(window._jwlAuth, function (u) { if (window.__jwlzV2AuthUI) window.__jwlzV2AuthUI(u); });
-  } else if (++tries > 40) { clearInterval(t); }
-}, 150);
-</script>
+<script src="collection-refine.js?v=16-2"></script>
 <script src="assets/v2.js"></script>
-<script src="mobile-nav.js"></script>
+<script src="style-preview-cache.js?v=12-3"></script>
+<script src="image-budget.js?v=13-2"></script>
+<script src="design-results.js?v=12-2"></script>
+<script src="style-atelier.js?v=14-11"></script>
+<script src="style-demo-entry.js?v=12"></script>
 </body>
 </html>
+

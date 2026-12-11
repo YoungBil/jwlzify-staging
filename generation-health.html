@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JWLZIFY Image Generation Health</title>
+<style>
+body{font-family:Inter,Arial,sans-serif;max-width:820px;margin:48px auto;padding:0 20px;color:#182126}h1{font-size:28px}.card{border:1px solid #d8dee2;border-radius:12px;padding:18px;margin:14px 0}.ok{color:#167c45}.bad{color:#c62828}code{background:#f3f5f6;padding:2px 6px;border-radius:5px}pre{white-space:pre-wrap;background:#f7f8f9;padding:14px;border-radius:8px}</style>
+</head>
+<body>
+<h1>Image Generation Health</h1>
+<p>This check does not generate an image or spend generation credits.</p>
+<div class="card"><strong>Website origin:</strong> <code id="origin"></code></div>
+<div class="card" id="status">Checking image worker…</div>
+<pre id="raw"></pre>
+<script>
+const WORKER='https://flux-image.sarkd333.workers.dev/';
+document.getElementById('origin').textContent=location.origin;
+(async()=>{
+  const status=document.getElementById('status');
+  const raw=document.getElementById('raw');
+  try{
+    const r=await fetch(WORKER,{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    raw.textContent=JSON.stringify(j,null,2);
+    const providerOk=!!(j.falConfigured||j.workersAiConfigured);
+    const originOk=j.allowedOrigin!==false;
+    status.className='card '+(providerOk&&originOk?'ok':'bad');
+    status.textContent=providerOk&&originOk
+      ? 'PASS — image worker has a configured provider and this origin is accepted.'
+      : !originOk
+        ? 'FAIL — this website origin is not allowed by the image worker.'
+        : 'FAIL — deploy/configure FAL_KEY or the Workers AI binding named AI.';
+  }catch(e){
+    status.className='card bad';
+    status.textContent='FAIL — browser could not read the image worker. This usually means the old worker is still deployed, the worker is down, or this site origin is blocked by CORS.';
+    raw.textContent=String(e);
+  }
+})();
+</script>
+</body>
+</html>

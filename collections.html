@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <script src="assets/clean-url.js"></script>
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collections | Jwlzify</title>
 <meta name="description" content="Thirty pieces across five categories — each one a starting point you can make your own.">
@@ -160,17 +159,8 @@
 </div>
 
 <script type="module" src="firebase-auth.js"></script>
-<script type="module">
-import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-var tries = 0;
-var t = setInterval(function () {
-  if (window._jwlAuth) {
-    clearInterval(t);
-    onAuthStateChanged(window._jwlAuth, function (u) { if (window.__jwlzV2AuthUI) window.__jwlzV2AuthUI(u); });
-  } else if (++tries > 40) { clearInterval(t); }
-}, 150);
-</script>
 <script src="assets/v2.js"></script>
+<script src="quote-fallback.js"></script>
 <script src="pricing.js"></script>
 <script src="collections-data.js"></script>
 <script src="assets/collections-gallery.js"></script>

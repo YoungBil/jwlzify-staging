@@ -55,7 +55,7 @@ window._jwlAuth = auth;
         'Continue with Google',
       '</button>',
       '<p style="font-family:Inter,sans-serif;font-size:11px;color:#9ca3af;margin:24px 0 0;line-height:1.5;">',
-        'By signing in you agree to our <a href="legal" style="color:#3c6474;text-decoration:none;">Terms &amp; Privacy Policy</a>.',
+        'By signing in you agree to our <a href="terms.html" style="color:#3c6474;text-decoration:none;">Terms &amp; Privacy Policy</a>.',
       '</p>',
     '</div>',
   ].join('');
@@ -90,6 +90,8 @@ window.doGoogleSignIn = async function () {
 };
 
 onAuthStateChanged(auth, (user) => {
+  window.__jwlzCurrentUser = user;
+  if (window.__jwlzV2AuthUI) window.__jwlzV2AuthUI(user);
   const signInBtn  = document.getElementById('signInBtn');
   const userMenu   = document.getElementById('userMenu');
   const userAvatar = document.getElementById('userAvatar');
@@ -103,7 +105,7 @@ onAuthStateChanged(auth, (user) => {
       if (!userAvatar._jwlLinked) {
         userAvatar.style.cursor = 'pointer';
         userAvatar.title = 'My Account';
-        userAvatar.addEventListener('click', (e) => { e.stopPropagation(); location.href = 'account'; });
+        userAvatar.addEventListener('click', (e) => { e.stopPropagation(); location.href = 'account.html'; });
         userAvatar._jwlLinked = true;
       }
     }
@@ -112,7 +114,7 @@ onAuthStateChanged(auth, (user) => {
       if (!userName._jwlLinked) {
         userName.style.cursor = 'pointer';
         userName.title = 'My Account';
-        userName.addEventListener('click', (e) => { e.stopPropagation(); location.href = 'account'; });
+        userName.addEventListener('click', (e) => { e.stopPropagation(); location.href = 'account.html'; });
         userName._jwlLinked = true;
       }
     }
@@ -121,7 +123,7 @@ onAuthStateChanged(auth, (user) => {
     if (dd && !dd.querySelector('[data-jwl-account]')) {
       const btn = document.createElement('button');
       btn.setAttribute('data-jwl-account', '');
-      btn.onclick = () => { window.location.href = 'account'; };
+      btn.onclick = () => { window.location.href = 'account.html'; };
       btn.style.cssText = 'width:100%;text-align:left;padding:10px 14px;font-family:Inter;font-size:13px;color:#1b1c1c;background:transparent;border:none;border-radius:8px;cursor:pointer;transition:background 0.15s ease;';
       btn.textContent = 'My Account';
       btn.onmouseover = function () { this.style.background = '#f5f3f3'; };

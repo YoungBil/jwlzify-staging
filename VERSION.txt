@@ -1,0 +1,1 @@
+﻿JWLZIFY V18 — GitHub Pages frontend, Vercel API backend
