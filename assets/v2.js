@@ -73,8 +73,13 @@
     });
   };
   window.__jwlzV2AccountClick = function () {
-    if (!_signedIn && typeof window.signInWithGoogle === 'function') window.signInWithGoogle();
+    if (_signedIn) { window.location.href = 'account'; return; }
+    var close = document.getElementById('menuClose');
+    if (close && document.getElementById('v2menu').classList.contains('open')) close.click();
+    if (typeof window.signInWithGoogle === 'function') window.signInWithGoogle();
   };
+
+  window.__jwlzV2AuthUI(window.__jwlzCurrentUser || null);
 
   // ── Inner-page reveals (IntersectionObserver + CSS) ──
   (function () {

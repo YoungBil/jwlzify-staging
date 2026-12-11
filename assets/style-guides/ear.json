@@ -1,0 +1,10 @@
+{
+  "source": "assets/jewellery-free-references.png",
+  "bodyArea": "ear",
+  "crop": {
+    "x": 190,
+    "y": 484,
+    "width": 310,
+    "height": 460
+  }
+}

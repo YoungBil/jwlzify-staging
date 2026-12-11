@@ -1,0 +1,10 @@
+{
+  "source": "assets/jewellery-free-references.png",
+  "bodyArea": "neckline",
+  "crop": {
+    "x": 1028,
+    "y": 70,
+    "width": 504,
+    "height": 407
+  }
+}

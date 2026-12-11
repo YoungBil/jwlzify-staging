@@ -185,7 +185,7 @@
   // ── Scroll to the top of the collections section (accounts for sticky header) ──
   function scrollToCollectionsTop() {
     var section = grid.closest('section');
-    var header = document.getElementById('siteHeader');
+    var header = document.getElementById('v2nav');
     var offset = header ? header.offsetHeight : 0;
     if (section) {
       var top = section.getBoundingClientRect().top + window.pageYOffset - offset - 12;
@@ -322,6 +322,7 @@
       stoneCount: s.stoneCount,
       centreCt:   s.centreCt,
       form:       s.form,                        // earrings only: stud | hoop | drop
+      lengthIn: geo.lengthIn, widthMm: geo.widthMm,
       chainStyle: geo.chainStyle,                // bracelet / necklace weight key
       pendantWidthMm:  geo.pendantWidthMm,       // pendant plate size
       pendantHeightMm: geo.pendantHeightMm

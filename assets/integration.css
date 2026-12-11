@@ -1,0 +1,11 @@
+/* V16: retain the working app while matching the customer navigation/footer. */
+#v2nav, #v2menu { font-family: var(--sans); }
+#v2nav .nav-logo, #v2menu .nav-logo { color: var(--ivory); }
+#v2nav .nav-links a { color: var(--ivory-55); }
+#v2nav .nav-links a.active, #v2nav .nav-links a:hover { color: var(--t-200); }
+#v2nav .nav-generate, #v2menu .menu-generate { color: white; }
+#v2nav .nav-signin { color: var(--ivory-55); }
+.v2footer { font-family: var(--sans); font-weight: 300; }
+body.page-inner:has(#authGate) main { padding-top: 120px; }
+#v2nav .nav-burger, #v2menu .menu-close { color: var(--ivory); }
+.v2footer .foot-logo { color: var(--t-200); }

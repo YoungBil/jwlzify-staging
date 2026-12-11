@@ -1,0 +1,10 @@
+{
+  "source": "assets/jewellery-free-references.png",
+  "bodyArea": "hand",
+  "crop": {
+    "x": 4,
+    "y": 0,
+    "width": 504,
+    "height": 477
+  }
+}
