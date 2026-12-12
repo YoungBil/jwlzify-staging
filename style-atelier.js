@@ -244,8 +244,8 @@
       const guideImage = await JWLImageBudget.prepare(referenceAtlas, JWLImageBudget.stylePixels, controller.signal,
         guide.crop);
       if (controller.signal.aborted) throw new Error('Cancelled');
-      const response = await fetch(FLUX_WORKER_URL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+      const response = await fetch(FLUX_WORKER_URL + '?purpose=style', {
+       method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (await window._jwlAuth.currentUser.getIdToken()) }, signal: controller.signal,
         body: JSON.stringify({ prompt: promptForPreview(selection), initImage, initImages: [initImage, guideImage], image_size: previewImageSize })
       });
       if (!response.ok) throw new Error(response.status === 429 ? 'The atelier is busy. Please wait a moment and try again.' : 'The preview service is unavailable. Please try again shortly.');
