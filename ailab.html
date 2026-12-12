@@ -2042,6 +2042,7 @@ try {
       window.signInWithGoogle?.();
       return null;
     }
+    headers.Authorization = 'Bearer ' + await user.getIdToken();
   }
 
   const referenceImages = (opts && Array.isArray(opts.referenceImages))
