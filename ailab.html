@@ -2029,7 +2029,7 @@ try {
   const headers = { 'Content-Type': 'application/json' };
   let endpoint = FLUX_WORKER_URL;
 
-  if (opts?.mainImage) {
+  if (!headers.Authorization) {
     const auth = window._jwlAuth;
     await auth?.authStateReady?.();
     const user = auth?.currentUser;
